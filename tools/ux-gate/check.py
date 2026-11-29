@@ -4,8 +4,9 @@
 A repeatable, headless pass that turns the UX score-lift work into checks a
 machine can repeat: no horizontal overflow at any width, 44px touch targets in
 the header and footer, the phone drawer keeping keyboard focus inside itself,
-the thumb-reach dock behaving, axe finding no violations, and the consent card
-waiting for intent instead of covering the first screen.
+the thumb-reach dock behaving, axe finding no violations in either the light or
+the dark (midnight-navy) theme, and the consent card waiting for intent instead
+of covering the first screen.
 
 It is deliberately not wired into the required release pipeline. Run it by hand
 or on a schedule so a flaky headless run can never block a deploy:
@@ -44,8 +45,10 @@ VIEWPORTS = [
     ("phone-390", 390, 844, True),
     ("landscape", 844, 390, True),
     ("tablet-768", 768, 1024, True),
+    ("laptop-1024", 1024, 768, False),
     ("desktop-1280", 1280, 800, False),
     ("wide-1440", 1440, 900, False),
+    ("wide-1920", 1920, 1080, False),
 ]
 
 results: list[tuple[str, bool, str]] = []
@@ -84,6 +87,31 @@ def run(page, axe: str, route: str) -> None:
         " return r.violations.map(v => ({id:v.id, impact:v.impact, n:v.nodes.length})); }"
     )
     check(f"axe clean {label}", not violations, json.dumps(violations)[:300])
+
+
+def run_dark(page, axe: str, route: str) -> None:
+    """Contrast pass in the dark theme.
+
+    Colour pairs do not depend on viewport width, so two representative
+    widths (phone and desktop) are enough to cover both the drawer and the
+    desktop nav. The theme bootstrap reads localStorage before paint, so we
+    assert `data-theme="dark"` actually took hold before trusting the run.
+    """
+    label = route + " [dark]"
+    page.goto(base + route, wait_until="load")
+    page.wait_for_timeout(280)
+
+    theme = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+    page.evaluate(axe)
+    violations = page.evaluate(
+        "async () => { const r = await axe.run(document, {resultTypes:['violations']});"
+        " return r.violations.map(v => ({id:v.id, impact:v.impact, n:v.nodes.length})); }"
+    )
+    check(
+        f"axe clean {label}",
+        theme == "dark" and not violations,
+        (f"theme={theme} " + json.dumps(violations))[:300],
+    )
 
 
 def touch_targets(page, label: str) -> None:
@@ -157,7 +185,7 @@ def main() -> int:
         except Exception:
             browser = runtime.chromium.launch(args=["--no-sandbox"])
 
-        # Overflow + axe across every viewport and route.
+        # Overflow + axe across every viewport and route (light theme).
         for name, width, height, touch in VIEWPORTS:
             ctx = browser.new_context(
                 viewport={"width": width, "height": height},
@@ -169,6 +197,22 @@ def main() -> int:
                 if args.shots and name == "phone-390":
                     slug = "home" if route == "/" else route.strip("/").replace("/", "-")
                     page.screenshot(path=str(args.shots / f"{slug}.png"), full_page=True)
+            ctx.close()
+
+        # Dark-theme contrast pass at the phone and desktop breakpoints.
+        for name, width, height, touch in VIEWPORTS:
+            if name not in ("phone-390", "wide-1440"):
+                continue
+            ctx = browser.new_context(
+                viewport={"width": width, "height": height},
+                is_mobile=touch, has_touch=touch,
+            )
+            ctx.add_init_script(
+                "try{localStorage.setItem('emplowise:theme','dark')}catch(e){}"
+            )
+            page = ctx.new_page()
+            for route in ROUTES:
+                run_dark(page, axe, route)
             ctx.close()
 
         # Header/footer touch targets on a phone.
