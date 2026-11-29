@@ -1,3 +1,25 @@
+# Changelog
+
+Notable changes, newest first. Short hashes refer to commits in
+[the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
+each commit body carries the detail. Dates are the commit dates.
+
+## Calmer home hero: brand-first and cheaper to paint (2026-11-29)
+
+- Removed the third (indigo) glow, the faint grid overlay and the noise layer
+  from the home hero, and dropped the slow orb drift animations. The hero is a
+  still two-orb navy / teal / aqua wash now — inside the brand palette, with no
+  off-palette purple — which also stops the first screen from reading as a
+  generic "glow" template.
+- Confined to the home hero (`.hero` / `.hero-mesh` are used only on `/`). Hero
+  copy, the primary call to action, typography, layout, routes, metadata,
+  pricing, analytics and the team facts are untouched.
+- Lighter paint: the full-page hero capture fell from 1.8 MB to 0.67 MB, which
+  tracks the removed layers and animation; the dead `.mesh-grid` / `.mesh-noise`
+  rules and their data-URI noise were deleted with them.
+- Verified: 57 tests (902 assertions), SEO 15/15, ux-gate 275/275 (light and
+  dark), deterministic CSS bundle.
+
 ## Dark-mode AA repair, token pass and a two-theme gate (2026-11-29)
 
 - Fixed pre-existing dark-mode WCAG AA contrast gaps that a light-only gate
@@ -101,12 +123,6 @@
   stops Vercel compiling PHP on every push is documented with its exit codes.
 - Verified locally: the publish step produces an 82-file branch, one commit, and
   the rendered base URL intact.
-
-# Changelog
-
-Notable changes, newest first. Short hashes refer to commits in
-[the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
-each commit body carries the detail. Dates are the commit dates.
 
 ## Vercel fixes and documentation (2026-11-24)
 

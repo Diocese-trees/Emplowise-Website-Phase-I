@@ -598,48 +598,26 @@ a.footer-meta { display: inline-flex; align-items: center; }
 .hero-mesh .orb--teal {
     width: 44vw;
     height: 44vw;
-    left: -10vw;
-    top: -18vw;
-    background: radial-gradient(circle, rgba(13, 148, 136, 0.75), transparent 66%);
-    animation: drift-a 24s var(--ease) infinite alternate;
+    left: -12vw;
+    top: -20vw;
+    opacity: 0.5;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.6), transparent 68%);
 }
 
 .hero-mesh .orb--cyan {
     width: 34vw;
     height: 34vw;
-    right: -6vw;
-    top: -8vw;
-    background: radial-gradient(circle, rgba(34, 211, 238, 0.42), transparent 66%);
-    animation: drift-b 30s var(--ease) infinite alternate;
+    right: -8vw;
+    top: -10vw;
+    opacity: 0.35;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.3), transparent 68%);
 }
 
-.hero-mesh .orb--indigo {
-    width: 40vw;
-    height: 40vw;
-    right: 12vw;
-    bottom: -24vw;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.5), transparent 68%);
-    animation: drift-c 34s var(--ease) infinite alternate;
-}
-
-.hero-mesh .mesh-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(148, 197, 224, 0.09) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 197, 224, 0.09) 1px, transparent 1px);
-    background-size: 68px 68px;
-    mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
-    -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
-}
-
-.hero-mesh .mesh-noise {
-    position: absolute;
-    inset: 0;
-    opacity: 0.5;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
-}
+/* The third orb was indigo — off the brand palette and the main reason the
+   hero read as a generic "glow" hero. It, the faint grid and the noise layer
+   are gone; the hero is now a calm two-orb wash that stays inside navy / teal
+   / aqua, and the drift animations are removed so the first screen is still
+   and cheap to paint. */
 
 .hero-grid {
     display: grid;

@@ -12,9 +12,6 @@
         <div class="hero-mesh" aria-hidden="true">
             <span class="orb orb--teal"></span>
             <span class="orb orb--cyan"></span>
-            <span class="orb orb--indigo"></span>
-            <span class="mesh-grid"></span>
-            <span class="mesh-noise"></span>
         </div>
 
         <div class="shell hero-grid">
