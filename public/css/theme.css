@@ -75,6 +75,17 @@ html[data-theme="dark"] h3,
 html[data-theme="dark"] h4,
 html[data-theme="dark"] h5 { color: var(--d-ink); }
 
+/* The pitch deck is a fixed-artboard document: each slide pins its own
+   palette through the --slide-* tokens, so its type must not follow the
+   page theme (otherwise light ink lands on the white/mist slides). */
+html[data-theme="dark"] .deck-slide h1,
+html[data-theme="dark"] .deck-slide h2,
+html[data-theme="dark"] .deck-slide h3,
+html[data-theme="dark"] .deck-slide h4,
+html[data-theme="dark"] .deck-slide h5 { color: var(--slide-ink); }
+
+html[data-theme="dark"] .deck-slide .deck-zone h3 { color: var(--slide-label); }
+
 html[data-theme="dark"] strong { color: #f4f8fd; }
 
 html[data-theme="dark"] a { color: var(--d-accent); }
@@ -716,4 +727,43 @@ html[data-theme="dark"] .footer-legal-links button:hover { color: var(--d-accent
 
 @media print {
     html[data-theme="dark"] body { background: #ffffff; color: #000000; }
+}
+
+/* ------------------------------------------------- dark AA contrast
+   Repairs pre-existing WCAG AA gaps on midnight-navy. Accent labels that
+   used the deep-teal ink on a now-dark surface switch to the brand aqua
+   (reserved for accents on dark), and the first column of data tables
+   leaves the light-surface navy for the dark ink. Within existing hues. */
+
+html[data-theme="dark"] .kicker,
+html[data-theme="dark"] .strip-label,
+html[data-theme="dark"] .method-num,
+html[data-theme="dark"] .method-output,
+html[data-theme="dark"] .value-card .value-index,
+html[data-theme="dark"] .pillar-deep-idx,
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .launcher-module-num,
+html[data-theme="dark"] .launcher-track-range,
+html[data-theme="dark"] .launcher-prompt-id,
+html[data-theme="dark"] .launcher-lane-num { color: var(--d-accent); }
+
+html[data-theme="dark"] #audit-status { color: var(--d-ink); }
+
+/* inline.css ships `.s39` with `!important` (it is bundled last), so the
+   dark override must also be important to win the cascade. */
+html[data-theme="dark"] .pillar-deep .s38 { color: var(--d-ink); }
+html[data-theme="dark"] .pillar-deep .s39 { color: var(--d-ink) !important; }
+
+html[data-theme="dark"] table.data td:first-child,
+html[data-theme="dark"] table.data th:first-child { color: var(--d-ink); }
+
+html[data-theme="dark"] table.data .is-pending,
+html[data-theme="dark"] .badge--pending { color: var(--amber); }
+
+/* The pledge band is a locked deep-teal reverse ground; keep its kicker white. */
+html[data-theme="dark"] .pledge-band .kicker { color: var(--white); }
+
+html[data-theme="dark"] .value-card {
+    background: var(--d-surface-2);
+    border-color: var(--d-line);
 }

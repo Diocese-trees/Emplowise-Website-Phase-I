@@ -58,7 +58,7 @@
     background: linear-gradient(180deg, rgba(240, 249, 249, 0.85), var(--white) 42%);
 }
 
-.pillar--performance::before { background: linear-gradient(90deg, #0891b2, #22d3ee, #60a5fa); }
+.pillar--performance::before { background: linear-gradient(90deg, var(--cyan-deep), var(--cyan), #60a5fa); }
 .pillar--performance::after { background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 68%); }
 .pillar--performance:hover,
 .pillar--performance.is-open { border-color: rgba(8, 145, 178, 0.36); }
@@ -326,6 +326,7 @@
 @media (prefers-reduced-motion: reduce) {
     .marquee-track { animation: none; }
     .marquee { overflow-x: auto; }
+    .wizard-step.is-active { animation: none; }
 }
 
 /* ------------------------------------------------------------------
@@ -671,8 +672,8 @@
     background: var(--grad-teal);
 }
 
-.value-card:nth-child(2)::before { background: linear-gradient(180deg, #0891b2, #22d3ee); }
-.value-card:nth-child(3)::before { background: linear-gradient(180deg, #4f46e5, #818cf8); }
+.value-card:nth-child(2)::before { background: linear-gradient(180deg, var(--cyan-deep), var(--cyan)); }
+.value-card:nth-child(3)::before { background: linear-gradient(180deg, var(--indigo), #818cf8); }
 .value-card:nth-child(4)::before { background: var(--grad-student); }
 
 .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
@@ -1454,7 +1455,7 @@ mark {
 /* ------------------------------------------------------------------
    Home: compact layout
    Home keeps the hero, the three pillars, the method, the pricing
-   snapshot, the Student Hub teaser, and the audit CTA. Sections use
+   snapshot, the EmploStart teaser, and the audit CTA. Sections use
    shorter padding and the pillar and pricing cards stop repeating the
    detail already published on their own pages.
 ------------------------------------------------------------------- */
@@ -3076,7 +3077,7 @@ body.page-ai { background: var(--surface-canvas); }
 ------------------------------------------------------------------- */
 
 .pledge-band {
-    background: #0f766e;
+    background: var(--teal-deep);
     color: #f0f9f9;
     padding: clamp(2.6rem, 5vw, 4rem) 0;
     border-block: 1px solid rgba(8, 27, 62, 0.2);
