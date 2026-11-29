@@ -15,7 +15,7 @@
                 <p class="footer-title">{{ $ui['footer_company_title'] }}</p>
                 <div class="footer-links">
                     @foreach (config('emplowise.footer_company') as $item)
-                        <a href="{{ route($item['route']) }}{{ isset($item['hash']) ? '#'.$item['hash'] : '' }}">{{ $item['label'] }}</a>
+                        <a href="{{ route($item['route']) }}{{ isset($item['hash']) ? '#'.$item['hash'] : '' }}"@if (! isset($item['hash']) && request()->routeIs($item['route'])) aria-current="page"@endif>{{ $item['label'] }}</a>
                     @endforeach
                 </div>
             </nav>
@@ -24,7 +24,7 @@
                 <p class="footer-title">{{ $ui['footer_resources_title'] }}</p>
                 <div class="footer-links">
                     @foreach (config('emplowise.footer_resources') as $item)
-                        <a href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+                        <a href="{{ route($item['route']) }}"@if (request()->routeIs($item['route'])) aria-current="page"@endif>{{ $item['label'] }}</a>
                     @endforeach
                 </div>
             </nav>
