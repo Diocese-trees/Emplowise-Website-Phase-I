@@ -1,3 +1,32 @@
+## Dark-mode AA repair, token pass and a two-theme gate (2026-11-29)
+
+- Fixed pre-existing dark-mode WCAG AA contrast gaps that a light-only gate
+  could never catch: deep-teal accent labels (kickers, method numbers, badges,
+  launcher counters, the services `h3.s39`) now use the brand aqua on the
+  midnight-navy ground; the first column of data tables and pending badges
+  leave the light-surface navy/amber-deep for the dark ink/amber; the value
+  cards sit on the dark surface instead of light-on-dark. All fixes stay inside
+  the existing brand hues.
+- Pinned the pitch-deck: each slide's fixed-artboard `--slide-*` palette now
+  also governs its headings, so the dark theme no longer paints light ink on
+  the white/mist slides. Light rendering is byte-for-byte unchanged.
+- Modernised literals to the design tokens with zero visual drift: invariant
+  brand hexes (`--navy`, `--teal-deep`, `--white`, `--aqua`, `--cyan`,
+  `--cyan-deep`, `--indigo`, `--magenta`, `--text-on-dark`) replace the raw
+  values in the showcase, pages, layout and chat styles. Theme-flipping tokens
+  were deliberately not substituted, so pinned deck grounds and the light
+  surface stay pinned.
+- Motion respects `prefers-reduced-motion` for chat messages, the typing dots,
+  the wizard step and the marquee, not just the reveal and hero.
+- Footer navigation links now expose `aria-current="page"`.
+- UX gate widened to 8 viewports (adds 1024 and 1920) and a dark-theme axe pass
+  at the phone and desktop breakpoints: 275/275 checks. This closes the gap
+  that let the dark contrast bugs ship; the gate is now the regression net for
+  both themes.
+- Verified: 57 tests (902 assertions), SEO 15/15, static export renders,
+  ux-gate 275/275 (light + dark), deterministic CSS bundle. Copy, routes,
+  metadata, analytics, pricing and team facts are untouched.
+
 ## UX score-lift: navigation, conversion, mobile, trust (2026-11-27)
 
 - Flattened the mobile drawer (1040px and below) so every page is one tap away

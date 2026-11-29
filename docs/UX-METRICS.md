@@ -76,12 +76,13 @@ Scores from the 2026-11-27 end-user review, before this pass:
 | --- | --- | --- |
 | Navigation | 7.5 | drawer shortcuts, focus trap, 44px targets |
 | Conversion | 7.0 | hero trim, dock, deferred consent |
-| Mobile layout | 8.0 | no overflow at 6 widths, thumb-reach dock |
-| Trust | 8.5 | axe clean, honest consent timing |
+| Mobile layout | 8.0 | no overflow at 8 widths, thumb-reach dock |
+| Trust | 8.5 | axe clean in light and dark, honest consent timing |
 | Finish / polish | 8.5 | sticky table column, docs chip affordance |
 
-The numeric "after" is what the UX gate reports, not a guess: 185 checks across
-15 routes and 6 viewports pass, plus 16 interaction checks. Product-analytics
+The numeric "after" is what the UX gate reports, not a guess: 275 checks across
+15 routes and 8 viewports pass, plus the interaction checks — including a
+dark-theme axe pass at the phone and desktop breakpoints. Product-analytics
 targets are set relative to whatever baseline the first instrumented week
 produces — do not invent absolute conversion percentages for a business this
 size; the sample will be too small to trust them.
@@ -92,12 +93,13 @@ size; the sample will be too small to trust them.
 is the machine-checkable half:
 
 - horizontal overflow at 360, 390 (phone), 844×390 (landscape), 768 (tablet),
-  1280 and 1440 (desktop),
+  1024 (laptop), 1280, 1440 and 1920 (desktop),
 - header and footer interactive targets at least 44px tall and 24px wide,
 - the phone drawer keeping keyboard focus inside itself under Tab,
 - the thumb-reach dock appearing after the hero and never on the audit page,
 - the consent card staying closed until intent, then opening on scroll,
-- axe-core with zero violations on every route at every width.
+- axe-core with zero violations on every route at every width, and again in the
+  dark (midnight-navy) theme at the phone and desktop breakpoints.
 
 It is advisory in CI (`.github/workflows/ux-gate.yml`, weekly and on demand). A
 headless run must never block a deploy; read the failing checks and fix them in
