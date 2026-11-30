@@ -43,7 +43,7 @@ return [
             'h1' => 'Remote HR services in Pakistan, run by one accountable team.',
             'h1_accent' => 'one accountable team',
             'h2' => 'What our remote HR services in Pakistan cover.',
-            'intro' => 'Emplowise provides remote HR services in Pakistan for startups and SMEs. It runs payroll inputs, performance cycles and policy on one monthly retainer priced by headcount, from PKR 40,000 for up to 20 staff. Every engagement starts with a free HR audit and a written gap list, delivered remotely by one accountable team.',
+            'intro' => 'Emplowise runs remote HR services in Pakistan for startups and SMEs: payroll, performance and policy on one monthly retainer from PKR 40,000.',
         ],
 
         // === PAGE: WHAT WE ARE ===
@@ -55,7 +55,7 @@ return [
             'h1' => 'An HR outsourcing company in Pakistan that answers directly.',
             'h1_accent' => 'that answers directly',
             'h2' => 'How an HR outsourcing company in Pakistan delivers.',
-            'intro' => 'Emplowise is an HR outsourcing company in Pakistan delivering remote HR to startups and SMEs. A named team installs payroll, performance and policy structure, then runs it, so founders stop acting as the HR helpdesk. Delivery is remote, and a dedicated HR representative gives your founder or CEO direct access.',
+            'intro' => 'Emplowise is an HR outsourcing company in Pakistan for startups and SMEs. A named team installs payroll, performance and policy, then runs it remotely.',
         ],
 
         // === PAGE: WHAT WE DO ===
@@ -67,7 +67,7 @@ return [
             'h1' => 'HR operations outsourcing across three confirmed pillars.',
             'h1_accent' => 'three confirmed pillars',
             'h2' => 'Fourteen services inside HR operations outsourcing.',
-            'intro' => 'Emplowise provides HR operations outsourcing across three pillars: payroll, performance management and policy making. Fourteen confirmed services sit inside them, each engagement follows a four-stage method (assess, identify, improve, review), and retainers start at PKR 40,000 a month, delivered remotely in Pakistan.',
+            'intro' => 'Emplowise provides HR operations outsourcing across payroll, performance and policy: fourteen confirmed services, one four-stage method, from PKR 40,000 a month.',
         ],
 
         // === PAGE: WHY EMPLOWISE ===
@@ -79,7 +79,7 @@ return [
             'h1' => 'Why Emplowise is the remote HR partner for growing teams.',
             'h1_accent' => 'the remote HR partner',
             'h2' => 'Why Emplowise publishes HR pricing by headcount.',
-            'intro' => 'Why Emplowise publishes HR outsourcing pricing in Pakistan by headcount: Starter is PKR 40,000 a month for up to 20 staff, Business is PKR 75,000 for up to 50, and Enterprise is custom quoted above 50. Each is a monthly retainer, and which services are included is confirmed in writing after your free HR audit.',
+            'intro' => 'Why Emplowise publishes HR outsourcing pricing in Pakistan by headcount: PKR 40,000 a month to 20 staff, PKR 75,000 to 50, and a custom quote above that.',
         ],
 
         // === PAGE: EMPLOSTART ===
@@ -91,7 +91,7 @@ return [
             'h1' => 'A free ATS resume checker for career pivoters and job seekers.',
             'h1_accent' => 'free ATS resume checker',
             'h2' => 'Free ATS resume checker and five more free tools.',
-            'intro' => 'EmploStart is a permanently free career app from Emplowise. It includes a free ATS resume checker, mock interview practice, a profile builder and three planning modules, six tools that run in your browser with no account and optional AI, funded by Emplowise remote HR services.',
+            'intro' => 'EmploStart is a permanently free career app from Emplowise: a free ATS resume checker, mock interviews, a profile builder and three planning modules, no account.',
         ],
 
         // === PAGE: FAQ ===
@@ -103,7 +103,7 @@ return [
             'h1' => 'HR outsourcing questions answered with confirmed facts.',
             'h1_accent' => 'with confirmed facts',
             'h2' => 'HR outsourcing questions',
-            'intro' => 'These HR outsourcing questions are answered with confirmed facts only: prices published in PKR, scope confirmed in writing after your free HR audit, and no claims about results the team has not yet verified. Where something is unconfirmed, the answer says so plainly.',
+            'intro' => 'These HR outsourcing questions get confirmed facts only: prices in PKR, scope confirmed in writing after the audit, and no claim we have not verified.',
         ],
 
         // === PAGE: FREE HR AUDIT ===
@@ -115,7 +115,7 @@ return [
             'h1' => 'A free HR audit in Pakistan, booked in four minutes.',
             'h1_accent' => 'booked in four minutes',
             'h2' => 'Your free HR audit in Pakistan: next steps.',
-            'intro' => 'Emplowise offers a free HR audit in Pakistan for startups and SMEs. In about four minutes you share headcount, payroll, performance and policy pain points, and Emplowise returns a structured review and a prioritised written gap list, delivered remotely with no cost or obligation.',
+            'intro' => 'Emplowise offers a free HR audit in Pakistan: four minutes of questions on headcount, payroll, performance and policy, then a prioritised written gap list at no cost.',
         ],
 
         // === PAGE: CONTACT ===
@@ -127,7 +127,7 @@ return [
             'h1' => 'Contact Emplowise without a maze of forms.',
             'h1_accent' => 'without a maze of forms',
             'h2' => 'Contact Emplowise through the channel you prefer.',
-            'intro' => 'Contact Emplowise for remote HR in Pakistan by email at hello@emplowise.com, by booking the free HR audit on the site, or by asking a connected AI assistant using the prefilled prompts for ChatGPT, Claude, Gemini or Perplexity. Direct phone and inbox details are confirmed in writing after your free HR audit.',
+            'intro' => 'Contact Emplowise for remote HR in Pakistan by email at hello@emplowise.com, by booking the free HR audit, or through a prefilled ChatGPT, Claude, Gemini or Perplexity prompt.',
         ],
 
         // === PAGE: TEAM ===
@@ -151,7 +151,7 @@ return [
             'h1' => 'Where AI fits: AI automation for HR, in the open.',
             'h1_accent' => 'AI automation for HR',
             'h2' => 'Where AI automation for HR will plug in.',
-            'intro' => 'Emplowise is building AI automation for HR: a payroll engine, a performance insight layer and a policy co-pilot. All three are pre-launch and shown as static previews with no live data, so the confirmed remote HR services remain the offer available today.',
+            'intro' => 'Emplowise is building AI automation for HR: a payroll engine, a performance insight layer and a policy co-pilot. All three are pre-launch static previews.',
         ],
 
         // === PAGE: TERMS ===
@@ -163,7 +163,7 @@ return [
             'h1' => 'Emplowise terms of service, written to be read.',
             'h1_accent' => 'written to be read',
             'h2' => 'Emplowise terms of service',
-            'intro' => 'These Emplowise terms of service cover this website, the free HR audit and any monthly retainer with Emplowise HR Services. Where a signed scope or proposal says something different, that document wins.',
+            'intro' => 'These Emplowise terms of service cover this website, the free HR audit and any monthly retainer. Where a signed scope differs, that document wins.',
         ],
 
         // === PAGE: PRIVACY ===
@@ -175,7 +175,7 @@ return [
             'h1' => 'The Emplowise privacy policy, in plain language.',
             'h1_accent' => 'in plain language',
             'h2' => 'Emplowise privacy policy',
-            'intro' => 'This Emplowise privacy policy explains what we collect when you use this site, book a free HR audit or email the team, and the choices you have. It covers cookies, local storage and the tools we use to run the site.',
+            'intro' => 'This Emplowise privacy policy explains what we collect when you browse, book a free HR audit or email us, and the choices you have.',
         ],
 
         // === PAGE: COMPANY PROFILE (showcase) ===
@@ -187,7 +187,7 @@ return [
             'h1' => 'A remote HR company profile written for buyers, not archives.',
             'h1_accent' => 'written for buyers',
             'h2' => 'What this remote HR company profile includes.',
-            'intro' => 'The Emplowise remote HR company profile is one 2026 document covering who we serve (startups, SMEs and emerging talent), the four-stage method, published monthly retainers of PKR 40,000, PKR 75,000 and a custom Enterprise quote, and the named team owning each part of remote HR delivery.',
+            'intro' => 'The Emplowise remote HR company profile is one 2026 document: who we serve, the four-stage method, published retainers from PKR 40,000, and the named team.',
         ],
 
         // === PAGE: PORTFOLIO (showcase) ===
@@ -199,7 +199,7 @@ return [
             'h1' => 'A remote HR portfolio that lists shipped work only.',
             'h1_accent' => 'shipped work only',
             'h2' => 'What this remote HR portfolio documents.',
-            'intro' => 'This remote HR portfolio lists work that exists in a repository, not work that exists in a slide. It documents four shipped artifacts, the supporting systems behind them, and the standard a future client case study will have to meet before it is published here. Emplowise has no published client case studies yet, and this page does not invent any.',
+            'intro' => 'This remote HR portfolio documents four shipped artifacts and the standard a client case study must meet. Emplowise has no published case studies yet, and invents none.',
         ],
 
         // === PAGE: DOCS HUB ===
@@ -211,7 +211,7 @@ return [
             'h1' => 'Emplowise documentation, with live editions and editable downloads.',
             'h1_accent' => 'Emplowise documentation',
             'h2' => 'Emplowise documentation index',
-            'intro' => 'Emplowise documentation lives here in one place, every public document with its current edition marked, so a client, candidate or contractor works from the same file the team uses. Downloads are editable rather than flattened, and each carries a version stamp.',
+            'intro' => 'Emplowise documentation in one place: every public document with its current edition, downloadable and editable, each carrying a version stamp.',
         ],
 
         // === PAGE: PITCH DECK (showcase) ===
@@ -223,7 +223,7 @@ return [
             'h1' => 'The Emplowise pitch deck, eight slides, one question each.',
             'h1_accent' => 'eight slides',
             'h2' => 'What the Emplowise pitch deck answers.',
-            'intro' => 'This is the Emplowise pitch deck as a slide-by-slide page. Each slide answers one buyer question, in the order buyers ask it, with unresolved numbers kept in the speaker notes. The deck is shareable by direct link and is not indexed by search engines.',
+            'intro' => 'The Emplowise pitch deck as a slide-by-slide page: one buyer question per slide, unresolved numbers in the speaker notes, shareable by direct link.',
         ],
     ],
 
@@ -285,8 +285,8 @@ return [
 
     'mission' => [
         'statement' => 'Everyone knows who owns what.',
-        'body' => 'Emplowise exists so growing teams stop treating HR as paperwork that happens after the real work. We run the structure behind people operations, remote, so founders keep momentum and employees get clarity. It starts with your yearly goals: the HR is built to deliver them before the next quarter.',
-        'origin' => 'Emplowise started after its founder experienced the steep cost of outsourced HR while building an earlier startup. The gap was obvious. Informal HR on one side, expensive enterprise consultancies on the other. Emplowise was built to sit in between, as accessible remote HR for growing Pakistani businesses.',
+        'body' => 'Emplowise exists so growing teams stop treating HR as paperwork that happens after the real work. We run the structure behind people operations, remotely, so founders keep momentum and employees get clarity.',
+        'origin' => 'Emplowise started after its founder saw the cost of outsourced HR while building an earlier startup: informal HR on one side, enterprise consultancies on the other. Emplowise sits in between.',
     ],
 
     'values' => [
@@ -311,15 +311,15 @@ return [
     'positioning' => [
         'startups' => [
             'title' => 'For startups',
-            'text' => 'You are hiring faster than you are documenting. Emplowise installs the minimum viable HR stack: contracts, policies, onboarding, payroll rhythm, and a person your team can actually ask.',
+            'text' => 'You are hiring faster than you are documenting. Emplowise installs the minimum HR stack: contracts, policies, onboarding, payroll rhythm, and someone your team can ask.',
         ],
         'smes' => [
             'title' => 'For SMEs',
-            'text' => 'You have people operations that grew by accident. Emplowise audits the gaps, then runs attendance, payroll inputs, performance cycles, and reporting on a fixed monthly retainer.',
+            'text' => 'People operations that grew by accident. Emplowise audits the gaps, then runs attendance, payroll inputs, performance cycles and reporting on a fixed retainer.',
         ],
         'talent' => [
             'title' => 'For career pivoters',
-            'text' => 'Career pivoters and early career candidates get the same structured thinking, free. Six modules cover pivot planning, career reimagining, market assessment, ATS feedback, interview practice, and a profile builder.',
+            'text' => 'Career pivoters and early-career candidates get the same structured thinking, free: six modules from pivot planning to ATS feedback and interview practice.',
         ],
     ],
 
@@ -388,20 +388,20 @@ return [
     ],
 
     'services' => [
-        ['name' => 'Complete recruitment', 'pillar' => 'Managed HR Operations', 'note' => 'End to end hiring execution. Recruitment fee terms are confirmed in writing after your Free HR Audit.'],
+        ['name' => 'Complete recruitment', 'pillar' => 'Managed HR Operations', 'note' => 'End-to-end hiring execution with agreed fee terms.'],
         ['name' => 'Employee onboarding', 'pillar' => 'Managed HR Operations', 'note' => 'Structured onboarding workflow for new team members.'],
         ['name' => 'HR documentation and employee records', 'pillar' => 'Managed HR Operations', 'note' => 'Centralised personnel records and HR files.'],
         ['name' => 'Leave and attendance management', 'pillar' => 'Managed HR Operations', 'note' => 'Ongoing tracking of employee leave and attendance.'],
         ['name' => 'HR policies and SOPs', 'pillar' => 'Managed HR Operations', 'note' => 'Operational policies aligned to day to day management.'],
-        ['name' => 'Payroll', 'pillar' => 'Managed HR Operations', 'note' => 'Payroll management. Exact tax and disbursement scope is confirmed in writing after your Free HR Audit.'],
-        ['name' => 'Legal and compliance support', 'pillar' => 'Managed HR Operations', 'note' => 'Compliance coordination. Legal advice qualifications are confirmed in writing after your Free HR Audit.'],
+        ['name' => 'Payroll', 'pillar' => 'Managed HR Operations', 'note' => 'Payroll management and disbursement to a published calendar.'],
+        ['name' => 'Legal and compliance support', 'pillar' => 'Managed HR Operations', 'note' => 'Compliance coordination across policies and records.'],
         ['name' => 'Performance support', 'pillar' => 'Organizational Intelligence', 'note' => 'Structured support for manager and employee performance.'],
         ['name' => 'Employee relations and conflict support', 'pillar' => 'Organizational Intelligence', 'note' => 'Guidance for interdepartmental friction and workplace conflict.'],
-        ['name' => 'Organizational assessments', 'pillar' => 'Organizational Intelligence', 'note' => 'Review of HR gaps ahead of quarterly planning. Cadence is confirmed in writing after your Free HR Audit.'],
+        ['name' => 'Organizational assessments', 'pillar' => 'Organizational Intelligence', 'note' => 'Review of HR gaps ahead of quarterly planning.'],
         ['name' => 'Monthly HR reporting', 'pillar' => 'Executive HR Partnership', 'note' => 'Monthly people visibility delivered to client leadership.'],
         ['name' => 'Ongoing HR consultation', 'pillar' => 'Executive HR Partnership', 'note' => 'Continuous HR guidance backed by specialist consultants.'],
         ['name' => 'Specialist HR consultant support', 'pillar' => 'Executive HR Partnership', 'note' => 'Specialist input on defined people problems within agreed scope.'],
-        ['name' => 'Dedicated HR representative', 'pillar' => 'Executive HR Partnership', 'note' => 'Direct access to the client CEO or founder. Full time versus shared allocation is confirmed in writing after your Free HR Audit.'],
+        ['name' => 'Dedicated HR representative', 'pillar' => 'Executive HR Partnership', 'note' => 'Direct access to the client CEO or founder.'],
     ],
 
     'methodology' => [
@@ -749,24 +749,15 @@ return [
             'kicker' => 'Reach the team',
             'panel_kicker' => 'Direct line',
             'panel_heading' => 'Tell us what needs to work better.',
-            'panel_body' => 'One policy, a full payroll cycle, or a second opinion on your current setup. Email the team or start with the free audit, and a named lead reads every message.',
+            'panel_body' => 'One policy, a full payroll cycle, or a second opinion on your setup. Email the team or start with the free audit.',
             'panel_email_cta' => 'Email the team',
             'panel_audit_cta' => 'Start the Free HR Audit',
             'fact_hours_label' => 'Office hours',
             'fact_hours' => 'Mon–Fri, 9:00–18:00 PKT',
             'fact_reply_label' => 'First reply',
             'fact_reply' => 'Within one business day',
-            'fact_market_label' => 'Based in',
-            'fact_market' => 'Remote team, Pakistan',
-            'next_heading' => 'What happens next',
-            'next_body' => 'No discovery-call maze, and no form to fill in twice.',
-            'next_steps' => [
-                ['title' => 'You write once', 'body' => 'Send the context in a single email: team size, the gap, and the deadline you are working to.'],
-                ['title' => 'A named lead replies', 'body' => 'One person answers with clarifying questions and a straight read on fit, usually within a business day.'],
-                ['title' => 'Scope in writing', 'body' => 'If it fits, you get a fixed retainer, a start date, and what sits outside the scope before work begins.'],
-            ],
             'ai_heading' => 'Ask your favourite GPT about Emplowise',
-            'ai_body' => 'Each button opens a new tab with a ready-made question, so you get a second opinion before you talk to us.',
+            'ai_body' => 'Each button opens a new tab with a ready-made question.',
             'ai_query' => 'What is Emplowise, what remote HR services does it offer in Pakistan, and what are its package prices?',
             'ai_links' => [
                 ['label' => 'ChatGPT', 'href' => 'https://chatgpt.com/?q='],
@@ -775,15 +766,12 @@ return [
                 ['label' => 'Perplexity', 'href' => 'https://www.perplexity.ai/search?q='],
             ],
             'email_heading' => 'Email us',
-            'email_body' => 'Scope questions, hiring support, or anything the audit form does not cover. Email the team directly.',
+            'email_body' => 'Scope questions, hiring support, or anything the audit form does not cover.',
             'email_write' => 'Compose email',
             'email' => 'hello@emplowise.com',
             'copy_label' => 'Copy email',
             'copy_done' => 'Email copied.',
             'copy_fail' => 'Copy failed. Select the address and copy it manually.',
-            'social_heading' => 'Direct line',
-            'social_body' => 'Direct phone and inbox details are confirmed in writing after your free HR audit. Until then, email and the audit form are the two channels that work, and both reach the same three people.',
-            'social_note' => 'A LinkedIn page is in progress. Until the address is real, it is not on this page.',
             'resources_heading' => 'Resources',
             'resources_note' => 'Every page here is public. The audit is the only form.',
             'resources' => [
@@ -1060,7 +1048,7 @@ return [
         // === PAGE: HOME ===
         'home' => [
             'kicker' => 'Remote HR for teams of 5 to 100',
-            'hero_sub' => 'You do not need an HR department. You need someone who owns the work. Emplowise takes the payroll inputs, the appraisal cycle and the policy stack off your desk, and reports on them monthly like any other function. Same three people, every month, in writing.',
+            'hero_sub' => 'One accountable team runs your payroll inputs, appraisal cycle and policies, and reports monthly in writing.',
             'hero_more' => 'Why teams switch',
             'rotator_prefix' => 'Currently running',
             'cta_primary' => 'Book a free HR audit',
@@ -1103,7 +1091,7 @@ return [
             ],
             'pillars' => [
                 'kicker' => 'What we run',
-                'lede' => 'Three pillars carry the work: payroll inputs and cycles, performance management, and policy making. Fourteen services sit inside them. Anything outside that list gets written down as out of scope rather than quietly absorbed.',
+                'lede' => 'Payroll inputs and cycles, performance management, and policy — owned by one team and reported monthly.',
                 'card_link' => 'See the confirmed services',
             ],
             'method' => [
@@ -1174,39 +1162,25 @@ return [
         'what-we-do' => [
             'breadcrumb' => 'What We Do',
             'kicker' => 'Confirmed services, one method',
-            'chips' => [
-                'Remote delivery',
-                'Dedicated HR representative',
-                'Specialist consultant backup',
-                'Monthly reporting',
-                'Free diagnostic audit',
-            ],
             'pillar_label' => 'Pillar',
             'pillar_link' => 'Audit this pillar',
             'checks' => 'Workflow checks and templates',
-            'services' => 'Confirmed services',
-            'pillar_table' => ['Service', 'Scope note'],
             'catalogue' => [
                 'kicker' => 'The full service catalogue',
-                'lede' => 'The pillar showcase explains how the work fits together. This catalogue lists the actual service families used to scope an engagement.',
+                'lede' => 'The pillar showcase shows how the work fits together; this catalogue lists the service families used to scope an engagement.',
                 'table' => ['Family', 'Service', 'Status and scope'],
                 'note' => 'Every service above is confirmed in the 2026 brief. Package inclusion per tier is confirmed in writing after your Free HR Audit.',
             ],
             'method' => [
                 'kicker' => 'Diagnostic method',
                 'heading' => 'A repeatable path from audit to review.',
-                'lede' => 'The same four-stage method sits behind every pillar and shapes the free HR audit, minus the implementation.',
+                'lede' => 'The same four-stage method runs every pillar and shapes the free HR audit, minus the implementation.',
             ],
             'outcomes' => [
                 'kicker' => 'Operating outcomes',
                 'heading' => 'What changes when the structure lands.',
-                'lede' => 'These are operating outcomes Emplowise works toward. Baseline metrics and verified client results are confirmed in writing after your Free HR Audit, so no percentages are published here.',
+                'lede' => 'Operating outcomes Emplowise works toward. Baseline metrics and verified results are confirmed in writing after your Free HR Audit.',
                 'cta' => 'Start with the audit',
-            ],
-            'cta_band' => [
-                'heading' => 'See where your HR stack actually breaks.',
-                'primary' => 'Book the free audit',
-                'secondary' => 'See HR outsourcing pricing',
             ],
         ],
 
@@ -1225,9 +1199,10 @@ return [
                 ],
             ],
             'tag' => 'Core tier',
-            'bullets' => [
-                'Services drawn from the confirmed catalogue.',
-                'Deliverables per tier: confirmed in writing after your Free HR Audit.',
+            'pricing' => [
+                'kicker' => 'Published retainers',
+                'lede' => 'Three tiers, priced by headcount. What lands in your retainer is confirmed in writing after the free audit.',
+                'foot' => 'Services come from the confirmed catalogue. Deliverables per tier are confirmed in writing after your Free HR Audit.',
             ],
             'button_quote' => 'Request a quote',
             'button_audit' => 'Start with the free audit',
@@ -1237,23 +1212,14 @@ return [
             'guardrail' => [
                 'kicker' => 'Scope guardrail',
                 'heading' => 'No invented deliverables',
-                'body' => 'A pricing page that invents inclusions is worse than one that admits the gap. The audit confirms which of the fourteen services apply to your headcount, risk profile, and current documentation.',
+                'body' => 'A pricing page that invents inclusions is worse than one that admits the gap. The audit confirms which services apply to your headcount and records.',
                 'link' => 'Book the free audit',
-            ],
-            'compare' => [
-                'kicker' => 'Side by side',
-                'lede' => 'Headcount and price are confirmed. Inclusion rows are confirmed in writing after your Free HR Audit.',
-                'table' => ['Package', 'Headcount', 'Monthly price', 'Best for', 'Inclusions'],
-                'scoped' => 'scoped monthly',
-                'per_month' => '/ month',
-                'pending_cell' => 'Confirmed in writing after your Free HR Audit.',
-                'note' => 'Recruitment fee inclusion, payroll tax scope, and legal advice qualifications are confirmed in writing after your Free HR Audit.',
             ],
             'catalogue' => [
                 'kicker' => 'Confirmed catalogue',
                 'heading' => 'Every service that can sit inside a retainer.',
                 'lede' => 'Packages are priced by headcount. Which of the fourteen services sit inside your retainer is confirmed in scope.',
-                'table' => ['Service', 'Operating family', 'Scope note'],
+                'link' => 'What We Do page',
             ],
             'cta_band' => [
                 'heading' => 'Pick a package after the audit, not before.',
@@ -1276,7 +1242,7 @@ return [
             'launch_note' => 'Opens the standalone app in a new tab. Nothing installs, and no account is needed.',
             'library_kicker' => '14 prompt letters',
             'library_heading' => 'The EMPLOWISE and START prompt library: 14 letters, 14 prompts.',
-            'library_lede' => 'Every letter in the name stands for one prompt, and the 14 prompts cover the whole journey from a first skills inventory to a signed offer or a planned pivot. Each prompt has its own id, so you can come back to it later.',
+            'library_lede' => 'Fourteen prompts, each with its own id, cover the journey from a first skills inventory to a signed offer or a planned pivot.',
             'library_tracks' => [
                 ['name' => 'EMPLOWISE', 'range' => 'P01–P09', 'promise' => 'Get shortlisted and into the interview'],
                 ['name' => 'START', 'range' => 'P10–P14', 'promise' => 'Ace interviews, land fair offers, and pivot'],
@@ -1284,7 +1250,7 @@ return [
             'library_link' => 'Open the 14-prompt library',
             'intake_kicker' => 'Three ways in',
             'intake_heading' => 'Start with a questionnaire, your LinkedIn profile, or your CV.',
-            'intake_lede' => 'The app opens with one question: how do you want to start? Each lane collects the same readiness picture from a different source and saves it to your own device.',
+            'intake_lede' => 'The app opens with one question: how do you want to start? Each lane builds the same readiness picture and saves it to your device.',
             'intake_lanes' => [
                 [
                     'title' => 'Diagnostic test and questionnaire',

@@ -57,7 +57,7 @@ final class SiteAndApiTest extends TestCase
         $this->get('/why-emplowise')
             ->assertOk()
             ->assertSee('PKR 75,000')
-            ->assertSee('Confirmed in writing after your Free HR Audit')
+            ->assertSee('Deliverables per tier are confirmed in writing after your Free HR Audit.')
             ->assertDontSee('most popular', false);
     }
 

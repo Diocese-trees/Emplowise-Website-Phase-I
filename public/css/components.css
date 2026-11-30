@@ -607,25 +607,21 @@ textarea.input,
 ------------------------------------------------------------------- */
 
 .accordion {
-    display: grid;
-    gap: 0.65rem;
+    display: block;
+    border-top: 1px solid var(--line);
 }
 
 .acc-item {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
-    box-shadow: var(--shadow-xs);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
     overflow: hidden;
-    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
-.acc-item:hover { border-color: rgba(13, 148, 136, 0.3); }
-
 .acc-item.is-open {
-    border-color: rgba(13, 148, 136, 0.42);
-    box-shadow: var(--shadow-sm);
-    background: linear-gradient(180deg, rgba(240, 249, 249, 0.75), var(--white) 60%);
+    border-color: var(--line);
+    background: transparent;
 }
 
 .acc-trigger {
@@ -634,7 +630,7 @@ textarea.input,
     align-items: center;
     justify-content: space-between;
     gap: var(--s-4);
-    padding: 1.1rem 1.25rem;
+    padding: 1.05rem 0;
     background: none;
     border: 0;
     text-align: left;
@@ -650,12 +646,11 @@ textarea.input,
 .acc-icon {
     position: relative;
     flex: 0 0 auto;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(13, 148, 136, 0.1);
+    width: 20px;
+    height: 20px;
+    background: transparent;
     color: var(--teal-deep);
-    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease-spring);
+    transition: transform var(--dur) var(--ease-spring);
 }
 
 .acc-icon::before,
@@ -666,12 +661,10 @@ textarea.input,
     border-radius: 2px;
 }
 
-.acc-icon::before { top: 13px; left: 8px; width: 12px; height: 2px; }
-.acc-icon::after { top: 8px; left: 13px; width: 2px; height: 12px; transition: transform var(--dur) var(--ease); }
+.acc-icon::before { top: 9px; left: 3px; width: 14px; height: 2px; }
+.acc-icon::after { top: 3px; left: 9px; width: 2px; height: 14px; transition: transform var(--dur) var(--ease); }
 
 .acc-trigger[aria-expanded="true"] .acc-icon {
-    background: var(--teal);
-    color: var(--white);
     transform: rotate(180deg);
 }
 
@@ -679,7 +672,7 @@ textarea.input,
 
 .acc-panel {
     display: none;
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 0 1.15rem;
     max-width: 74ch;
     color: var(--slate-600);
     animation: acc-in 0.35s var(--ease-out);
