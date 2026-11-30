@@ -29,6 +29,9 @@ each commit body carries the detail. Dates are the commit dates.
 - UX gate: the hero CTA height comparison now rounds the fractional
   `bounding_box` value before checking 44px, so mobile emulation can no longer
   report a 44px target as 43.9999px. The requirement is unchanged.
+- README now opens with a Screenshots section: ten captures from the static
+  export in `docs/media/` (seven light desktop pages, two dark, one phone home),
+  replacing the note that the repository carries no images.
 - Verified: 57 tests (902 assertions), SEO 15/15, ux-gate 275/275 light and
   dark, deterministic CSS bundle.
 

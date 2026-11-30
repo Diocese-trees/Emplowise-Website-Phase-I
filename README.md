@@ -9,6 +9,30 @@ Laravel 13 · PHP 8.3 · Blade · vanilla JS · SQLite · zero external front-en
 [![CI](https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml/badge.svg)](https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml)
 [![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?style=flat-square)](composer.json)
 
+## Screenshots
+
+Captured from the static export at 1440px wide, light theme, current `main`.
+
+| Meet Emplowise | Contact |
+| --- | --- |
+| ![Home page: navy hero with the operating stack panel and a teal primary call to action](docs/media/home.jpg) | ![Contact page: navy panel beside email, resources and AI assistant cards](docs/media/contact.jpg) |
+
+| What We Do | Why Emplowise |
+| --- | --- |
+| ![What We Do page: three pillars, each with its confirmed services](docs/media/what-we-do.jpg) | ![Why Emplowise page: three published retainer tiers priced by headcount](docs/media/why-emplowise.jpg) |
+
+| Free HR Audit | EmploStart |
+| --- | --- |
+| ![Free HR Audit page: four-step intake with the audit form](docs/media/free-hr-audit.jpg) | ![EmploStart page: launcher for the free career app](docs/media/emplostart.jpg) |
+
+| FAQ | Dark theme |
+| --- | --- |
+| ![FAQ page: flat accordion of questions](docs/media/faq.jpg) | ![Contact page in the dark theme](docs/media/contact-dark.jpg) |
+
+<p align="center">
+  <img src="docs/media/home-mobile.jpg" width="300" alt="Home page at phone width">
+</p>
+
 ## Contents
 
 | Area | What ships |
@@ -419,9 +443,10 @@ node tools/parity/check-chat-routing.mjs
 `.github/workflows/ci.yml` runs the same gate on every push and pull request:
 it rebuilds the CSS bundle and fails on a diff, checks JS syntax, runs the SEO
 audit and the test suite, and smoke-tests a keyless static export (`index.html`,
-`404.html`, the audit form and the CSP meta). Screenshots are local captures for
-review: `docs/screenshots/` is git-ignored, so the repository carries no image
-binaries.
+`404.html`, the audit form and the CSP meta). The screenshots above are the
+only screenshot binaries in the tree, in `docs/media/` (ten JPEGs: 1440px
+desktop captures plus one phone capture taken from the static export). Ad-hoc
+captures for review stay local: `docs/screenshots/` is git-ignored.
 
 ---
 
