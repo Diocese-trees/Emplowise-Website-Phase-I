@@ -201,11 +201,7 @@
 
 <a class="skip-link" href="#main">{{ $ui['skip_link'] }}</a>
 
-<div class="page-bg" aria-hidden="true">
-    <span class="aurora-1"></span>
-    <span class="aurora-2"></span>
-    <span class="aurora-3"></span>
-</div>
+<div class="page-bg" aria-hidden="true"></div>
 
 <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 

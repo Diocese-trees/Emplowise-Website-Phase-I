@@ -90,9 +90,6 @@
             <div class="grid-3">
                 @foreach ($positioning as $key => $position)
                     <article class="pos-card">
-                        <span class="pos-icon" aria-hidden="true">
-                            {{ $key === 'startups' ? 'S' : ($key === 'smes' ? 'M' : 'T') }}
-                        </span>
                         <h3>{{ $position['title'] }}</h3>
                         <p>{{ $position['text'] }}</p>
                         @if ($key === 'talent')

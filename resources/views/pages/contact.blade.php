@@ -49,28 +49,10 @@
                         <dt><x-icon name="mail" :size="15" />{{ $copy['fact_reply_label'] }}</dt>
                         <dd>{{ $copy['fact_reply'] }}</dd>
                     </div>
-                    <div class="contact-fact">
-                        <dt><x-icon name="shield-check" :size="15" />{{ $copy['fact_market_label'] }}</dt>
-                        <dd>{{ $copy['fact_market'] }}</dd>
-                    </div>
                 </dl>
             </section>
 
             <div class="contact-grid">
-                <section class="contact-card contact-steps contact-card--wide" aria-labelledby="contact-next-title">
-                    <h2 id="contact-next-title">{{ $copy['next_heading'] }}</h2>
-                    <p>{{ $copy['next_body'] }}</p>
-                    <ol class="contact-step-list">
-                        @foreach ($copy['next_steps'] as $index => $step)
-                            <li class="contact-step">
-                                <span class="contact-step-num">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                <h3>{{ $step['title'] }}</h3>
-                                <p>{{ $step['body'] }}</p>
-                            </li>
-                        @endforeach
-                    </ol>
-                </section>
-
                 <section class="contact-card" aria-labelledby="contact-email-title">
                     <h2 id="contact-email-title">{{ $copy['email_heading'] }}</h2>
                     <p>{{ $copy['email_body'] }}</p>
@@ -90,12 +72,6 @@
                         </button>
                     </div>
                     <p class="contact-copy-status" id="copy-feedback" role="status" aria-live="polite"></p>
-                </section>
-
-                <section class="contact-card" aria-labelledby="contact-social-title">
-                    <h2 id="contact-social-title">{{ $copy['social_heading'] }}</h2>
-                    <p>{{ $copy['social_body'] }}</p>
-                    <p class="contact-card-foot">{{ $copy['social_note'] }}</p>
                 </section>
 
                 <section class="contact-card contact-card--resources" aria-labelledby="contact-resources-title">

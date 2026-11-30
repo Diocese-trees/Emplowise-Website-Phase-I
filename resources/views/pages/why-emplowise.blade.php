@@ -41,6 +41,11 @@
 
     <section class="section">
         <div class="shell">
+            <div class="section-head">
+                <p class="kicker">{{ $copy['pricing']['kicker'] }}</p>
+                <h2>{{ $seo['h2'] }}</h2>
+                <p class="lede">{{ $copy['pricing']['lede'] }}</p>
+            </div>
             <div class="price-grid">
                 @foreach ($packages as $package)
                     <article class="price-card {{ $package['featured'] ? 'price-card--featured' : '' }}">
@@ -54,9 +59,6 @@
                         <ul class="price-list">
                             <li>{{ $package['summary'] }}</li>
                             <li>{{ $package['best_for'] }}</li>
-                            @foreach ($copy['bullets'] as $bullet)
-                                <li>{{ $bullet }}</li>
-                            @endforeach
                         </ul>
                         <p class="price-note">{{ $package['inclusions'] }}</p>
                         <a href="{{ route('free-hr-audit') }}" class="btn {{ $package['featured'] ? 'btn--light' : 'btn--ghost' }} btn--sm s8">
@@ -65,6 +67,7 @@
                     </article>
                 @endforeach
             </div>
+            <p class="price-foot">{{ $copy['pricing']['foot'] }}</p>
 
             <div class="grid-2 s9">
                 <div>
@@ -90,46 +93,6 @@
     <section class="section section--alt">
         <div class="shell">
             <div class="section-head">
-                <p class="kicker">{{ $copy['compare']['kicker'] }}</p>
-                <h2>{{ $seo['h2'] }}</h2>
-                <p class="lede">
-                    {{ $copy['compare']['lede'] }}
-                </p>
-            </div>
-
-            <div class="table-wrap" role="region" tabindex="0" aria-label="{{ $seo['h2'] }}">
-                <table class="data">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ $copy['compare']['table'][0] }}</th>
-                            <th scope="col">{{ $copy['compare']['table'][1] }}</th>
-                            <th scope="col">{{ $copy['compare']['table'][2] }}</th>
-                            <th scope="col">{{ $copy['compare']['table'][3] }}</th>
-                            <th scope="col">{{ $copy['compare']['table'][4] }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($packages as $package)
-                            <tr>
-                                <td>{{ $package['name'] }}</td>
-                                <td>{{ $package['capacity'] }}</td>
-                                <td>{{ $package['price_pkr'] === null ? $package['price_display'].' ('.$copy['compare']['scoped'].')' : $package['price_display'].' '.$copy['compare']['per_month'] }}</td>
-                                <td>{{ $package['best_for'] }}</td>
-                                <td class="is-pending">{{ $copy['compare']['pending_cell'] }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-            <p class="service-table-note">
-                {{ $copy['compare']['note'] }}
-            </p>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="shell">
-            <div class="section-head">
                 <p class="kicker">{{ $copy['catalogue']['kicker'] }}</p>
                 <h2>{{ $copy['catalogue']['heading'] }}</h2>
                 <p class="lede">
@@ -137,26 +100,23 @@
                 </p>
             </div>
 
-            <div class="table-wrap" role="region" tabindex="0" aria-label="{{ $copy['catalogue']['heading'] }}">
-                <table class="data">
-                    <thead>
-                        <tr>
-                            <th scope="col">{{ $copy['catalogue']['table'][0] }}</th>
-                            <th scope="col">{{ $copy['catalogue']['table'][1] }}</th>
-                            <th scope="col">{{ $copy['catalogue']['table'][2] }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($services as $service)
-                            <tr>
-                                <td>{{ $service['name'] }}</td>
-                                <td>{{ $service['pillar'] }}</td>
-                                <td>{{ $service['note'] }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="catalogue-grid">
+                @foreach (collect($services)->groupBy('pillar') as $family => $items)
+                    <div class="catalogue-col">
+                        <p class="catalogue-family">{{ $family }}</p>
+                        <ul class="catalogue-list">
+                            @foreach ($items as $service)
+                                <li>{{ $service['name'] }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
             </div>
+            <p class="service-table-note">
+                Service scope is set out on the
+                <a href="{{ route('what-we-do') }}">{{ $copy['catalogue']['link'] }}</a>.
+                Which services sit inside your retainer is confirmed after your Free HR Audit.
+            </p>
         </div>
     </section>
 

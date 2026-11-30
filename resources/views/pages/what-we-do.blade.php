@@ -23,18 +23,7 @@
 
     <section class="section section--tight">
         <div class="shell">
-            <div class="chip-row">
-                @foreach ($copy['chips'] as $index => $chip)
-                    <span class="chip {{ $index === 0 ? 'chip--teal' : ($index === 1 ? 'chip--teal' : '') }}">{{ $chip }}</span>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="section section--tight">
-        <div class="shell">
             @foreach ($pillars as $pillar)
-                @php($pillarServices = $servicesByPillar->flatten(1)->whereIn('name', $pillar['services']))
                 <article class="pillar-deep" id="{{ $pillar['slug'] }}">
                     <div>
                         <span class="pillar-deep-idx">{{ $copy['pillar_label'] }} {{ $pillar['number'] }}</span>
@@ -42,7 +31,7 @@
                         <p class="small muted s36">{{ $pillar['kicker'] }}</p>
                         <p class="s37">{{ $pillar['summary'] }}</p>
                         <p class="s38">
-                            <span class="badge badge--pending">{{ $pillar['status'] }}</span>
+                            <span class="badge">{{ $pillar['status'] }}</span>
                         </p>
                         <a href="{{ route('free-hr-audit') }}" class="link-arrow s1">{{ $copy['pillar_link'] }}</a>
                     </div>
@@ -55,28 +44,6 @@
                             @foreach ($pillar['automation'] as $item)
                                 <div class="auto-item"><span>{{ $item }}</span></div>
                             @endforeach
-                        </div>
-
-                        <h3 class="s40">
-                            {{ $copy['services'] }}
-                        </h3>
-                        <div class="table-wrap" role="region" tabindex="0" aria-label="{{ $pillar['name'] }} services">
-                            <table class="data">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">{{ $copy['pillar_table'][0] }}</th>
-                                        <th scope="col">{{ $copy['pillar_table'][1] }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($pillarServices as $service)
-                                        <tr>
-                                            <td>{{ $service['name'] }}</td>
-                                            <td>{{ $service['note'] }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
                         </div>
                     </div>
                 </article>
@@ -162,16 +129,6 @@
                     @endforeach
                 </ul>
                 <p class="small s42">{{ $outcomesNote }}</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta-band">
-        <div class="shell cta-inner">
-            <h2>{{ $copy['cta_band']['heading'] }}</h2>
-            <div class="cta-actions">
-                <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('why-emplowise') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
             </div>
         </div>
     </section>

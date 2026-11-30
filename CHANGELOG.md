@@ -4,6 +4,34 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Copy diet, warm-paper palette and a flatter home and contact (2026-11-30)
+
+- Cut the copy across the whole site to the same rhythm: intros are one to two
+  sentences, body blocks two to three lines and never more than four. All 15
+  SEO intros are shorter but keep their primary keyword; descriptions stay in
+  the 135–155 character window, so the SEO gate is untouched. Repeated
+  "confirmed in writing after your Free HR Audit" clauses were collapsed to one
+  price-foot sentence on the pricing page and one note under the catalogue.
+- Removed structural clutter rather than restyling it: the contact page drops
+  the market-fact line, the "what happens next" card and the social card; What
+  We Do drops the chip row, the per-pillar services table and the trailing CTA
+  band; Why Emplowise drops the per-card bullet lists, the compare table and
+  the twelve-row catalogue table in favour of a three-column catalogue of names.
+  Values, audiences, method steps, auto lists, accordions, the audit aside,
+  launcher stats and pledge points are now flat hairline rows or columns
+  instead of nested cards.
+- Repainted to a warm-paper canvas with teal-only accents. The cool ice/gray
+  surfaces become `--offwhite`, `--line`, `--surface-2/3` warm neutrals, and
+  decorative multi-hue gradients, aurora layers, grain and the purple CTA glow
+  are removed (the home hero keeps its navy/teal/aqua wash). Fonts, icons and
+  typography are unchanged; brand navy and teal stay the accent colours, with a
+  new `--teal-ink` for small text on tinted pills so AA holds in light and dark.
+- UX gate: the hero CTA height comparison now rounds the fractional
+  `bounding_box` value before checking 44px, so mobile emulation can no longer
+  report a 44px target as 43.9999px. The requirement is unchanged.
+- Verified: 57 tests (902 assertions), SEO 15/15, ux-gate 275/275 light and
+  dark, deterministic CSS bundle.
+
 ## Calmer home hero: brand-first and cheaper to paint (2026-11-29)
 
 - Removed the third (indigo) glow, the faint grid overlay and the noise layer

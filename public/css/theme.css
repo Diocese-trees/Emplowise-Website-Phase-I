@@ -60,12 +60,12 @@ html[data-theme="dark"] body {
 html[data-theme="dark"] body.page-ai { background: var(--d-page); }
 
 html[data-theme="dark"] .page-bg {
-    background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-        radial-gradient(120% 90% at 50% -10%, var(--d-surface-2) 0%, #061022 45%, var(--d-page) 100%);
+    background: var(--d-page);
 }
 
-html[data-theme="dark"] .page-bg span { opacity: 0.28; }
+html[data-theme="dark"] .page-bg::after {
+    background: radial-gradient(120% 70% at 50% -10%, rgba(94, 234, 212, 0.06), transparent 60%);
+}
 
 /* ---------------------------------------------------------------- type */
 
@@ -746,6 +746,8 @@ html[data-theme="dark"] .launcher-module-num,
 html[data-theme="dark"] .launcher-track-range,
 html[data-theme="dark"] .launcher-prompt-id,
 html[data-theme="dark"] .launcher-lane-num { color: var(--d-accent); }
+
+html[data-theme="dark"] .catalogue-family { color: var(--d-accent); }
 
 html[data-theme="dark"] #audit-status { color: var(--d-ink); }
 

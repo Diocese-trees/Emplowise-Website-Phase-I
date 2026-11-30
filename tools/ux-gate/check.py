@@ -135,10 +135,13 @@ def interactions(page) -> None:
     check("consent waits for intent", not page.locator("#consent").is_visible())
 
     cta = page.locator(".hero-actions .btn").first.bounding_box()
+    # bounding_box is fractional under mobile emulation, so a 44px target can
+    # report 43.9999; round before comparing to keep the 44px rule exact.
     check(
         "hero CTA inside first screen",
-        bool(cta) and cta["y"] + cta["height"] <= 844 and cta["height"] >= 44,
-        f"bottom={0 if not cta else round(cta['y'] + cta['height'])}",
+        bool(cta) and cta["y"] + cta["height"] <= 844 and round(cta["height"]) >= 44,
+        f"bottom={0 if not cta else round(cta['y'] + cta['height'])} "
+        f"h={0 if not cta else cta['height']:.4f}",
     )
 
     page.click("#nav-toggle")
