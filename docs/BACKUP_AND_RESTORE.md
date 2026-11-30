@@ -1,0 +1,55 @@
+# Backups and restore
+
+Every pass that edits more than a handful of files starts with a cold backup of
+both repositories. The backup is a copy of both repos at their pre-change
+state, so any pass can be undone without relying on memory or on the remote.
+
+Backup sets live **outside** this repository, under
+`/data/backups/<YYYYMMDD>-<label>/`, and are never committed: they are git
+history, not source, and committing them would double the repo. This file is
+the index of those sets and the instructions for using them.
+
+## Layout of a set
+
+| Item | What it is |
+| --- | --- |
+| `<repo>.bundle` | Complete history of the repo, all branches and tags, in one file |
+| `<repo>.git` | Bare mirror of the same history, ready to clone from |
+| `BACKUP.md` | Manifest for that set: sizes, verified HEADs, what changed after it |
+
+A set is only considered good once `git bundle verify` reports "The bundle
+records a complete history" for every bundle in it. A failed verify means the
+set is incomplete and must be retaken before work starts.
+
+## Restore a set
+
+```bash
+# Whole repo back to the recorded HEAD, from the mirror
+git clone /data/backups/<set>/<repo>.git restored
+git -C restored checkout <recorded-head>
+
+# Or from the bundle alone, if the mirror is gone
+git clone /data/backups/<set>/<repo>.bundle restored
+git -C restored branch -a
+```
+
+Generated CSS is not part of history; after any restore run
+`php artisan emplowise:bundle-css` before serving or screenshotting.
+
+## Sets
+
+| Date | Label | Pre-change HEAD (site) | What followed |
+| --- | --- | --- | --- |
+| 2026-11-30 | `copy-diet-and-palette` | `129cffd` | Copy diet, warm-paper palette, flatter home/contact/what-we-do/why pages; branch `review/copy-diet-palette`, PR #5 |
+
+## Undoing a pass
+
+Prefer reverting forward on a branch over rewriting `main`:
+
+```bash
+git revert --no-commit 90551da..HEAD   # on the pass branch
+git commit -m "revert: copy diet and palette pass"
+```
+
+If the pass was merged and deployed, revert on `main` and let the existing
+publish workflow redeploy; do not force-push a published branch.
