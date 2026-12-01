@@ -41,6 +41,7 @@ Generated CSS is not part of history; after any restore run
 | Date | Label | Pre-change HEAD (site) | What followed |
 | --- | --- | --- | --- |
 | 2026-11-30 | `copy-diet-and-palette` | `129cffd` | Copy diet, warm-paper palette, flatter home/contact/what-we-do/why pages; branch `review/copy-diet-palette`, PR #5 |
+| 2026-12-01 | `emplostart-positioning` | `65860fe` | EmploStart repositioned as a method against structural unemployment; branch `feat/emplostart-positioning`, PR #6. Site repo only; the standalone EmploStart app was not touched |
 
 ## Undoing a pass
 
