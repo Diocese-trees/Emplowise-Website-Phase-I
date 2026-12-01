@@ -4,6 +4,24 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## EmploStart repositioned as a method, not a tool (2026-12-01)
+
+- Rewrote the EmploStart page around what the product actually is: a mindset and
+  method for avoiding structural unemployment, not an app of tools, a PDF or a
+  prompt pack. The hero now names structural unemployment, the ATS checker
+  becomes step one, and a single hairline row sets out the four routes out: get
+  hired, win a client, upskill, build your own.
+- The 14 letters are framed as evidence requests with a written next step, not
+  prompts to paste; the six modules read as the carrying structure. Intake,
+  privacy and pledge copy follow the same language.
+- Same positioning propagates to the home launcher, the FAQ entries, the
+  company profile, the portfolio line, the docs library card (now "Letters
+  Library 2026") and the assistant's EmploStart answer in both the PHP service
+  and the browser knowledge base.
+- SEO locks hold: primary keyword still appears in title, h1, intro and h2;
+  description 142 characters. Verified: 57 tests (902 assertions), SEO 15/15,
+  ux-gate 275/275 light and dark, deterministic CSS bundle.
+
 ## Copy diet, warm-paper palette and a flatter home and contact (2026-11-30)
 
 - Cut the copy across the whole site to the same rhythm: intros are one to two

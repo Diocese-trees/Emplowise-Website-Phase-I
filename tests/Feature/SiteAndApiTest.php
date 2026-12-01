@@ -447,7 +447,7 @@ final class SiteAndApiTest extends TestCase
         $this->get('/faq')
             ->assertOk()
             ->assertSee($total.' questions')
-            ->assertSee('Yes. All five tools are free, with no account required.');
+            ->assertSee('Yes. All six modules are free, with no account.');
     }
 
     public function test_faq_accordion_is_wired_for_assistive_tech(): void

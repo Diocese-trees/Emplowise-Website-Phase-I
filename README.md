@@ -23,7 +23,7 @@ Captured from the static export at 1440px wide, light theme, current `main`.
 
 | Free HR Audit | EmploStart |
 | --- | --- |
-| ![Free HR Audit page: four-step intake with the audit form](docs/media/free-hr-audit.jpg) | ![EmploStart page: launcher for the free career app](docs/media/emplostart.jpg) |
+| ![Free HR Audit page: four-step intake with the audit form](docs/media/free-hr-audit.jpg) | ![EmploStart page: the free method and its four routes out](docs/media/emplostart.jpg) |
 
 | FAQ | Dark theme |
 | --- | --- |
@@ -40,7 +40,7 @@ Captured from the static export at 1440px wide, light theme, current `main`.
 | Public site | 15 pages: Meet Emplowise (home), Our Story, What We Do, Where's AI, Why Us, EmploStart, FAQ, Contact Us, Free HR Audit, Terms, Privacy, plus Company Profile, Portfolio, an eight-slide Pitch Deck and a Documentation hub |
 | Content model | 14 services, 3 pillars, 4 method stages, 3 packages, 22 FAQs, all copy driven from `config/emplowise.php` |
 | AI assistant | 18-intent grounded reply engine, 4–5 line hard cap, optional Qwen model, browser-side knowledge base so it works with no backend |
-| EmploStart | 6-module standalone app, linked from `/emplostart`: pivot planner, reimagination lab, market assessment, ATS score, interview prep, profile builder, plus 14 prompts. Local by default, AI opt-in |
+| EmploStart | A free method against structural unemployment, linked from `/emplostart`: an ATS resume checker, six modules and 14 letters aimed at a job, a client, a new skill or your own venture. Local by default, AI opt-in |
 | Free HR Audit | 4-step validated wizard, honeypot, reference numbers, SQLite persistence |
 | Brand kit | Canonical sources and generators live in `Emplowise-Docs`; this repo ships the synced 6 DOCX and 1 PPTX in `public/downloads/` and a mirror of `docs/brand-kit/`, see [`docs/README.md`](docs/README.md) |
 | Security | Enforced CSP, HSTS with preload on HTTPS, COOP/CORP, nosniff, frame denial, violation reporting |

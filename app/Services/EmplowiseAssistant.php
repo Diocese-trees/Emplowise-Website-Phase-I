@@ -79,7 +79,7 @@ final class EmplowiseAssistant
             'pricing' => ['price', 'pricing', 'cost', 'pkr', 'package', 'packages', 'starter', 'business', 'enterprise', 'how much', 'budget', 'charge', 'quote', 'fee', 'per month'],
             'pending' => ['pending', 'tbd', 'not disclosed', 'not published', 'unclear', 'not confirmed'],
             'audit' => ['audit', 'free hr', 'free audit', 'book', 'meeting', 'talk to', 'sign up', 'onboard me', 'consultation', 'get started'],
-            'emplostart' => ['emplostart', 'emplo start', 'career pivot', 'career change', 'career reimagination', 'market assessment', 'ats resume checker', 'student', 'internship', 'graduate', 'fresh grad', 'prompt library', 'linkedin'],
+            'emplostart' => ['emplostart', 'emplo start', 'career pivot', 'career change', 'career reimagination', 'market assessment', 'ats resume checker', 'student', 'internship', 'graduate', 'fresh grad', 'prompt library', '14 letters', 'linkedin'],
             'tools' => ['resume', 'cv', 'ats', 'interview', 'cover letter'],
             'payroll' => ['payroll', 'salary', 'tax', 'attendance', 'leave', 'onboarding', 'records', 'document'],
             'performance' => ['performance', 'review', 'appraisal', 'conflict', 'manager', 'kpi', 'okr'],
@@ -161,7 +161,7 @@ final class EmplowiseAssistant
             ],
             'tools' => [
                 ['label' => 'EmploStart', 'query' => 'What is in the EmploStart?'],
-                ['label' => 'Prompt library', 'query' => 'What is in the prompt library?'],
+                ['label' => 'The 14 letters', 'query' => 'What are the 14 letters?'],
                 ['label' => 'Profile help', 'query' => 'Can you help with my LinkedIn profile?'],
             ],
             'contact' => [
@@ -278,7 +278,7 @@ PROMPT;
         return match ($intent) {
             'pricing' => "Starter is PKR 40,000 a month for up to 20 employees.\nBusiness is PKR 75,000 a month for up to 50.\nEnterprise is custom above 50.\nExact inclusions are confirmed in writing after the free HR audit, so the audit scopes them.",
             'audit' => "The Free HR Audit is the front door.\nFill the form at /free-hr-audit and pick a morning, afternoon, or evening slot.\nWe map payroll, performance, and policy gaps before quoting anything.\nNo cost, no obligation.",
-            'emplostart' => "EmploStart is a permanently free career app, no account needed.\nSix modules: a career pivot planner, a career reimagination lab, a market assessment, an ATS resume checker, interview prep, and a profile builder.\nAll six run in the standalone app, linked from /emplostart.",
+            'emplostart' => "EmploStart is a free method for structural unemployment, not a tool.\nIt starts with an ATS resume checker and runs six modules toward one of four routes: a job, a client, a new skill, or your own venture.\nAll free in the browser from /emplostart, no account needed.",
             'tools' => "The ATS tool scores your resume against a job description out of 100.\nThe profile builder rewrites weak headlines and bullets, and offers 14 ready prompts.\nEverything runs locally in your browser, and AI is off until you opt in.\nAll free from /emplostart.",
             'payroll' => "Payroll, leave and attendance, onboarding, and employee records are confirmed services.\nTax, statutory contributions, and disbursement scope are confirmed in writing after the free HR audit.\nSo we confirm those before work starts.",
             'performance' => "Performance support, conflict guidance, organisational assessments, and monthly HR reporting are confirmed.\nAssessment cadence is confirmed in writing after the free HR audit.\nThe review cycle stays yours, we run the structure.",

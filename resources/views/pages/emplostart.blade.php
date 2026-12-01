@@ -54,6 +54,16 @@
                 <div class="launcher-stat"><b>0</b><span>{{ $copy['stats'][2] }}</span></div>
                 <div class="launcher-stat"><b>Off</b><span>{{ $copy['stats'][3] }}</span></div>
             </div>
+
+            <p class="launcher-paths-label">{{ $copy['paths_label'] }}</p>
+            <ul class="launcher-paths">
+                @foreach ($copy['paths'] as $path)
+                    <li class="launcher-path">
+                        <b>{{ $path['title'] }}</b>
+                        <p>{{ $path['text'] }}</p>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </section>
 

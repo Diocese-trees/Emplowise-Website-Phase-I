@@ -86,12 +86,12 @@ return [
         'emplostart' => [
             'primary_keyword' => 'free ATS resume checker',
             'secondary_keywords' => ['career pivot planning', 'mock interview practice'],
-            'title' => 'Free ATS Resume Checker and 6 Career Tools | Emplowise',
-            'description' => 'EmploStart is a permanently free career app: a free ATS resume checker, interview prep, profile builder and three planning modules. Runs in your browser.',
-            'h1' => 'A free ATS resume checker for career pivoters and job seekers.',
+            'title' => 'Free ATS resume checker and career method | Emplowise',
+            'description' => 'EmploStart is a free method against structural unemployment: a free ATS resume checker, then a route to a job, a client, a skill or a venture.',
+            'h1' => 'A free ATS resume checker, and the mindset behind it.',
             'h1_accent' => 'free ATS resume checker',
-            'h2' => 'Free ATS resume checker and five more free tools.',
-            'intro' => 'EmploStart is a permanently free career app from Emplowise: a free ATS resume checker, mock interviews, a profile builder and three planning modules, no account.',
+            'h2' => 'The free ATS resume checker is one step, not the method.',
+            'intro' => 'Structural unemployment happens when a role disappears faster than you can retrain. EmploStart is a free method for that moment: a free ATS resume checker opens it, then four routes out.',
         ],
 
         // === PAGE: FAQ ===
@@ -99,7 +99,7 @@ return [
             'primary_keyword' => 'HR outsourcing questions',
             'secondary_keywords' => ['Emplowise pricing answers', 'HR scope questions'],
             'title' => 'HR Outsourcing Questions, Answered With Facts | Emplowise',
-            'description' => 'Twenty-one answers to HR outsourcing questions in Pakistan: pricing from PKR 40,000, what a retainer includes, the free audit and the EmploStart tools.',
+            'description' => 'Twenty-one answers to HR outsourcing questions in Pakistan: pricing from PKR 40,000, what a retainer includes, the free audit and the EmploStart method.',
             'h1' => 'HR outsourcing questions answered with confirmed facts.',
             'h1_accent' => 'with confirmed facts',
             'h2' => 'HR outsourcing questions',
@@ -260,11 +260,11 @@ return [
     'fair_jobs_pledge' => [
         'kicker' => 'Fair jobs, fair wages',
         'heading' => 'Free because the HR work funds it.',
-        'body' => 'EmploStart is a permanently free public utility. Emplowise remote HR services fund it, so there is no account, payment, or advertising inside the tools.',
+        'body' => 'EmploStart is a free public method. Emplowise remote HR services fund it, so there is no account, payment, or advertising inside it.',
         'points' => [
             ['label' => 'SDG 4', 'text' => 'Quality education: free career learning for anyone with a browser.'],
             ['label' => 'SDG 8', 'text' => 'Decent work and economic growth: better-prepared candidates and clearer hiring.'],
-            ['label' => 'SDG 10', 'text' => 'Reduced inequalities: the same tools whether or not you can pay for coaching.'],
+            ['label' => 'SDG 10', 'text' => 'Reduced inequalities: the same method whether or not you can pay for coaching.'],
             ['label' => 'Generations', 'text' => 'Built for career pivoters, returners, and first-job candidates of every age.'],
             ['label' => 'Fair wages', 'text' => 'A voluntary pledge: no fabricated salary data, no pay-to-rank, and transparent benchmarking guidance.'],
         ],
@@ -280,7 +280,7 @@ return [
         ['id' => 'market', 'num' => '03', 'title' => 'Market Assessment', 'desc' => 'Role readiness, evidence gaps, and fair-wage negotiation readiness.', 'status' => 'Live'],
         ['id' => 'ats', 'num' => '04', 'title' => 'ATS Resume Analyzer', 'desc' => 'Score a resume against a posting, out of 100, with a fix list.', 'status' => 'Live'],
         ['id' => 'interview', 'num' => '05', 'title' => 'Interview Prep', 'desc' => 'Role and level questions with structured feedback and a model answer.', 'status' => 'Live'],
-        ['id' => 'profile', 'num' => '06', 'title' => 'Profile Builder', 'desc' => 'Headline, summary, bullets, an ATS resume, and 14 prompts.', 'status' => 'Live'],
+        ['id' => 'profile', 'num' => '06', 'title' => 'Profile Builder', 'desc' => 'Headline, summary, bullets, an ATS resume, and the 14 letters.', 'status' => 'Live'],
     ],
 
     'mission' => [
@@ -319,7 +319,7 @@ return [
         ],
         'talent' => [
             'title' => 'For career pivoters',
-            'text' => 'Career pivoters and early-career candidates get the same structured thinking, free: six modules from pivot planning to ATS feedback and interview practice.',
+            'text' => 'Career pivoters and early-career candidates get the same method, free: six modules for a job, a client, a new skill or a venture of their own.',
         ],
     ],
 
@@ -572,7 +572,7 @@ return [
             'items' => [
                 [
                     'q' => 'Is the EmploStart actually free?',
-                    'a' => 'Yes. All five tools are free, with no account required. They exist so early career candidates get structured feedback instead of guesswork.',
+                    'a' => 'Yes. All six modules are free, with no account. EmploStart is a method for structural unemployment, not a paid tool with a free tier.',
                 ],
                 [
                     'q' => 'How does the ATS score work?',
@@ -587,8 +587,8 @@ return [
                     'a' => 'Resume text and job descriptions are processed for the request and are not written to the database. Interview answers are also processed without storage.',
                 ],
                 [
-                    'q' => 'Can I use the prompt library for work?',
-                    'a' => 'Yes. Copy any prompt and adapt it. It is written for career pivoters, job seekers, and early career candidates.',
+                    'q' => 'Can I use the 14 letters for work?',
+                    'a' => 'Yes. Each letter is written for career pivoters, job seekers, freelancers and early career candidates. Adapt it to your own evidence.',
                 ],
             ],
         ],
@@ -1052,7 +1052,7 @@ return [
             'hero_more' => 'Why teams switch',
             'rotator_prefix' => 'Currently running',
             'cta_primary' => 'Book a free HR audit',
-            'cta_secondary' => 'Open the free EmploStart tools',
+            'cta_secondary' => 'Open the free EmploStart method',
             'proof' => [
                 ['label' => 'Delivery', 'value' => 'One remote HR team, backed by specialist consultants.'],
                 ['label' => 'Focus', 'value' => 'Payroll, performance, and policy on one monthly rhythm.'],
@@ -1110,9 +1110,9 @@ return [
             ],
             'student' => [
                 'kicker' => 'Free career modules',
-                'heading' => 'Six free career modules. No account. No cost.',
-                'lede' => 'EmploStart gives career pivoters ATS scoring, mock interviews, a resume builder, profile rewrites, and 14 prompts today, with three planning modules in the standalone app. The local engine runs even without an AI key.',
-                'cta_prompts' => 'Explore the :count prompts',
+                'heading' => 'Six modules. One method. No account. No cost.',
+                'lede' => 'EmploStart is the free method for structural unemployment: an ATS resume checker and six modules that end in a job, a client, a new skill or your own venture. It runs in your browser, with AI off by default.',
+                'cta_prompts' => 'Open the :count letters',
                 'cta_ats' => 'Score your resume',
             ],
             'cta_band' => [
@@ -1230,32 +1230,39 @@ return [
 
         // === PAGE: EMPLOSTART ===
         'emplostart' => [
-            'kicker' => 'Free career app',
-            'stats' => ['Free modules', 'Cost, forever', 'Accounts required', 'AI by default'],
+            'kicker' => 'Free career method',
+            'stats' => ['Modules in the method', 'Cost, forever', 'Accounts required', 'AI by default'],
+            'paths_label' => 'Four routes out',
+            'paths' => [
+                ['title' => 'Get hired', 'text' => 'Target roles you can defend, then pass the screen on evidence.'],
+                ['title' => 'Win a client', 'text' => 'Package what you already do into a service someone pays for.'],
+                ['title' => 'Upskill', 'text' => 'Close the gap that decides the next role, and prove it in weeks.'],
+                ['title' => 'Build your own', 'text' => 'Test a venture small enough to start before you leave.'],
+            ],
             'modules_kicker' => 'Six modules',
-            'modules_heading' => 'One free app, from first question to signed offer.',
-            'modules_lede' => 'Every module now lives in the standalone EmploStart app. This page is the map; the app is where the work happens.',
+            'modules_heading' => 'One method, from a first honest question to a signed offer.',
+            'modules_lede' => 'Not a PDF to read once, not a prompt pack to paste. Six working modules carry the method from where you are to the route you pick.',
             'modules_live' => 'Open in app',
             'modules_next' => 'In build',
             'launch_cta' => 'Open EmploStart',
             'launch_secondary' => 'See the six modules',
             'launch_note' => 'Opens the standalone app in a new tab. Nothing installs, and no account is needed.',
-            'library_kicker' => '14 prompt letters',
-            'library_heading' => 'The EMPLOWISE and START prompt library: 14 letters, 14 prompts.',
-            'library_lede' => 'Fourteen prompts, each with its own id, cover the journey from a first skills inventory to a signed offer or a planned pivot.',
+            'library_kicker' => '14 letters',
+            'library_heading' => 'Fourteen letters that ask for evidence, not a prompt to paste.',
+            'library_lede' => 'Each letter names one move in the method and ends with a written next step, from a skills inventory to a signed offer, a first client or a planned venture.',
             'library_tracks' => [
-                ['name' => 'EMPLOWISE', 'range' => 'P01–P09', 'promise' => 'Get shortlisted and into the interview'],
-                ['name' => 'START', 'range' => 'P10–P14', 'promise' => 'Ace interviews, land fair offers, and pivot'],
+                ['name' => 'EMPLOWISE', 'range' => 'P01–P09', 'promise' => 'Find the evidence, the role and the opening'],
+                ['name' => 'START', 'range' => 'P10–P14', 'promise' => 'Convert it into an offer, a client or a venture'],
             ],
-            'library_link' => 'Open the 14-prompt library',
+            'library_link' => 'Open the 14 letters',
             'intake_kicker' => 'Three ways in',
             'intake_heading' => 'Start with a questionnaire, your LinkedIn profile, or your CV.',
-            'intake_lede' => 'The app opens with one question: how do you want to start? Each lane builds the same readiness picture and saves it to your device.',
+            'intake_lede' => 'The method opens with one question: where are you now? Each lane builds the same readiness picture and keeps it on your device.',
             'intake_lanes' => [
                 [
                     'title' => 'Diagnostic test and questionnaire',
                     'desc' => 'Answer 12 plain questions about your work, evidence, and targets. It takes about 2 to 3 minutes.',
-                    'detail' => 'You get one of four readiness bands, plus the prompts that fit that band. There is no pass or fail, only a starting point.',
+                    'detail' => 'You get one of four readiness bands, plus the letters that fit that band. There is no pass or fail, only a starting point.',
                 ],
                 [
                     'title' => 'LinkedIn profile and gap questions',
@@ -1271,12 +1278,12 @@ return [
             'intake_note' => 'Each lane writes to a candidate vault that stays in your browser. Nothing is uploaded. Shared PC mode is session only: closing the tab wipes the vault.',
             'where_kicker' => 'What runs where',
             'where_heading' => 'Local by default. AI only when you choose it.',
-            'where_lede' => 'The app is built so the useful work happens in your browser. Artificial intelligence is an optional extra, never the default.',
+            'where_lede' => 'The method runs in your browser. Artificial intelligence is an optional extra, never the default.',
             'where_local_heading' => 'Runs locally in your browser',
             'where_local' => [
                 'All six modules work with no network call.',
                 'Nothing you type is uploaded, stored on a server, or sold.',
-                'No account, no payment, and no advertising inside the tools.',
+                'No account, no payment, and no advertising inside the modules.',
             ],
             'where_ai_heading' => 'Optional AI, off until you consent',
             'where_ai' => [
@@ -1498,13 +1505,13 @@ return [
                 'id' => 'employability',
                 'kicker' => 'Employability',
                 'heading' => 'The free career library candidates actually use.',
-                'intro' => 'The EMPLOWISE x START 14-prompt library, the three intake lanes, and the local candidate vault that powers EmploStart.',
+                'intro' => 'The EMPLOWISE x START 14-letter library, the three intake lanes, and the local candidate vault that powers EmploStart.',
                 'items' => [
                     [
-                        'title' => 'Prompt Library 2026',
-                        'desc' => 'Fourteen prompts, one per letter, plus the three intake lanes and the private vault rules.',
+                        'title' => 'Letters Library 2026',
+                        'desc' => 'Fourteen letters, one per move, plus the three intake lanes and the private vault rules.',
                         'path' => 'downloads/Emplowise-Start-Prompt-Library-2026.docx',
-                        'download_label' => 'Download the prompt library',
+                        'download_label' => 'Download the letters',
                     ],
                 ],
             ],

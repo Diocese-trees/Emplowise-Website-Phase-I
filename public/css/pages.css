@@ -2780,6 +2780,51 @@ body.page-ai { background: var(--surface-canvas); }
     color: var(--ink-muted);
 }
 
+/* Four routes out: one hairline row, no cards, so the method reads before
+   the modules do. */
+.launcher-paths-label {
+    margin: var(--s-6) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+
+.launcher-paths {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: var(--s-3) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.launcher-path {
+    padding: 1rem 1.25rem 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.launcher-path + .launcher-path {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+}
+
+.launcher-path b {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.launcher-path p {
+    margin: 0.35rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
 .launcher-modules {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3092,6 +3137,9 @@ body.page-ai { background: var(--surface-canvas); }
 @media (max-width: 1000px) {
     .launcher-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .launcher-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .launcher-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .launcher-path + .launcher-path { padding-left: 0; border-left: 0; }
+    .launcher-path:nth-child(2n) { padding-left: 1.25rem; border-left: 1px solid var(--line); }
     .launcher-library { grid-template-columns: 1fr; }
     .launcher-lanes { grid-template-columns: 1fr; }
     .pledge-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3100,8 +3148,12 @@ body.page-ai { background: var(--surface-canvas); }
 @media (max-width: 640px) {
     .launcher-modules,
     .launcher-stats,
+    .launcher-paths,
     .launcher-library,
     .launcher-lanes { grid-template-columns: 1fr; }
+
+    .launcher-path,
+    .launcher-path:nth-child(2n) { padding-left: 0; border-left: 0; }
 
     .pledge-points { grid-template-columns: 1fr; }
 
