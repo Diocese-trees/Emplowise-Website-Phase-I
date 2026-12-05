@@ -46,6 +46,7 @@ Generated CSS is not part of history; after any restore run
 | 2026-12-01 | `emplostart-app-copy` | app `b6b573b` | Same frame applied to the standalone EmploStart app: method-not-toolbox hero, four routes, prompts read as the 14 letters; branch `copy/method-not-toolbox`, PR #2, deployed by pages.yml. App repo only; internal identifiers untouched |
 | 2026-12-02 | `snapshot-both` | `ee586f9` / app `dcdb091` | Cold snapshot of both repos with clean trees, taken as a reference point rather than before a change. No pass followed it |
 | 2026-12-05 | `team-hierarchy` | `112bfbb` | Team section rebuilt as a founder bar plus a three-report hierarchy; Samarah Nabil removed, Umama Jamal and Farooq added. Site repo only |
+| 2026-12-05 | `logo-refresh` | `4f38c05` / app `dcdb091` | Brand icon replaced with the interlocking E monogram and green wedge across site rasters, favicons and the app lockup/icons; PR #10 site, PR #3 app |
 
 ## Undoing a pass
 
