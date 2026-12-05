@@ -43,10 +43,12 @@ still outstanding.
 | Reverse lockup, horizontal | Navy or deep teal grounds, dark mode footer | `logo-reverse.png`, `logo-reverse-375.png`, `logo-reverse-375.webp`, `logo-reverse-306.png`, `logo-reverse-306.webp`, `logo-reverse-250.webp`, `logo-reverse-204.webp`, `logo-reverse-125.webp`, `logo-reverse-102.webp` |
 | Standalone icon | Favicon, avatar, small square placements | `public/img/logo-mark.png`, `public/favicon.png`, `public/favicon.ico` |
 
-Construction: an isometric, layered "E" built from three stacked planes, paired
-with an uppercase EMPLOWISE wordmark. The mark carries the structure metaphor;
-the wordmark carries the name. Never separate the wordmark from the mark inside
-the horizontal lockups, and never re-letter the wordmark in another typeface.
+Construction: an isometric, interlocking "E" made from two Navy `#081B3E`
+plates whose split is picked out by a Green `#00A55B` wedge at the lower left
+(`#00C46A` on navy), paired with an uppercase EMPLOWISE wordmark. The mark
+carries the structure metaphor; the wordmark carries the name. Never separate
+the wordmark from the mark inside the horizontal lockups, and never re-letter
+the wordmark in another typeface.
 
 **SVG gap.** The repository has no `.svg` logo. Everything is a PNG or WebP
 derivative, which is why the site ships `<picture>` elements with fixed pixel
