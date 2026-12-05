@@ -167,8 +167,8 @@ Stripped from the DOCX and never rendered on the site.
   study, and under what terms.]
 - [To Verify: Baseline metrics the business already records (audits per month,
   retention, payroll cycle time) that could become tier 1 evidence.]
-- [To Verify: Permission to publish the 2,000+ employee engagement figure from
-  Samarah Nabil's bio as a company-level credential rather than a personal one.]
+- [To Verify: Permission to publish any employee-engagement figures from past HR
+  work as a company-level credential rather than a personal one.]
 - [To Verify: Whether the mirror repository can be cited publicly or must stay
   private.]
 - [To Verify: Any partner or accelerator relationship that could be named

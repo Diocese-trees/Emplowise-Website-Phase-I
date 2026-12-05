@@ -157,20 +157,19 @@ confirmed in writing after the audit.
 
 ## 08 Leadership and accountability
 
-Three people own strategy, marketing and people operations. They answer directly.
+A founder and advisor leads, and three specialists report to him, one each for marketing, psychology and legal work.
 
 | Name | Role | Focus |
 | --- | --- | --- |
-| Muhammad Ali | Advisor | Vision, governance and operational growth |
+| Muhammad Ali | Advisor and Founder | Vision, governance and operational growth |
 | Abdul Hadi | Co-Founder | Content Strategist and Strategic Marketer |
-| Samarah Nabil | Co-Founder | Senior HR Business Manager and Analyst |
+| Umama Jamal | Psychologist | Assessment, wellbeing and how teams behave under load |
+| Farooq | Legal | Contracts, policy wording and compliance |
 
-Samarah Nabil brings 9+ years in strategic HR, talent acquisition and performance
-management, having engaged and supported 2,000+ employees, and leads Emplowise's
-core people operations, analytics and organisational frameworks. Abdul Hadi
-works across brand narrative, growth strategy and partnerships, alongside
-founding roles at Emplowise and The Creative Nexus. Muhammad Ali advises on
-long-term vision and governance.
+Muhammad Ali founded Emplowise and sets vision and governance. Abdul Hadi owns
+brand narrative and growth, Umama Jamal turns how a team behaves into hiring and
+feedback decisions, and Farooq keeps contracts, policy wording and compliance
+sound.
 
 Portraits on the website are placeholders until the official shoot; the profiles
 themselves are confirmed.

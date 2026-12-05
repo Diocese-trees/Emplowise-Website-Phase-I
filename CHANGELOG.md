@@ -4,6 +4,23 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Team page rebuilt as a reporting line (2026-12-05)
+
+- Meet the team is no longer a three-tab window. Muhammad Ali sits in his own
+  bar across the top, labelled Advisor & Founder, and the three specialists
+  branch beneath him on one hairline rail: Abdul Hadi, Umama Jamal and Farooq.
+- Roster change: Samarah Nabil comes off the page. Umama Jamal (Psychologist)
+  and Farooq (Legal) join with short, role-based bios rather than invented
+  credentials. The advisor bio now says he founded the practice; the co-founder
+  bio is cut to two sentences so the cards sit level.
+- Kept the design language and dropped the props: same cream page, navy card,
+  teal hairline, mono micro-labels, numbered indexes and initials blocks until
+  the official shoot. The tab markup and its 60-line script are gone, so the
+  page now renders as one card with a real hierarchy instead of tab panels.
+  JSON-LD still emits one Person per profile, now four.
+- Verified: 57 tests (906 assertions), SEO 15/15 with a 143-character
+  description, ux-gate 275/275 light and dark, export plus static render.
+
 ## EmploStart repositioned as a method, not a tool (2026-12-01)
 
 - Rewrote the EmploStart page around what the product actually is: a mindset and

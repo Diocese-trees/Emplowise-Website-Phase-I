@@ -73,9 +73,9 @@ app/Http/Controllers     SiteController + API (chat, audit, csp report)
 app/Services             EmplowiseAssistant, AlibabaCloudClient
 app/Http/Middleware      SecurityHeaders, ForcePublicUrl
 config/emplowise.php     The single source of truth for every public word
-resources/views          Layout, 15 pages, chat partial, team showcase
+resources/views          Layout, 15 pages, chat partial, team hierarchy
 public/css               11 source stylesheets + 1 generated bundle (site.css)
-public/js                9 progressive-enhancement scripts (no build step)
+public/js                8 progressive-enhancement scripts (no build step)
 public/downloads         Editable DOCX/PPTX deliverables (brand-kit release)
 database/migrations      audit_requests, chat_messages
 tests/Feature            Tests covering pages, APIs, exports and headers
@@ -391,7 +391,7 @@ public/
         consent, chat, fonts, inline, showcase
         plus the generated site.css loaded by every page
   js/   app.js (site + audit wizard), chat.js, theme.js, consent.js,
-        faq.js, home.js, team.js, audit.js, deck.js
+        faq.js, home.js, audit.js, deck.js
 resources/views/
   layouts/app.blade.php
   partials/header.blade.php     # site shell: brand, Company dropdown, audit CTA
