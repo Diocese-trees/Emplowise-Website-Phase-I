@@ -48,6 +48,7 @@ Generated CSS is not part of history; after any restore run
 | 2026-12-05 | `team-hierarchy` | `112bfbb` | Team section rebuilt as a founder bar plus a three-report hierarchy; Samarah Nabil removed, Umama Jamal and Farooq added. Site repo only |
 | 2026-12-05 | `logo-refresh` | `4f38c05` / app `dcdb091` | Brand icon replaced with the interlocking E monogram and green wedge across site rasters, favicons and the app lockup/icons; PR #10 site, PR #3 app |
 | 2026-12-05 | `rail-bento` | `a89a706` / app `97572a8` | Landing cleanup, collapsible 240px/64px icon rail, team Accountability Bento Grid, tighter `what-we-are` sections, and the `npm run shots` extractor in both repos |
+| 2026-12-05 | `rail-bento-push` | `4b155ca` / app `dba042d` | Pre-push snapshot of the `feat/rail-bento` and `chore/screenshot-extractor` branches, including their README documentation |
 
 ## Undoing a pass
 
