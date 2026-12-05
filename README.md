@@ -274,6 +274,23 @@ mark for dark) with 125/250/375px WebP candidates and a PNG fallback; the CSS in
 are committed, and the static exporter only rewrites their `srcset` prefixes to
 the project base path.
 
+### Desktop rail
+
+From 1200px up the header becomes a fixed left column: 240px expanded, or a
+64px icon taskbar collapsed with labels as hover/focus tooltips. The toggle
+stores the choice under `emplowise:rail`; `ThemeBootstrap::SCRIPT` reads it
+before first paint, so the rail never flashes wide on load. The collapsed state
+is pure CSS (`html[data-rail="collapsed"]`), transitions run at 200ms ease-out,
+and the phone drawer below 1200px is unchanged.
+
+### Screenshot capture
+
+`npm run shots` runs `scripts/capture-pages.mjs` with Playwright chromium at
+1440x900, full page, animations disabled, scrolling first for lazy assets. The
+config covers the Emplowise and EmploStart landing pages and writes
+`screenshots/{repo}/{slug}.png`; the folder is git-ignored. Playwright is a
+dev-only dependency and is not needed to build or serve the site.
+
 ---
 
 ## Pages
@@ -308,6 +325,15 @@ All six engines run locally in the browser by default. AI is opt-in and only
 activates after explicit consent, and every result has a local fallback. The
 main site carries no tool runtime, no `/api/student/*` routes, and no engine
 scripts; the launcher only links out.
+
+### Team section
+
+`/what-we-are#team` renders the accountability bento grid from
+`emplowise.copy.team.profiles`: one full-width lead card, a three-card grid, and
+a "How we operate" strip. Each card shows a role pill, a one-line ownership
+statement, a monogram fallback while portraits are placeholders, and a native
+`<details>` scope disclosure with three bullets and a client touchpoint. No tab
+state or JavaScript is involved.
 
 ---
 
