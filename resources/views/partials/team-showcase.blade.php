@@ -12,46 +12,70 @@
     unset($reports[$leadIndex]);
 @endphp
 
-<div class="team-stage">
-    <div class="team-window">
-        <div class="team-lead">
+<div class="team-bento">
+    <article class="team-card team-card--lead">
+        <div class="team-card-portrait">
             @include('partials.team-portrait', ['profile' => $lead, 'size' => 'lead'])
-            <div class="team-lead-body">
-                <p class="team-role">{{ $lead['role'] }}</p>
-                <h3>{{ $lead['name'] }}</h3>
-                <p class="team-focus">
-                    <span>{{ $team['focus_label'] }}</span>
-                    {{ $lead['focus'] }}
-                </p>
-                <p class="team-bio">{{ $lead['bio'] }}</p>
-            </div>
         </div>
-
-        <div class="team-branch">
-            <span class="team-branch-label">{{ $team['chart_label'] }}</span>
+        <div class="team-card-body">
+            <p class="team-role">{{ $lead['role'] }}</p>
+            <h3>{{ $lead['name'] }}</h3>
+            <p class="team-owns">{{ $lead['owns'] }}</p>
+            <span class="team-social" aria-hidden="true"><x-icon name="linkedin" :size="15" /></span>
+            <details class="team-scope">
+                <summary>
+                    <span>Scope &amp; touchpoint</span>
+                </summary>
+                <div class="team-scope-body">
+                    <ul>
+                        @foreach ($lead['scope'] as $line)
+                            <li>{{ $line }}</li>
+                        @endforeach
+                    </ul>
+                    <p class="team-touchpoint"><span>Client touchpoint</span> {{ $lead['touchpoint'] }}</p>
+                </div>
+            </details>
         </div>
+    </article>
 
-        <ul class="team-chart" aria-label="{{ $team['chart_aria'] }}">
-            @foreach ($reports as $profile)
-                <li class="team-report">
-                    <div class="team-report-card">
-                        <div class="team-report-head">
-                            @include('partials.team-portrait', ['profile' => $profile, 'size' => 'sm'])
-                            <div class="team-report-id">
-                                <p class="team-role">{{ $profile['num'] }} · {{ $profile['role'] }}</p>
-                                <h3>{{ $profile['name'] }}</h3>
-                            </div>
+    <div class="team-grid">
+        @foreach ($reports as $profile)
+            <article class="team-card">
+                <div class="team-card-portrait">
+                    @include('partials.team-portrait', ['profile' => $profile, 'size' => 'card'])
+                </div>
+                <div class="team-card-body">
+                    <p class="team-role">{{ $profile['num'] }} · {{ $profile['role'] }}</p>
+                    <h3>{{ $profile['name'] }}</h3>
+                    <p class="team-owns">{{ $profile['owns'] }}</p>
+                    <span class="team-social" aria-hidden="true"><x-icon name="linkedin" :size="15" /></span>
+                    <details class="team-scope">
+                        <summary>
+                            <span>Scope &amp; touchpoint</span>
+                        </summary>
+                        <div class="team-scope-body">
+                            <ul>
+                                @foreach ($profile['scope'] as $line)
+                                    <li>{{ $line }}</li>
+                                @endforeach
+                            </ul>
+                            <p class="team-touchpoint"><span>Client touchpoint</span> {{ $profile['touchpoint'] }}</p>
                         </div>
-                        <p class="team-focus">
-                            <span>{{ $team['focus_label'] }}</span>
-                            {{ $profile['focus'] }}
-                        </p>
-                        <p class="team-bio">{{ $profile['bio'] }}</p>
-                    </div>
-                </li>
-            @endforeach
-        </ul>
+                    </details>
+                </div>
+            </article>
+        @endforeach
     </div>
+</div>
+
+<div class="team-operate" aria-label="{{ $team['operate_label'] }}">
+    @foreach ($team['operate'] as $index => $item)
+        <div class="team-operate-item">
+            <span class="team-operate-num">0{{ $index + 1 }}</span>
+            <h3>{{ $item['title'] }}</h3>
+            <p>{{ $item['text'] }}</p>
+        </div>
+    @endforeach
 </div>
 
 <p class="team-note">{{ $team['panel_note'] }}</p>

@@ -238,7 +238,14 @@ html[data-theme="dark"] .team-window {
 html[data-theme="dark"] .team-tabs { background: var(--d-surface-3); }
 
 html[data-theme="dark"] .team-tab-num,
-html[data-theme="dark"] .team-role { color: var(--d-accent); }
+html[data-theme="dark"] .team-role,
+html[data-theme="dark"] .team-operate-num { color: var(--d-accent); }
+
+html[data-theme="dark"] .team-social {
+    border-color: rgba(94, 234, 212, 0.28);
+    background: rgba(94, 234, 212, 0.08);
+    color: var(--d-accent);
+}
 
 html[data-theme="dark"] .team-tab-role { color: var(--d-ink-dim); }
 

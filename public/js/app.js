@@ -178,6 +178,39 @@
     }
 
     // -----------------------------------------------------------------
+    // Desktop rail: collapse to an icon taskbar, remembered per browser
+    // -----------------------------------------------------------------
+    const railToggle = document.getElementById('rail-toggle');
+    if (railToggle) {
+        const root = document.documentElement;
+        const RAIL_KEY = 'emplowise:rail';
+
+        const paintRail = function (collapsed) {
+            railToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            railToggle.setAttribute('aria-label', collapsed
+                ? railToggle.getAttribute('data-label-expand')
+                : railToggle.getAttribute('data-label-collapse'));
+        };
+
+        paintRail(root.getAttribute('data-rail') === 'collapsed');
+
+        railToggle.addEventListener('click', function () {
+            const collapsed = root.getAttribute('data-rail') !== 'collapsed';
+            if (collapsed) {
+                root.setAttribute('data-rail', 'collapsed');
+            } else {
+                root.removeAttribute('data-rail');
+            }
+            paintRail(collapsed);
+            try {
+                window.localStorage.setItem(RAIL_KEY, collapsed ? 'collapsed' : 'expanded');
+            } catch (error) {
+                // Private mode: the rail still toggles for this page.
+            }
+        });
+    }
+
+    // -----------------------------------------------------------------
     // Contact: copy the email address with inline confirmation
     // -----------------------------------------------------------------
     const copyEmail = document.getElementById('copy-email');

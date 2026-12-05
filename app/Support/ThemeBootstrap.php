@@ -16,7 +16,7 @@ namespace App\Support;
  */
 final class ThemeBootstrap
 {
-    public const SCRIPT = "(function(){var r=document.documentElement,k='emplowise:theme',s=null,t;try{s=window.localStorage.getItem(k)}catch(e){}t=(s==='dark'||s==='light')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark')r.setAttribute('data-theme','dark');r.classList.add('js-theme');if(t==='dark'){var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content','#050F26')}})();";
+    public const SCRIPT = "(function(){var r=document.documentElement,k='emplowise:theme',s=null,t;try{s=window.localStorage.getItem(k)}catch(e){}t=(s==='dark'||s==='light')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');if(t==='dark')r.setAttribute('data-theme','dark');var l=null;try{l=window.localStorage.getItem('emplowise:rail')}catch(e){}if(l==='collapsed')r.setAttribute('data-rail','collapsed');r.classList.add('js-theme');if(t==='dark'){var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content','#050F26')}})();";
 
     /**
      * The script element as it is written into <head>. The hash is computed

@@ -22,7 +22,13 @@
 @endphp
 <header class="site-header" id="site-header">
     <div class="shell header-inner">
+        <button class="rail-toggle" type="button" id="rail-toggle" aria-expanded="true" aria-controls="site-header"
+                aria-label="{{ $ui['rail_collapse'] }}" data-label-collapse="{{ $ui['rail_collapse'] }}" data-label-expand="{{ $ui['rail_expand'] }}">
+            <span class="rail-toggle-glyph" aria-hidden="true"></span>
+        </button>
         <a href="{{ route('home') }}" class="brand" aria-label="{{ $ui['logo_alt'] }}">
+            <img class="brand-mark brand-mark--light" src="{{ asset_v('img/logo-mark.png') }}" alt="" width="22" height="28" aria-hidden="true">
+            <img class="brand-mark brand-mark--dark" src="{{ asset_v('img/logo-mark-reverse.png') }}" alt="" width="22" height="28" aria-hidden="true">
             {{-- Right-sized derivatives: the wordmark renders at 125x32, so a
                  1056px PNG only cost bytes. WebP first, PNG fallback. Width and
                  height are the display size, which keeps the aspect ratio and
@@ -41,7 +47,8 @@
             <a href="{{ route($home['route']) }}"
                class="nav-link {{ request()->routeIs($home['route']) ? 'is-current' : '' }}"
                @if (request()->routeIs($home['route'])) aria-current="page" @endif>
-                {{ $home['label'] }}
+                <x-icon name="home" :size="20" class="nav-icon" />
+                <span class="nav-label">{{ $home['label'] }}</span>
             </a>
 
             @foreach ($drawer as $item)
@@ -55,7 +62,8 @@
 
             <details class="nav-group">
                 <summary class="nav-link nav-group-toggle">
-                    <span>Company</span>
+                    <x-icon name="building" :size="20" class="nav-icon" />
+                    <span class="nav-label">Company</span>
                     <span class="nav-group-caret" aria-hidden="true"></span>
                 </summary>
                 <div class="nav-group-panel">
@@ -73,13 +81,15 @@
             <a href="{{ route($emplostart['route']) }}"
                class="nav-link nav-link--student {{ request()->routeIs($emplostart['route']) ? 'is-current' : '' }}"
                @if (request()->routeIs($emplostart['route'])) aria-current="page" @endif>
-                {{ $emplostart['label'] }}
+                <x-icon name="compass" :size="20" class="nav-icon" />
+                <span class="nav-label">{{ $emplostart['label'] }}</span>
             </a>
 
             <a href="{{ route($contact['route']) }}"
                class="nav-link {{ request()->routeIs($contact['route']) ? 'is-current' : '' }}"
                @if (request()->routeIs($contact['route'])) aria-current="page" @endif>
-                {{ $contact['label'] }}
+                <x-icon name="mail" :size="20" class="nav-icon" />
+                <span class="nav-label">{{ $contact['label'] }}</span>
             </a>
 
             {{-- Thumb-reach primary action inside the drawer; the header keeps
@@ -110,7 +120,10 @@
                 <span class="theme-glyph icon-moon"><x-icon name="moon" :size="18" /></span>
                 <span class="theme-glyph icon-sun"><x-icon name="sun" :size="18" /></span>
             </button>
-            <a href="{{ route('free-hr-audit') }}" class="btn btn--primary btn--sm">{{ $ui['nav_audit_label'] }}</a>
+            <a href="{{ route('free-hr-audit') }}" class="btn btn--primary btn--sm" aria-label="{{ $ui['nav_audit_label'] }}">
+                <x-icon name="file-check" :size="18" class="btn-rail-icon" />
+                <span class="btn-label">{{ $ui['nav_audit_label'] }}</span>
+            </a>
             <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="{{ $ui['menu_open'] }}">
                 <span></span>
             </button>

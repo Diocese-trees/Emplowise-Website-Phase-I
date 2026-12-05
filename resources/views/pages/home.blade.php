@@ -34,7 +34,6 @@
                         {{ $copy['cta_primary'] }}
                         <x-icon name="arrow-right" :size="16" />
                     </a>
-                    <a href="{{ route('emplostart') }}" class="btn btn--outline-light">{{ $copy['cta_secondary'] }}</a>
                 </div>
 
                 <a class="scroll-cue" href="#shortcuts"><i aria-hidden="true"></i> {{ $copy['scroll_cue'] }}</a>
@@ -75,7 +74,6 @@
                 <div class="hero-stats">
                     <div class="hero-stat"><span>{{ $copy['panel']['stats']['services'] }}</span><b data-count="{{ $serviceCount }}">{{ $serviceCount }}</b></div>
                     <div class="hero-stat"><span>{{ $copy['panel']['stats']['stages'] }}</span><b data-count="{{ count($methodology) }}">{{ count($methodology) }}</b></div>
-                    <div class="hero-stat"><span>{{ $copy['panel']['stats']['tools'] }}</span><b data-count="6">6</b></div>
                 </div>
             </aside>
         </div>
@@ -147,7 +145,6 @@
             <h2>{{ $copy['cta_band']['heading'] }}</h2>
             <div class="cta-actions">
                 <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('why-emplowise') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
             </div>
         </div>
     </section>

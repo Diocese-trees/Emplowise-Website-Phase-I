@@ -14,6 +14,23 @@
 @endif
 
 @switch($name)
+    @case('home')
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V21h14V9.5"/>
+        <path d="M9.5 21v-6h5v6"/>
+        @break
+
+    @case('building')
+        <path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/>
+        <path d="M15 9h3a2 2 0 0 1 2 2v10M2 21h20"/>
+        <path d="M8 7h3M8 11h3M8 15h3"/>
+        @break
+
+    @case('compass')
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m15.5 8.5-2 5-5 2 2-5z"/>
+        @break
+
     @case('arrow-right')
         <path d="M4 12h15M14 6l6 6-6 6"/>
         @break
