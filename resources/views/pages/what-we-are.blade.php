@@ -43,7 +43,7 @@
         </div>
     </section>
 
-    <section class="section section--alt">
+    <section class="section section--alt section--tight">
         <div class="shell">
             <div class="section-head">
                 <p class="kicker">{{ $copy['values']['kicker'] }}</p>
@@ -77,7 +77,7 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section section--tight">
         <div class="shell">
             <div class="section-head">
                 <p class="kicker">{{ $copy['audiences']['kicker'] }}</p>
@@ -125,7 +125,7 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section section--tight">
         <div class="shell">
             <div class="card card--flat">
                 <div class="panel-head s30">

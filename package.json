@@ -1,0 +1,14 @@
+{
+  "name": "emplowise-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright page captures for the Emplowise site.",
+  "scripts": {
+    "shots": "node scripts/capture-pages.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  },
+  "license": "UNLICENSED"
+}
