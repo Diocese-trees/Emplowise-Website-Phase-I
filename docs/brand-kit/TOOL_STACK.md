@@ -56,7 +56,6 @@ Client scripts, all loaded with `defer`:
 | `chat.js` | every page | assistant panel and local knowledge base |
 | `home.js` | `/` | home-only enhancements |
 | `faq.js` | `/faq` | accordion |
-| `team.js` | `/what-we-are` | team tabs |
 | `audit.js` | `/free-hr-audit` | four-step wizard, drafts, inline validation |
 | `deck.js` | `/pitch-deck` only | slide navigation and counter |
 

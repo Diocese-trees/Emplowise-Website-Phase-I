@@ -287,9 +287,9 @@
     <section class="section show-band" id="leadership">
         <div class="shell shell--narrow">
             <p class="kicker">08 Leadership</p>
-            <h2>Three people own the work.</h2>
+            <h2>Four people own the work.</h2>
             <p class="lede show-lede">
-                Strategy, marketing, and people operations each have one named owner. They answer directly.
+                Marketing, psychology and legal each have one named owner, under the founder.
             </p>
             <div class="show-team">
                 @foreach ($team['profiles'] as $profile)
@@ -302,7 +302,7 @@
                 @endforeach
             </div>
             <p class="show-lede">
-                Samarah Nabil brings 9+ years in strategic HR, talent acquisition, and performance management, having engaged and supported 2,000+ employees, and leads Emplowise's core people operations, analytics, and organisational frameworks. Abdul Hadi works across brand narrative, growth strategy, and partnerships, alongside founding roles at Emplowise and The Creative Nexus. Muhammad Ali advises on long-term vision and governance.
+                Muhammad Ali founded Emplowise and sets vision and governance. Abdul Hadi owns brand narrative and growth, Umama Jamal turns how a team behaves into hiring and feedback decisions, and Farooq keeps contracts, policy wording and compliance sound.
             </p>
             <p class="show-disclaimer">Portraits on the website are placeholders until the official shoot. Names, roles, and profiles are confirmed.</p>
         </div>

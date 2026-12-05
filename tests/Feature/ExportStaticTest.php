@@ -93,7 +93,7 @@ final class ExportStaticTest extends TestCase
         $this->assertStringNotContainsString(', /img/', $home);
 
         $team = (string) File::get($this->target.'/what-we-are/index.html');
-        $this->assertSame(3, substr_count($team, 'class="team-avatar"'));
+        $this->assertSame(4, substr_count($team, 'class="team-avatar '));
         $this->assertStringNotContainsString('img/team/placeholder-', $team);
 
         // Directory links keep their fragment, so /page#anchor becomes /page/#anchor.

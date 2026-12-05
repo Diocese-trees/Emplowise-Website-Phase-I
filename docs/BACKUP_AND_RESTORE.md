@@ -45,6 +45,7 @@ Generated CSS is not part of history; after any restore run
 | 2026-12-01 | `emplostart-positioning` | `65860fe` | EmploStart repositioned as a method against structural unemployment; branch `feat/emplostart-positioning`, PR #6. Site repo only; the standalone EmploStart app was not touched |
 | 2026-12-01 | `emplostart-app-copy` | app `b6b573b` | Same frame applied to the standalone EmploStart app: method-not-toolbox hero, four routes, prompts read as the 14 letters; branch `copy/method-not-toolbox`, PR #2, deployed by pages.yml. App repo only; internal identifiers untouched |
 | 2026-12-02 | `snapshot-both` | `ee586f9` / app `dcdb091` | Cold snapshot of both repos with clean trees, taken as a reference point rather than before a change. No pass followed it |
+| 2026-12-05 | `team-hierarchy` | `112bfbb` | Team section rebuilt as a founder bar plus a three-report hierarchy; Samarah Nabil removed, Umama Jamal and Farooq added. Site repo only |
 
 ## Undoing a pass
 

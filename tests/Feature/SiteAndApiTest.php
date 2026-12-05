@@ -348,15 +348,16 @@ final class SiteAndApiTest extends TestCase
         $this->assertStringNotContainsString('wa.me/923000000000', $html);
     }
 
-    public function test_what_we_are_page_includes_the_team_showcase(): void
+    public function test_what_we_are_page_includes_the_team_hierarchy(): void
     {
         $html = (string) $this->get('/what-we-are')->assertOk()->getContent();
 
-        $this->assertSame(1, substr_count($html, 'role="tablist"'));
-        $this->assertSame(3, substr_count($html, 'role="tab"'));
-        $this->assertSame(3, substr_count($html, 'role="tabpanel"'));
-        $this->assertStringContainsString('data-team-tab="ali"', $html);
-        $this->assertStringContainsString('class="team-photo"', $html);
+        // One founder bar, then a chart of direct reports. No tabs any more.
+        $this->assertSame(1, substr_count($html, 'class="team-lead"'));
+        $this->assertStringContainsString('class="team-chart"', $html);
+        $this->assertStringContainsString('aria-label="'.e(config('emplowise.copy.team.chart_aria')).'"', $html);
+        $this->assertStringNotContainsString('role="tablist"', $html);
+        $this->assertStringNotContainsString('data-team-tab=', $html);
         $this->assertStringContainsString('<h2>'.e(config('emplowise.seo.team.h2')).'</h2>', $html);
 
         foreach (config('emplowise.copy.team.profiles') as $profile) {
@@ -366,16 +367,16 @@ final class SiteAndApiTest extends TestCase
             $this->assertStringContainsString(e($profile['bio']), $html);
         }
 
-        $this->assertSame(3, substr_count($html, 'class="team-avatar"'));
+        $this->assertSame(4, substr_count($html, 'class="team-avatar '));
 
         // No simulated browser chrome or stacked-card props: the showcase is
-        // one honest card with tabs.
+        // one honest card with a reporting line.
         $this->assertStringNotContainsString('team-window-bar', $html);
         $this->assertStringNotContainsString('team-dots', $html);
         $this->assertStringNotContainsString('team.emplowise', $html);
 
         $css = (string) file_get_contents(public_path('css/site.css'));
-        $this->assertStringContainsString('aspect-ratio: 4 / 5', $css);
+        $this->assertStringContainsString('.team-chart', $css);
     }
 
     public function test_audit_wizard_exposes_progress_and_autocomplete_hooks(): void
