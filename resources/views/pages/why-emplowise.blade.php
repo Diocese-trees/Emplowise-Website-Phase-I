@@ -46,22 +46,55 @@
             </div>
             <div class="price-grid">
                 @foreach ($packages as $package)
-                    <article class="price-card {{ $package['featured'] ? 'price-card--featured' : '' }}">
-                        @if ($package['featured'])
-                            <span class="price-tag">{{ $copy['tag'] }}</span>
+                    @php($isCustom = ! empty($package['is_custom_slider']))
+                    <article class="price-card {{ $package['featured'] ? 'price-card--featured' : '' }} {{ $isCustom ? 'price-card--custom' : '' }}">
+                        @if (! empty($package['badge']))
+                            <span class="price-tag">{{ $package['badge'] }}</span>
                         @endif
                         <p class="price-name">{{ $package['name'] }}</p>
-                        <p class="price-amount">{{ $package['price_display'] }}</p>
-                        <p class="price-period">{{ $package['period'] }}</p>
-                        <span class="price-capacity">{{ $package['capacity'] }}</span>
-                        <ul class="price-list">
-                            <li>{{ $package['summary'] }}</li>
-                            <li>{{ $package['best_for'] }}</li>
-                        </ul>
-                        <p class="price-note">{{ $package['inclusions'] }}</p>
-                        <a href="{{ route('free-hr-audit') }}" class="btn {{ $package['featured'] ? 'btn--light' : 'btn--ghost' }} btn--sm s8">
-                            {{ $package['price_pkr'] === null ? $copy['button_quote'] : $copy['button_audit'] }}
-                        </a>
+                        @if ($isCustom)
+                            <p class="price-amount" id="custom-price-display">PKR 80,000</p>
+                            <p class="price-period">{{ $package['period'] }}</p>
+                            <span class="price-capacity" id="custom-capacity-display">{{ $package['capacity'] }}</span>
+
+                            <div class="custom-slider-wrap">
+                                <label class="custom-slider-label" for="custom-retainer-slider">
+                                    Adjust monthly budget (PKR 40,000 – 120,000)
+                                </label>
+                                <input id="custom-retainer-slider" class="custom-slider-input" type="range"
+                                       min="40000" max="120000" step="5000" value="80000">
+                                <div class="custom-slider-scale" aria-hidden="true">
+                                    <span>40k</span>
+                                    <span>80k</span>
+                                    <span>120k</span>
+                                </div>
+                            </div>
+
+                            <ul class="price-list">
+                                <li id="custom-recruitments-display">{{ $package['recruitments'] }}</li>
+                                <li>{{ $package['summary'] }}</li>
+                            </ul>
+                            <p class="price-note">{{ $package['inclusions'] }}</p>
+                            <a id="custom-audit-link"
+                               href="{{ route('free-hr-audit') }}?budget=80000"
+                               data-base-href="{{ route('free-hr-audit') }}"
+                               class="btn btn--teal btn--sm s8">
+                                {{ $copy['button_quote'] }}
+                            </a>
+                        @else
+                            <p class="price-amount">{{ $package['price_display'] }}</p>
+                            <p class="price-period">{{ $package['period'] }}</p>
+                            <span class="price-capacity">{{ $package['capacity'] }}</span>
+                            <ul class="price-list">
+                                <li><strong>{{ $package['recruitments'] }}</strong></li>
+                                <li>{{ $package['summary'] }}</li>
+                                <li>{{ $package['best_for'] }}</li>
+                            </ul>
+                            <p class="price-note">{{ $package['inclusions'] }}</p>
+                            <a href="{{ route('free-hr-audit') }}" class="btn {{ $package['featured'] ? 'btn--light' : 'btn--ghost' }} btn--sm s8">
+                                {{ $copy['button_audit'] }}
+                            </a>
+                        @endif
                     </article>
                 @endforeach
             </div>
@@ -96,4 +129,8 @@
             </div>
         </div>
     </section>
+
+@push('scripts')
+    <script src="{{ asset_v('js/pricing.js') }}" defer></script>
+@endpush
 @endsection

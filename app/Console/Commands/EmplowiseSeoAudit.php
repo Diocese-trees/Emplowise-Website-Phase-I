@@ -23,8 +23,6 @@ final class EmplowiseSeoAudit extends Command
         'faq',
         'contact',
         'free-hr-audit',
-        'company-profile',
-        'portfolio',
         'pitch-deck',
         'docs',
         'terms',

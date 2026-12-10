@@ -5,9 +5,12 @@
 Emplowise is a remote HR team for growing startups and SMEs in Pakistan (5–100+ staff), delivered on a published monthly retainer rather than a software licence.
 
 ## Published Monthly Retainers
-- **Starter**: PKR 40,000 / month (up to 20 employees)
-- **Business**: PKR 75,000 / month (up to 50 employees)
-- **Enterprise**: Custom pricing (50+ employees)
+- **Starter (Non-negotiable)**: PKR 40,000 / month — up to 20 employees, includes **3 recruitments**
+- **Business (Non-negotiable)**: PKR 75,000 / month — up to 50 employees, includes **5–7 recruitments**
+- **Custom Retainer (Flexible Slider)**: PKR 40,000 to PKR 120,000 / month — scales hiring volume (3–10+ hires), headcount, and custom AI ERP workflows
+
+## Custom AI ERPs
+- Affordable, modular AI ERP builds (Payroll & Attendance ERP, Performance & Team Insight ERP, Policy & Approvals Co-Pilot) for SMEs without enterprise software budgets.
 
 ## Three Core HR Pillars (14 Confirmed Services)
 1. **Payroll & HR Operations**: Payroll, leave & attendance, onboarding, employee records.

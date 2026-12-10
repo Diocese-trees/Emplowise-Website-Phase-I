@@ -45,8 +45,6 @@ final class ExportStaticTest extends TestCase
             'free-hr-audit/index.html',
             'terms/index.html',
             'privacy/index.html',
-            'company-profile/index.html',
-            'portfolio/index.html',
             'pitch-deck/index.html',
             'docs/index.html',
         ];
@@ -60,7 +58,7 @@ final class ExportStaticTest extends TestCase
             $this->assertFileExists($this->target.'/'.$asset);
         }
 
-        foreach (['pricing', 'career-hub', 'student-hub', 'ai-automation', 'team'] as $legacy) {
+        foreach (['pricing', 'career-hub', 'student-hub', 'ai-automation', 'company-profile', 'portfolio', 'team'] as $legacy) {
             $redirect = (string) File::get($this->target.'/'.$legacy.'/index.html');
             $this->assertStringContainsString('http-equiv="refresh"', $redirect, $legacy.' must redirect');
             $this->assertStringContainsString('name="robots" content="noindex, follow"', $redirect);

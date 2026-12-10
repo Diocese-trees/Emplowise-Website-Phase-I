@@ -25,7 +25,7 @@ final class SiteAndApiTest extends TestCase
             '/emplostart' => 'Free ATS resume checker',
             '/faq' => 'HR outsourcing questions',
             '/contact' => 'Contact Emplowise',
-            '/what-we-are-building' => 'AI automation for HR',
+            '/what-we-are-building' => 'custom AI ERP',
             '/free-hr-audit' => 'free HR audit in Pakistan',
             '/terms' => 'Terms of Service',
             '/privacy' => 'Privacy Policy',
@@ -45,6 +45,8 @@ final class SiteAndApiTest extends TestCase
             '/career-hub' => '/emplostart',
             '/student-hub' => '/emplostart',
             '/ai-automation' => '/what-we-are-building',
+            '/company-profile' => '/what-we-are',
+            '/portfolio' => '/what-we-do',
         ] as $from => $to) {
             $this->get($from)->assertStatus(301)->assertRedirect($to);
         }
@@ -235,16 +237,6 @@ final class SiteAndApiTest extends TestCase
     public function test_showcase_pages_render_with_downloads_and_no_internal_markers(): void
     {
         $pages = [
-            '/company-profile' => [
-                'key' => 'company-profile',
-                'download' => 'Emplowise-Company-Profile-2026.docx',
-                'entry' => 'word/document.xml',
-            ],
-            '/portfolio' => [
-                'key' => 'portfolio',
-                'download' => 'Emplowise-Portfolio-2026.docx',
-                'entry' => 'word/document.xml',
-            ],
             '/pitch-deck' => [
                 'key' => 'pitch-deck',
                 'download' => 'Emplowise-Pitch-Deck-2026.pptx',
@@ -282,10 +274,7 @@ final class SiteAndApiTest extends TestCase
 
         $this->assertCount(count($pages), array_unique($titles), 'Showcase titles must stay unique');
 
-        // The footer links all three pages under the shared Company and Resources groups.
         $footer = (string) $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('href="'.route('company-profile', [], false).'"', $footer);
-        $this->assertStringContainsString('href="'.route('portfolio', [], false).'"', $footer);
         $this->assertStringContainsString('href="'.route('pitch-deck', [], false).'"', $footer);
     }
 
@@ -303,12 +292,12 @@ final class SiteAndApiTest extends TestCase
         $this->assertNotFalse($xml);
 
         $locations = array_map(fn ($url): string => (string) $url->loc, iterator_to_array($xml->url, false));
-        $this->assertCount(14, $locations);
+        $this->assertCount(12, $locations);
 
         foreach ([
             '/', '/what-we-are', '/what-we-do', '/why-emplowise', '/emplostart', '/faq',
             '/contact', '/what-we-are-building', '/free-hr-audit', '/terms', '/privacy',
-            '/company-profile', '/portfolio', '/docs',
+            '/docs',
         ] as $path) {
             $this->assertTrue(
                 collect($locations)->contains(fn (string $url): bool => (parse_url($url, PHP_URL_PATH) ?: '/') === $path),
@@ -405,7 +394,7 @@ final class SiteAndApiTest extends TestCase
 
         $this->assertStringContainsString('class="page-ai"', $html);
         $this->assertStringContainsString($copy['banner'], $html);
-        $this->assertStringContainsString('disabled aria-disabled="true"', $html);
+        $this->assertStringContainsString(route('free-hr-audit', [], false), $html);
         $this->assertStringContainsString($copy['cta'], $html);
         $this->assertStringContainsString(route('what-we-do', [], false), $html);
         $this->assertStringContainsString('<h2>'.e(config('emplowise.seo.what-we-are-building.h2')).'</h2>', $html);
@@ -414,10 +403,6 @@ final class SiteAndApiTest extends TestCase
             $this->assertStringContainsString($module['name'], $html);
             $this->assertStringContainsString(e($module['body']), $html);
         }
-
-        $css = (string) file_get_contents(public_path('css/site.css'));
-        $this->assertStringContainsString('body.page-ai > *:not(script):not(.skip-link)', $css);
-        $this->assertStringContainsString('filter: grayscale(100%)', $css);
     }
 
     public function test_home_is_a_compact_snapshot_without_the_duplicated_pillar_lists(): void

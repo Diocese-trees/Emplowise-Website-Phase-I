@@ -32,13 +32,11 @@
             'what-we-are' => 'Our Story',
             'what-we-do' => 'What We Do',
             'why-emplowise' => 'Why Us',
-            'what-we-are-building' => "Where's AI",
+            'what-we-are-building' => 'Custom AI ERPs',
             'emplostart' => 'EmploStart',
             'faq' => 'FAQ',
             'contact' => 'Contact Us',
             'free-hr-audit' => 'Free HR Audit',
-            'company-profile' => 'Company Profile',
-            'portfolio' => 'Portfolio',
             'pitch-deck' => 'Pitch Deck',
             'docs' => 'Documentation',
             'terms' => 'Terms',
@@ -193,7 +191,7 @@
         request()->routeIs('what-we-are') => 'page-team',
         request()->routeIs('what-we-are-building') => 'page-ai',
         request()->routeIs('pitch-deck') => 'page-showcase page-deck',
-        request()->routeIs('company-profile', 'portfolio', 'docs') => 'page-showcase',
+        request()->routeIs('docs') => 'page-showcase',
         default => '',
     };
 @endphp

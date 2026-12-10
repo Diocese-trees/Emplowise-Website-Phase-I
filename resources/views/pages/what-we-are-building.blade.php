@@ -25,10 +25,10 @@
             <p class="lede">{{ $seo['intro'] }}</p>
             <p class="ai-hero-sub">{{ $copy['hero_sub'] }}</p>
             <div class="hero-actions ai-actions">
-                <button class="btn btn--teal" type="button" disabled aria-disabled="true">
+                <a class="btn btn--teal" href="{{ route('free-hr-audit') }}">
                     {{ $copy['cta'] }}
-                    <x-icon name="clock" :size="16" />
-                </button>
+                    <x-icon name="arrow-right" :size="16" />
+                </a>
                 <a class="btn btn--ghost" href="{{ route('what-we-do') }}">{{ $copy['back_label'] }}</a>
             </div>
             <p class="ai-cta-note">{{ $copy['cta_note'] }}</p>

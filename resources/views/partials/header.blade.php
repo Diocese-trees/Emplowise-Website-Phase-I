@@ -1,12 +1,11 @@
 @php
-    // Focused 5-destination primary navigation + 1 primary CTA.
-    // Supporting pages (Contact, FAQ, Docs, Company Profile, Portfolio, Legal) live in the footer.
+    // Focused 4-link primary sidebar + 1 primary CTA for seamless, uncluttered navigation.
+    // AI ERPs, EmploStart, Docs, FAQ, Contact, and Legal live cleanly in page cards and the footer.
     $items = [
-        ['label' => 'Home', 'route' => 'home', 'hash' => null, 'icon' => 'home', 'class' => ''],
-        ['label' => 'Services', 'route' => 'what-we-do', 'hash' => null, 'icon' => 'briefcase', 'class' => ''],
-        ['label' => 'Pricing', 'route' => 'why-emplowise', 'hash' => null, 'icon' => 'shield-check', 'class' => ''],
-        ['label' => 'Team & Story', 'route' => 'what-we-are', 'hash' => null, 'icon' => 'users', 'class' => ''],
-        ['label' => 'EmploStart', 'route' => 'emplostart', 'hash' => null, 'icon' => 'sparkles', 'class' => 'nav-link--student'],
+        ['label' => 'Home', 'route' => 'home', 'hash' => null, 'icon' => 'home'],
+        ['label' => 'Services', 'route' => 'what-we-do', 'hash' => null, 'icon' => 'briefcase'],
+        ['label' => 'Pricing', 'route' => 'why-emplowise', 'hash' => null, 'icon' => 'shield-check'],
+        ['label' => 'Team', 'route' => 'what-we-are', 'hash' => 'team', 'icon' => 'users'],
     ];
 @endphp
 <header class="site-header" id="site-header">
@@ -40,7 +39,7 @@
                 @php($isHere = request()->routeIs($item['route']))
                 <a href="{{ route($item['route']) }}{{ $item['hash'] ? '#'.$item['hash'] : '' }}"
                    title="{{ $item['label'] }}"
-                   class="nav-link {{ $item['class'] }} {{ $isHere ? 'is-current' : '' }}"
+                   class="nav-link {{ $isHere ? 'is-current' : '' }}"
                    @if ($isHere) aria-current="page" @endif>
                     <x-icon :name="$item['icon']" class="nav-icon" :size="17" />
                     <span class="nav-label">{{ $item['label'] }}</span>

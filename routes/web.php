@@ -20,24 +20,23 @@ Route::get('/free-hr-audit', [SiteController::class, 'audit'])->name('free-hr-au
 Route::get('/terms', [SiteController::class, 'terms'])->name('terms');
 Route::get('/privacy', [SiteController::class, 'privacy'])->name('privacy');
 
-// Showcase pages: HTML editions of the brand-kit documents, each with a
-// downloadable Office file.
-Route::get('/company-profile', [SiteController::class, 'companyProfile'])->name('company-profile');
-Route::get('/portfolio', [SiteController::class, 'portfolio'])->name('portfolio');
+// Showcase pages: Pitch deck and Docs hub.
 Route::get('/pitch-deck', [SiteController::class, 'pitchDeck'])->name('pitch-deck');
 
 // The documentation hub indexes every public document and its Office download.
 Route::get('/docs', [SiteController::class, 'docs'])->name('docs');
 
-// Legacy URLs stay reachable after the information architecture change.
+// Legacy URLs stay reachable after the information architecture consolidation.
 Route::redirect('/pricing', '/why-emplowise', 301);
 Route::redirect('/career-hub', '/emplostart', 301);
 Route::redirect('/student-hub', '/emplostart', 301);
 Route::redirect('/ai-automation', '/what-we-are-building', 301);
+Route::redirect('/company-profile', '/what-we-are', 301);
+Route::redirect('/portfolio', '/what-we-do', 301);
 Route::get('/team', fn () => redirect('/what-we-are#team', 301));
 
 Route::get('/sitemap.xml', function () {
-    $pages = ['home', 'what-we-are', 'what-we-do', 'why-emplowise', 'emplostart', 'faq', 'contact', 'what-we-are-building', 'free-hr-audit', 'terms', 'privacy', 'company-profile', 'portfolio', 'docs'];
+    $pages = ['home', 'what-we-are', 'what-we-do', 'why-emplowise', 'emplostart', 'faq', 'contact', 'what-we-are-building', 'free-hr-audit', 'terms', 'privacy', 'docs'];
     $urls = '';
     foreach ($pages as $name) {
         $priority = $name === 'home' ? '1.0' : '0.8';

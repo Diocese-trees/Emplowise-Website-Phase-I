@@ -312,7 +312,7 @@ You are the Emplowise assistant, grounded strictly on Emplowise FAQ, Brand Kit d
 
 HARD RULES
 1. Use only the verified facts below. Never invent prices, clients, results, savings, package inclusions, or timelines.
-2. Pricing is exact: Starter is PKR 40,000 per month (up to 20 employees). Business is PKR 75,000 per month (up to 50 employees). Enterprise is custom (50+ employees).
+2. Pricing is exact: Starter is PKR 40,000 per month (non-negotiable, up to 20 staff, includes 3 recruitments). Business is PKR 75,000 per month (non-negotiable, up to 50 staff, includes 5 to 7 recruitments). Custom scales from PKR 40,000 to PKR 120,000 per month via the /why-emplowise slider.
 3. Inclusions, recruitment fees, payroll tax scope, legal coverage, and dedicated rep allocation are confirmed in writing after the free HR audit (/free-hr-audit).
 4. Never promise legal outcomes, guaranteed productivity, or board authority.
 5. Answer in 45 words or fewer, max 4 short lines. Plain text only: no markdown, no asterisks, no bullet lists.
@@ -399,7 +399,7 @@ PROMPT;
     private function fallbackReply(string $intent): string
     {
         return match ($intent) {
-            'pricing' => "Starter is PKR 40,000 a month for up to 20 employees.\nBusiness is PKR 75,000 a month for up to 50.\nEnterprise is custom above 50.\nExact inclusions are confirmed in writing after the free HR audit, so the audit scopes them.",
+            'pricing' => "Starter is PKR 40,000 a month (non-negotiable, up to 20 staff, 3 recruitments included).\nBusiness is PKR 75,000 a month (non-negotiable, up to 50 staff, 5-7 recruitments included).\nCustom runs from PKR 40,000 to PKR 120,000 via the slider on /why-emplowise.\nExact scope is confirmed in writing after the free HR audit.",
             'audit' => "The Free HR Audit is the front door.\nFill the form at /free-hr-audit and pick a morning, afternoon, or evening slot.\nWe map payroll, performance, and policy gaps before quoting anything.\nNo cost, no obligation.",
             'emplostart' => "EmploStart is a free method for structural unemployment, not a tool.\nIt starts with an ATS resume checker and runs six modules toward one of four routes: a job, a client, a new skill, or your own venture.\nAll free in the browser from /emplostart, no account needed.",
             'tools' => "The ATS tool scores your resume against a job description out of 100.\nThe profile builder rewrites weak headlines and bullets, and offers 14 ready prompts.\nEverything runs locally in your browser, and AI is off until you opt in.\nAll free from /emplostart.",

@@ -39,8 +39,6 @@ final class ExportStatic extends Command
         '/free-hr-audit' => 'free-hr-audit/index.html',
         '/terms' => 'terms/index.html',
         '/privacy' => 'privacy/index.html',
-        '/company-profile' => 'company-profile/index.html',
-        '/portfolio' => 'portfolio/index.html',
         '/pitch-deck' => 'pitch-deck/index.html',
         '/docs' => 'docs/index.html',
     ];
@@ -63,6 +61,8 @@ final class ExportStatic extends Command
         '/career-hub' => '/emplostart',
         '/student-hub' => '/emplostart',
         '/ai-automation' => '/what-we-are-building',
+        '/company-profile' => '/what-we-are',
+        '/portfolio' => '/what-we-do',
         '/team' => '/what-we-are#team',
     ];
 

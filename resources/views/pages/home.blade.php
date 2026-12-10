@@ -19,20 +19,13 @@
                     {{ $seo['intro'] }}
                 </p>
 
-                <p class="hero-rotate">
-                    <span>{{ $copy['rotator_prefix'] }}</span>
-                    <span class="rotator" id="hero-rotator" aria-live="off"><b>payroll inputs</b></span>
-                </p>
-
                 <div class="hero-actions">
                     <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">
                         {{ $copy['cta_primary'] }}
                         <x-icon name="arrow-right" :size="16" />
                     </a>
-                    <a href="{{ route('emplostart') }}" class="btn btn--outline-light">{{ $copy['cta_secondary'] }}</a>
+                    <a href="{{ route('what-we-are-building') }}" class="btn btn--outline-light">Explore custom AI ERPs</a>
                 </div>
-
-                <a class="scroll-cue" href="#pillars"><i aria-hidden="true"></i> {{ $copy['scroll_cue'] }}</a>
             </div>
 
             <aside class="hero-panel" id="hero-panel" aria-label="{{ $copy['panel']['aria'] }}">
@@ -101,7 +94,6 @@
                                 </span>
                             </span>
                             <h3>{{ $pillar['name'] }}</h3>
-                            <span class="pillar-kicker">{{ $pillar['kicker'] }}</span>
                             <span class="pillar-summary">{{ $pillar['summary'] }}</span>
                             <span class="pillar-card-link">{{ $copy['pillars']['card_link'] }}</span>
                         </a>
@@ -110,18 +102,4 @@
             </div>
         </div>
     </section>
-
-    <section class="cta-band">
-        <div class="shell cta-inner">
-            <h2>{{ $copy['cta_band']['heading'] }}</h2>
-            <div class="cta-actions">
-                <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('why-emplowise') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
-            </div>
-        </div>
-    </section>
-
-@push('scripts')
-    <script src="{{ asset_v('js/home.js') }}" defer></script>
-@endpush
 @endsection

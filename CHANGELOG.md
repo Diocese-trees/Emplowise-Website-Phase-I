@@ -4,6 +4,12 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## 4-link sidebar, slim landing page, 40k–120k slider & Custom AI ERPs (2026-12-11)
+
+- **Ultra-slim sidebar & trimmed landing page**: Reduced sidebar to 4 primary links (`Home`, `Services`, `Pricing`, `Team`) + `Free HR Audit` CTA; trimmed `home.blade.php` to Hero + 3 Pillars; removed `company-profile` and `portfolio` pages (preserved via `301` redirects).
+- **Non-negotiable retainers + Custom 40k–120k slider**: Updated Starter (`PKR 40,000/mo`, non-negotiable, **3 recruitments**), Business (`PKR 75,000/mo`, non-negotiable, **5–7 recruitments**), and added an interactive **PKR 40,000 – 120,000** Custom Retainer slider (`public/js/pricing.js`) on `/why-emplowise`.
+- **Plain-English services & Custom AI ERPs**: Rewrote all 3 pillars and 14 services in plain layman's language and converted `/what-we-are-building` into affordable **Custom AI ERPs** for SMEs.
+
 ## Simplified navigation, football-jersey squad & Groq free-tier translation assistant (2026-12-11)
 
 - **Streamlined UX & fewer buttons**: Reduced primary sidebar/header navigation to 5 core destinations (`Home`, `Services`, `Pricing`, `Team & Story`, `EmploStart`) plus 1 primary CTA (`Free HR Audit`), trimmed redundant sections on `what-we-are` and `why-emplowise`, and simplified the mobile dock to 1 primary button.
