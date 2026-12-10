@@ -14,20 +14,18 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    height: 54px;
-    padding: 0 1.25rem 0 1.05rem;
-    background: linear-gradient(120deg, var(--navy-900), var(--navy) 55%, var(--teal-deep));
+    gap: 0.45rem;
+    height: 38px;
+    padding: 0 0.85rem 0 0.75rem;
+    background: var(--navy);
     color: var(--white);
-    border: 1px solid rgba(94, 234, 212, 0.3);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-pill);
-    font-size: 0.88rem;
+    font-size: 0.78rem;
     font-weight: 600;
     overflow: hidden;
-    box-shadow: var(--shadow-navy), 0 0 0 0 rgba(94, 234, 212, 0.45);
-    transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
-    /* No idle animation: a looping box-shadow glow repaints the launcher on
-       every frame of every page. The halo is static; hover brightens it. */
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur) var(--ease-spring), background-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 .chat-launcher::after {
@@ -40,19 +38,19 @@
 }
 
 .chat-launcher:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: var(--shadow-lg), var(--glow-aqua);
+    transform: translateY(-2px);
+    background: var(--emerald-forest);
+    box-shadow: var(--shadow-md);
 }
 
 .chat-launcher:hover::after { transform: translateX(120%); }
 
 .chat-launcher .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--aqua);
+    background: var(--emerald-signal);
     flex: 0 0 auto;
-    box-shadow: 0 0 10px var(--aqua);
     animation: live-pulse 2s ease-in-out infinite;
 }
 

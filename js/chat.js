@@ -87,8 +87,52 @@
     });
     const COMPILED_GREETINGS = matchersFor(GREETINGS);
 
+    const ROMAN_MAP = {
+        tankhwa: 'salary payroll',
+        tankhwah: 'salary payroll',
+        muash: 'salary payroll',
+        chutti: 'leave',
+        hazri: 'attendance',
+        mulazim: 'employee',
+        qeemat: 'pricing cost',
+        kharcha: 'cost',
+        mahana: 'per month',
+        qanoon: 'legal compliance',
+        mashwara: 'consultation audit',
+        muft: 'free',
+        kaam: 'services',
+        'kaun hai': 'who are you',
+        'kon hai': 'who are you',
+        kahan: 'where location',
+        rabta: 'contact',
+        naukri: 'job career',
+        assalam: 'salam'
+    };
+
+    const KB_UR = {
+        pricing: 'Starter package PKR 40,000 mahana hai (20 employees tak).\nBusiness PKR 75,000 mahana hai (50 tak) aur Enterprise custom hai.\nMukammal tafseel Free HR Audit ke baad likh kar confirm ki jati hai.',
+        audit: 'Free HR Audit shuru karne ka sab se behtar rasta hai.\n/free-hr-audit par form fill karein aur apna waqt muntakhib karein.\nHum payroll, performance aur policy gaps check kar ke plan dete hain.',
+        payroll: 'Payroll, chutti aur hazri, onboarding aur employee records humari confirmed services hain.\nTax aur disbursement scope Free HR Audit ke baad likh kar confirm hota hai.',
+        policy: 'HR policies, SOPs aur compliance coordination humari team sambhalti hai.\nLegal coverage aur terms Free HR Audit ke baad likh kar confirm kiye jate hain.',
+        who: 'Emplowise Pakistan ke startups aur SMEs ke liye remote HR team hai.\nFounder Abdul Hadi aur Co-Founder Muhammad Farooq specialist HR psychology ke sath team lead karte hain.',
+        greeting: 'Salam! Main Emplowise assistant hoon.\nAap pricing, HR services, Free HR Audit ya EmploStart ke bare mein pooch sakte hain.'
+    };
+
+    function translateQuery(text) {
+        const raw = String(text || '').trim();
+        let lower = raw.toLowerCase();
+        let isUrdu = /[\u0600-\u06FF]/.test(raw);
+        Object.keys(ROMAN_MAP).forEach(function (term) {
+            if (lower.indexOf(term) !== -1) {
+                lower += ' ' + ROMAN_MAP[term];
+                isUrdu = true;
+            }
+        });
+        return { normalized: lower, isUrdu: isUrdu };
+    }
+
     function localIntent(text, previous) {
-        const lower = String(text || '').trim().toLowerCase();
+        const lower = translateQuery(text).normalized;
         const wordCount = lower.split(/\s+/).filter(function (word) { return word.length > 0; }).length;
         const scores = {};
         const order = [];
@@ -134,7 +178,11 @@
     }
 
     function localReply(text, previous) {
-        return KB[localIntent(text, previous)] || KB.general;
+        const intent = localIntent(text, previous);
+        if (translateQuery(text).isUrdu && KB_UR[intent]) {
+            return KB_UR[intent];
+        }
+        return KB[intent] || KB.general;
     }
 
     const LOCAL_SUGGESTIONS = {
