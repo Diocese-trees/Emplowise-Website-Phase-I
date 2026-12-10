@@ -18,15 +18,27 @@ final class CspReportController extends Controller
 {
     public function __invoke(Request $request): Response
     {
+        if (strlen((string) $request->getContent()) > 8192) {
+            return response()->noContent();
+        }
+
         $payload = $request->json()->all() ?: $request->all();
         $report = $payload['csp-report'] ?? $payload['body'] ?? $payload;
 
+        if (! is_array($report)) {
+            return response()->noContent();
+        }
+
+        $clean = static fn (mixed $val): ?string => is_string($val)
+            ? mb_substr((string) preg_replace('/[\x00-\x1F\x7F]/u', '', $val), 0, 255)
+            : null;
+
         Log::channel('single')->warning('csp.violation', [
-            'document' => $report['document-uri'] ?? null,
-            'directive' => $report['effective-directive'] ?? $report['violated-directive'] ?? null,
-            'blocked' => $report['blocked-uri'] ?? null,
-            'source' => $report['source-file'] ?? null,
-            'line' => $report['line-number'] ?? null,
+            'document' => $clean($report['document-uri'] ?? null),
+            'directive' => $clean($report['effective-directive'] ?? $report['violated-directive'] ?? null),
+            'blocked' => $clean($report['blocked-uri'] ?? null),
+            'source' => $clean($report['source-file'] ?? null),
+            'line' => is_numeric($report['line-number'] ?? null) ? (int) $report['line-number'] : null,
             'ip' => $request->ip(),
         ]);
 

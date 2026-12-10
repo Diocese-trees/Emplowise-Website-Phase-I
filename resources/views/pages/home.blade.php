@@ -9,11 +9,6 @@
     @endphp
 
     <section class="hero">
-        <div class="hero-mesh" aria-hidden="true">
-            <span class="orb orb--teal"></span>
-            <span class="orb orb--cyan"></span>
-        </div>
-
         <div class="shell hero-grid">
             <div class="hero-copy">
                 <p class="kicker">{{ $copy['kicker'] }}</p>
@@ -37,7 +32,7 @@
                     <a href="{{ route('emplostart') }}" class="btn btn--outline-light">{{ $copy['cta_secondary'] }}</a>
                 </div>
 
-                <a class="scroll-cue" href="#shortcuts"><i aria-hidden="true"></i> {{ $copy['scroll_cue'] }}</a>
+                <a class="scroll-cue" href="#pillars"><i aria-hidden="true"></i> {{ $copy['scroll_cue'] }}</a>
             </div>
 
             <aside class="hero-panel" id="hero-panel" aria-label="{{ $copy['panel']['aria'] }}">
@@ -78,32 +73,6 @@
                     <div class="hero-stat"><span>{{ $copy['panel']['stats']['tools'] }}</span><b data-count="6">6</b></div>
                 </div>
             </aside>
-        </div>
-    </section>
-
-    <section class="section section--tight home-shortcuts" id="shortcuts">
-        <div class="shell">
-            <div class="section-head section-head--split reveal">
-                <div>
-                    <p class="kicker">{{ $copy['shortcuts']['kicker'] }}</p>
-                    <h2>{{ $copy['shortcuts']['heading'] }}</h2>
-                </div>
-                <p class="lede">{{ $copy['shortcuts']['lede'] }}</p>
-            </div>
-
-            <div class="shortcut-grid">
-                @foreach ($copy['shortcuts']['items'] as $index => $item)
-                    <a class="shortcut reveal" href="{{ route($item['route']) }}{{ isset($item['hash']) ? '#'.$item['hash'] : '' }}" data-delay="{{ $index + 1 }}">
-                        <span class="shortcut-copy">
-                            <span class="shortcut-label">{{ $item['label'] }}</span>
-                            <span class="shortcut-desc">{{ $item['desc'] }}</span>
-                        </span>
-                        <span class="shortcut-arrow" aria-hidden="true">
-                            <x-icon name="arrow-right" :size="16" />
-                        </span>
-                    </a>
-                @endforeach
-            </div>
         </div>
     </section>
 

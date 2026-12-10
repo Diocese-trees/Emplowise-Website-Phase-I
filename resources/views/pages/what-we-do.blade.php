@@ -28,11 +28,7 @@
                     <div>
                         <span class="pillar-deep-idx">{{ $copy['pillar_label'] }} {{ $pillar['number'] }}</span>
                         <h2>{{ $pillar['name'] }}</h2>
-                        <p class="small muted s36">{{ $pillar['kicker'] }}</p>
                         <p class="s37">{{ $pillar['summary'] }}</p>
-                        <p class="s38">
-                            <span class="badge">{{ $pillar['status'] }}</span>
-                        </p>
                         <a href="{{ route('free-hr-audit') }}" class="link-arrow s1">{{ $copy['pillar_link'] }}</a>
                     </div>
 
@@ -56,9 +52,6 @@
             <div class="section-head">
                 <p class="kicker">{{ $copy['catalogue']['kicker'] }}</p>
                 <h2>{{ $seo['h2'] }}</h2>
-                <p class="lede">
-                    {{ $copy['catalogue']['lede'] }}
-                </p>
             </div>
 
             <div class="table-wrap" role="region" tabindex="0" aria-label="{{ $seo['h2'] }}">
@@ -94,9 +87,6 @@
             <div class="section-head">
                 <p class="kicker">{{ $copy['method']['kicker'] }}</p>
                 <h2>{{ $copy['method']['heading'] }}</h2>
-                <p class="lede">
-                    {{ $copy['method']['lede'] }}
-                </p>
             </div>
 
             <div class="method-grid">

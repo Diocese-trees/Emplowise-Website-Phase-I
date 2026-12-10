@@ -11,7 +11,7 @@
         $pageDescription = trim($__env->yieldContent('meta_description', 'Emplowise runs remote HR for startups and SMEs in Pakistan. Payroll, performance management, and policy making, plus a free career toolkit for early career candidates.'));
         $pageUrl = url()->current();
         $ogImage = trim($__env->yieldContent('og_image', ''));
-        $ogImage = $ogImage !== '' ? $ogImage : asset_v('img/logo-primary.png');
+        $ogImage = $ogImage !== '' ? $ogImage : asset_v('img/emplowise-horiz-375.webp');
         if (! str_starts_with($ogImage, 'http://') && ! str_starts_with($ogImage, 'https://')) {
             $ogRoot = rtrim((string) \Illuminate\Support\Facades\URL::to('/'), '/');
             if (! str_starts_with($ogRoot, 'http://') && ! str_starts_with($ogRoot, 'https://')) {
@@ -174,7 +174,7 @@
 
     <link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset_v('favicon.png') }}">
-    <link rel="preload" href="/fonts/montserrat-e56e84e5-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jakarta-fdb05bf0-latin.woff2" as="font" type="font/woff2" crossorigin>
     {{-- Inline so data-theme is on <html> before the first paint. Its exact
          bytes are whitelisted by a SHA-256 hash in the CSP; see
@@ -198,6 +198,16 @@
     };
 @endphp
 <body class="{{ $bodyClass }}">
+
+<div class="app-splash" id="app-splash" aria-hidden="true">
+    <div class="app-splash-inner">
+        <img class="app-splash-logo app-splash-logo--light" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="" width="180" height="38" decoding="sync">
+        <img class="app-splash-logo app-splash-logo--dark" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="" width="180" height="38" decoding="sync">
+        <span class="app-splash-bar"></span>
+    </div>
+</div>
+
+<div class="page-loader" id="page-loader" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">{{ $ui['skip_link'] }}</a>
 
@@ -241,6 +251,7 @@
 <script src="{{ asset_v('js/app.js') }}" defer></script>
 <script src="{{ asset_v('js/consent.js') }}" defer></script>
 <script src="{{ asset_v('js/chat.js') }}" defer></script>
+<script src="{{ asset_v('build/motion.js') }}" defer></script>
 @stack('scripts')
 </body>
 </html>

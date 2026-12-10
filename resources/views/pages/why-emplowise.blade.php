@@ -26,7 +26,6 @@
             <div class="section-head">
                 <p class="kicker">{{ $copy['why']['kicker'] }}</p>
                 <h2>{{ $copy['why']['heading'] }}</h2>
-                <p class="lede">{{ $copy['why']['lede'] }}</p>
             </div>
             <div class="grid-3">
                 @foreach ($copy['why']['cards'] as $card)
@@ -44,7 +43,6 @@
             <div class="section-head">
                 <p class="kicker">{{ $copy['pricing']['kicker'] }}</p>
                 <h2>{{ $seo['h2'] }}</h2>
-                <p class="lede">{{ $copy['pricing']['lede'] }}</p>
             </div>
             <div class="price-grid">
                 @foreach ($packages as $package)

@@ -3,12 +3,10 @@
         <div class="footer-top">
             <div class="footer-brand">
                 <picture>
-                    <source type="image/webp" srcset="{{ asset_v('img/logo-reverse-102.webp') }} 1x, {{ asset_v('img/logo-reverse-204.webp') }} 2x, {{ asset_v('img/logo-reverse-306.webp') }} 3x">
-                    <img src="{{ asset_v('img/logo-reverse-306.png') }}" alt="Emplowise" width="306" height="78" loading="lazy" decoding="async">
+                    <img src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="150" height="32" loading="lazy" decoding="async">
                 </picture>
                 <p class="footer-note">{{ $ui['footer_note'] }}</p>
                 <a href="{{ route('free-hr-audit') }}" class="footer-cta">{{ $ui['nav_audit_label'] }}</a>
-                <a class="footer-meta footer-mail" href="mailto:{{ config('emplowise.copy.contact.email') }}">{{ config('emplowise.copy.contact.email') }}</a>
             </div>
 
             <nav class="footer-col" aria-label="{{ $ui['footer_company_title'] }}">

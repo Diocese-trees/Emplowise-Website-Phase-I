@@ -17,7 +17,7 @@ return [
     */
 
     'csp' => [
-        'mode' => env('SECURITY_CSP_MODE', 'report_only'),
+        'mode' => env('SECURITY_CSP_MODE', 'enforce'),
         'report_uri' => env('SECURITY_CSP_REPORT_URI', '/api/csp-report'),
         'directives' => [
             'default-src' => ["'self'"],

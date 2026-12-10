@@ -60,8 +60,8 @@
             <ol class="deck-slides" id="deck-slides">
                 <li class="deck-slide deck-slide--navy" id="slide-1">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">01 / {{ $total }}</span>
                     </div>
                     <h2>Remote HR structure for growing Pakistani businesses</h2>
@@ -74,8 +74,8 @@
 
                 <li class="deck-slide deck-slide--white" id="slide-2">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">02 / {{ $total }}</span>
                     </div>
                     <h2>Informal HR breaks at thirty staff</h2>
@@ -89,8 +89,8 @@
 
                 <li class="deck-slide deck-slide--mist" id="slide-3">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">03 / {{ $total }}</span>
                     </div>
                     <h2>One method, four stages, written outputs</h2>
@@ -111,8 +111,8 @@
 
                 <li class="deck-slide deck-slide--white" id="slide-4">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">04 / {{ $total }}</span>
                     </div>
                     <h2>Published retainers priced by headcount</h2>
@@ -145,8 +145,8 @@
 
                 <li class="deck-slide deck-slide--navy" id="slide-5">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">05 / {{ $total }}</span>
                     </div>
                     <h2>A clear wedge between DIY and enterprise</h2>
@@ -160,8 +160,8 @@
 
                 <li class="deck-slide deck-slide--offwhite" id="slide-6">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">06 / {{ $total }}</span>
                     </div>
                     <h2>Audit first, then EmploStart, then retainers</h2>
@@ -180,8 +180,8 @@
 
                 <li class="deck-slide deck-slide--white" id="slide-7">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">07 / {{ $total }}</span>
                     </div>
                     <h2>Shipped platform, not promised platform</h2>
@@ -204,8 +204,8 @@
 
                 <li class="deck-slide deck-slide--deepteal" id="slide-8">
                     <div class="deck-slide-head">
-                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/logo-primary.png') }}" alt="Emplowise" width="125" height="32">
-                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/logo-reverse.png') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--primary" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="125" height="32">
+                        <img class="deck-logo deck-logo--reverse" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="125" height="32">
                         <span class="deck-slide-count" aria-hidden="true">08 / {{ $total }}</span>
                     </div>
                     <h2>From toolkit to retained client work</h2>

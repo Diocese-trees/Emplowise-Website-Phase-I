@@ -37,14 +37,13 @@ Application layers:
 | --- | --- | --- |
 | Templating | Blade | `resources/views` |
 | CSS | Plain CSS with custom properties, no framework, no preprocessor | `public/css/tokens.css` |
-| Bundling | `php artisan emplowise:bundle-css` (PHP concatenate + minify) | `App\Support\CssBundles` |
-| JavaScript | Vanilla ES2017+, no build step, no npm dependency for the site | `public/js` |
-| Fonts | Self-hosted Montserrat 700/800 and Plus Jakarta Sans 400/500/600, latin subset only | `public/css/fonts.css`, `public/fonts` |
+| Bundling | `php artisan emplowise:bundle-css` (CSS) + `vite build` (`resources/js/motion.js` → `public/build/motion.js`) | `App\Support\CssBundles`, `vite.config.js` |
+| JavaScript | Vanilla ES2017+ (`public/js/*`) + self-hosted GSAP 3 (`gsap` + `ScrollTrigger`) for motion, splash, page loader, and prefetching | `public/js`, `resources/js/motion.js` |
+| Fonts | Self-hosted Outfit 600/700 and Plus Jakarta Sans 400/500/600, latin subset only | `public/css/fonts.css`, `public/fonts` |
 | Icons | Inline SVG component | `resources/views/components/icon.blade.php` |
 | Images | Committed PNG/WebP derivatives, `<picture>` with `srcset` | `public/img` |
 
-The site has **no** Node build step, no Tailwind, no React or Vue and no runtime
-npm dependency. Node is a test and tooling runtime only.
+The site compiles its GSAP motion bundle via Vite (`npm run build` → `public/build/motion.js`) while keeping CSS and core interactive scripts self-hosted in `public/` with zero external CDN origins, preserving strict CSP `'self'` and Vercel/static export compatibility.
 
 Client scripts, all loaded with `defer`:
 

@@ -17,7 +17,7 @@ final class ChatController extends Controller
     {
         $validated = $request->validate([
             'message' => ['required', 'string', 'min:2', 'max:800'],
-            'session_id' => ['nullable', 'string', 'max:64'],
+            'session_id' => ['nullable', 'uuid'],
             'previous_intent' => ['nullable', 'string', 'max:32'],
             'history' => ['nullable', 'array', 'max:8'],
             'history.*.role' => ['required_with:history', 'string', 'in:user,assistant'],

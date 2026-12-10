@@ -48,9 +48,6 @@
             <div class="section-head">
                 <p class="kicker">{{ $copy['values']['kicker'] }}</p>
                 <h2>{{ $copy['values']['heading'] }}</h2>
-                <p class="lede">
-                    {{ $copy['values']['lede'] }}
-                </p>
             </div>
 
             <div class="grid-4">
@@ -82,9 +79,6 @@
             <div class="section-head">
                 <p class="kicker">{{ $copy['audiences']['kicker'] }}</p>
                 <h2>{{ $copy['audiences']['heading'] }}</h2>
-                <p class="lede">
-                    {{ $copy['audiences']['lede'] }}
-                </p>
             </div>
 
             <div class="grid-3">

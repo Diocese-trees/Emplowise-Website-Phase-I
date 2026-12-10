@@ -4,6 +4,13 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Brand Kit 2026 refresh, collapsible sidebar, Vite/GSAP motion & security hardening (2026-12-11)
+
+- **Brand Kit 2026 alignment**: Replaced legacy raster logos with 11 outlined `.svg` vector masters (`emplowise-*`, `emplostart-*`, `logo-mark*`) plus WebP fallbacks and updated favicons; reconciled `public/css/tokens.css` and `public/css/components.css` to the 12 editorial swatches (Authority Navy `#081B3E`, Forest Emerald `#065F46` AAA CTAs, Signal Emerald `#047857`, Warm Alabaster `#FAF9F6`, Warm Stone `#F2EFE9`, Hairline Sand `#E2DFD7`) and self-hosted `Outfit` 600/700 display typography; added `DESIGN.md`.
+- **Collapsible desktop sidebar (`1200px+`)**: Upgraded `header.blade.php`, `layout.css`, `theme.css`, `icon.blade.php`, and `app.js` with a persistent collapsible sidebar (`236px` expanded ↔ `72px` icon rail) and single-click access to all core, company, and resource routes.
+- **Toolstack upgrade for Vercel**: Added `package.json`, `vite.config.js`, and `resources/js/motion.js` (`gsap` + `ScrollTrigger`) compiled to self-hosted `public/build/motion.js` for GPU-composited reveals, a session-gated splash screen, top navigation loader, and speculative route prefetching (`prefers-reduced-motion` safe). Hardened `vercel.json` with `cleanUrls`, immutable `/build/` caching, and full CSP directives.
+- **Content & security hardening**: Trimmed redundant copy across `home`, `what-we-do`, `what-we-are`, and `why-emplowise`, removed the em-dash in `config/emplowise.php`, defaulted `SECURITY_CSP_MODE` to `enforce`, enforced `uuid` validation in `ChatController`, and sanitized `CspReportController` logging. Added `docs/AUDIT_AND_STRATEGIC_PLAN.md` and updated `docs/brand-kit/TOOL_STACK.md`.
+
 ## Team page rebuilt as a reporting line (2026-12-05)
 
 - Meet the team is no longer a three-tab window. Muhammad Ali sits in his own

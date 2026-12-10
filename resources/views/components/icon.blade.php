@@ -118,6 +118,43 @@
         <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
         @break
 
+    @case('home')
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>
+        @break
+
+    @case('briefcase')
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        @break
+
+    @case('users')
+        <circle cx="9" cy="8" r="3.2"/>
+        <path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5"/>
+        <circle cx="17" cy="9" r="2.4"/>
+        <path d="M16.5 14.3c2.4.4 4.5 1.9 4.5 4.7"/>
+        @break
+
+    @case('sparkles')
+        <path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7z"/>
+        <path d="M19 16v4M17 18h4"/>
+        @break
+
+    @case('book')
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/>
+        <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>
+        @break
+
+    @case('help-circle')
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.6-2.5 2-2.5 3.5"/>
+        <path d="M12 17.5h.01"/>
+        @break
+
+    @case('sidebar')
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M9 4v16"/>
+        @break
+
     @case('x')
         <path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/>
         @break

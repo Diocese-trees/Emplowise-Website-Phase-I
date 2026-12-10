@@ -1106,7 +1106,7 @@ return [
             ],
             'pillars' => [
                 'kicker' => 'What we run',
-                'lede' => 'Payroll inputs and cycles, performance management, and policy — owned by one team and reported monthly.',
+                'lede' => 'Payroll inputs and cycles, performance management, and policy, owned by one team and reported monthly.',
                 'card_link' => 'See the confirmed services',
             ],
             'method' => [

@@ -15,8 +15,10 @@
 /auth.json
 /node_modules
 /build
-/public/build
+/public/build/*
+!/public/build/motion.js
 /public/fonts-manifest.dev.json
+/node_modules
 /public/hot
 /public/storage
 /storage/*.key
