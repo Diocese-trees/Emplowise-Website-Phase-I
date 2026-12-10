@@ -20,7 +20,7 @@
    - Injects verified facts directly from `config/emplowise.php`:
      - **Published Retainers**: Starter (`PKR 40,000/mo`, up to 20 staff), Business (`PKR 75,000/mo`, up to 50 staff), Enterprise (`Custom`, 50+).
      - **Confirmed Services & Methodology**: 14 services across 3 pillars (*Assess → Identify → Improve → Review*).
-     - **Staff Perspectives**: Founder **Abdul Hadi** (#10, Strategic Marketer & Project Lead), Co-Founder **Muhammad Farooq** (#07, Operations/Contracts/Compliance), and Psychologist **Umama Jamal** (#08, Team Wellbeing & Assessment).
+     - **Staff Perspectives**: Founder **Abdul Hadi** (#10, Strategic Marketer & Project Lead), Co-Founder **Muhammad Farooq** (#07, Managing Director & Drafting), Co-Founder **Umama Jamal** (#08, Managing Director & Research), and Coach & Advisor **Muhammad Ali** (#01, Brand Manager & Product Designer).
      - **Documented FAQs**: Top verified Q&As and explicit scope boundaries (`/free-hr-audit`).
    - Enforces reply language matching (English or Roman Urdu) and a 4-line / 45-word cap so answers remain concise and hallucination-free.
 

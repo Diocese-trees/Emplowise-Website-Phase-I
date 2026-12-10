@@ -16,8 +16,9 @@ Emplowise is a remote HR team for growing startups and SMEs in Pakistan (5–100
 
 ## Leadership Squad
 - **#10 Abdul Hadi**: Founder — Strategic Marketer & Project Lead
-- **#07 Muhammad Farooq**: Co-Founder — Operations, Contracts & Compliance Governance
-- **#08 Umama Jamal**: Psychologist — Assessment, team wellbeing & behaviour under load
+- **#07 Muhammad Farooq**: Co-Founder — Managing Director & Drafting
+- **#08 Umama Jamal**: Co-Founder — Managing Director & Research
+- **#01 Muhammad Ali**: Coach & Advisor — Brand Manager & Product Designer
 
 ## Key Pages
 - Home: /

@@ -187,7 +187,7 @@ final class EmplowiseAssistant
             'contact' => ['contact', 'email', 'phone', 'whatsapp', 'reach you', 'number', 'inbox', 'address', 'office'],
             'careers' => ['job', 'career', 'hiring me', 'apply', 'vacancy', 'open role'],
             'why' => ['why', 'different', 'better than', 'vs', 'instead of', 'in-house', 'in house'],
-            'who' => ['who are you', 'who is', 'about you', 'about emplowise', 'what is emplowise', 'your team', 'founder', 'co-founder', 'ceo', 'company', 'abdul hadi', 'muhammad farooq', 'umama'],
+            'who' => ['who are you', 'who is', 'about you', 'about emplowise', 'what is emplowise', 'your team', 'founder', 'co-founder', 'ceo', 'company', 'abdul hadi', 'muhammad farooq', 'umama', 'muhammad ali'],
             'where' => ['where', 'location', 'based', 'city', 'onsite', 'on-site', 'pakistan', 'remote', 'international'],
             'when' => ['when', 'timeline', 'how soon', 'start date', 'how long', 'duration', 'notice period'],
         ];
@@ -390,7 +390,7 @@ PROMPT;
             'audit' => "Free HR Audit shuru karne ka sab se behtar rasta hai.\n/free-hr-audit par form fill karein aur apna waqt muntakhib karein.\nHum payroll, performance aur policy gaps check kar ke plan dete hain.",
             'payroll' => "Payroll, chutti aur hazri, onboarding aur employee records humari confirmed services hain.\nTax aur disbursement scope Free HR Audit ke baad likh kar confirm hota hai.",
             'policy' => "HR policies, SOPs aur compliance coordination humari team sambhalti hai.\nLegal coverage aur terms Free HR Audit ke baad likh kar confirm kiye jate hain.",
-            'who' => "Emplowise Pakistan ke startups aur SMEs ke liye remote HR team hai.\nFounder Abdul Hadi aur Co-Founder Muhammad Farooq specialist HR psychology ke sath team lead karte hain.",
+            'who' => "Emplowise Pakistan ke startups aur SMEs ke liye remote HR team hai.\nFounder Abdul Hadi, Co-Founders Muhammad Farooq aur Umama Jamal, aur Coach Muhammad Ali team lead karte hain.",
             'greeting' => "Salam! Main Emplowise assistant hoon.\nAap pricing, HR services, Free HR Audit ya EmploStart ke bare mein pooch sakte hain.",
             default => $this->fallbackReply($intent),
         };
