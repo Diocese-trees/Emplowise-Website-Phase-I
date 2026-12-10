@@ -58,10 +58,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           cd build/static
           git init -q
           git config user.name "Emplowise publisher"
           git config user.email "actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads "$REMOTE" gh-pages >/dev/null 2>&1; then
+            git fetch --depth=1 "$REMOTE" gh-pages
+            git reset --soft FETCH_HEAD
+          fi
           git add -A
-          git commit -q -m "Publish static site from ${GITHUB_SHA}"
-          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Publish static site from ${GITHUB_SHA}"
+            git push "$REMOTE" HEAD:gh-pages
+          else
+            echo "No static changes to publish."
+          fi

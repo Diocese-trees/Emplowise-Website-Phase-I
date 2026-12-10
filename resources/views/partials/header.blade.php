@@ -32,6 +32,7 @@
         <div class="header-brand-row">
             <a href="{{ route('home') }}" class="brand" aria-label="{{ $ui['logo_alt'] }}">
                 <picture class="brand-logo brand-logo--light">
+                    <source type="image/webp" srcset="{{ asset_v('img/emplowise-horiz-250.webp') }} 1x, {{ asset_v('img/emplowise-horiz-375.webp') }} 2x">
                     <img src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="150" height="32" decoding="async">
                 </picture>
                 <picture class="brand-logo brand-logo--dark">

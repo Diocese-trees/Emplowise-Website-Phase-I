@@ -88,7 +88,7 @@ final class ExportStaticTest extends TestCase
 
         // srcset is a comma-separated list, so it needs its own rewrite pass:
         // a root-relative candidate would 404 on a project site.
-        $this->assertStringContainsString('srcset="https://example.github.io/demo/img/logo-primary-125.webp', $home);
+        $this->assertStringContainsString('srcset="https://example.github.io/demo/img/emplowise-horiz-250.webp', $home);
         $this->assertStringNotContainsString('srcset="/img/', $home);
         $this->assertStringNotContainsString(', /img/', $home);
 

@@ -128,8 +128,10 @@ final class ExportStatic extends Command
             );
         }
 
-        foreach (['css', 'js', 'img', 'fonts', 'downloads'] as $directory) {
-            File::copyDirectory(public_path($directory), $target.'/'.$directory);
+        foreach (['css', 'js', 'build', 'img', 'fonts', 'downloads'] as $directory) {
+            if (File::isDirectory(public_path($directory))) {
+                File::copyDirectory(public_path($directory), $target.'/'.$directory);
+            }
         }
 
         foreach (File::files($target.'/css') as $stylesheet) {
