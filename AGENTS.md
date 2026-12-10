@@ -43,6 +43,11 @@ node tools/parity/check-chat-routing.mjs
   `public/css/theme.css`), self-hosted Montserrat + Plus Jakarta Sans
   (`public/fonts/`, `public/css/fonts.css`), and official logos in `public/img/`.
   Contrast fixes may only tune lightness/opacity inside existing brand hues.
+- **README lock.** Keep the structure, tagline, non-transparent light/dark logo
+  plates (`docs/media/logo-readme-light.png`, `docs/media/logo-readme-dark.png`),
+  desktop/mobile light/dark previews, site map, roadmap, tables, and empty
+  Board of Directors note in `README.md` intact unless the owner explicitly
+  unlocks them.
 - **Dual deployment.** A change is done only when `php artisan test` and the static
   export both pass with no console or CSP errors.
 

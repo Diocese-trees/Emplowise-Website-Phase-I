@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="public/img/emplowise-horiz.svg" alt="Emplowise" width="280">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-readme-dark.png">
+    <img src="docs/media/logo-readme-light.png" alt="Emplowise" width="320" height="86">
+  </picture>
 </p>
 
 <h3 align="center">Helping SMEs &amp; Startups manage their resources, talent, and prospects strategically.</h3>
