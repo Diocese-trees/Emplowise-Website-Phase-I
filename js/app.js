@@ -101,6 +101,37 @@
     window.Emplowise.unlockScroll = unlockScroll;
 
     // -----------------------------------------------------------------
+    // Collapsible desktop sidebar (1200px+)
+    // -----------------------------------------------------------------
+    const sidebarBtn = document.getElementById('sidebar-collapse');
+    const SIDEBAR_KEY = 'emplowise:sidebar';
+
+    if (sidebarBtn) {
+        const setSidebarCollapsed = function (collapsed, persist) {
+            document.documentElement.classList.toggle('is-sidebar-collapsed', collapsed);
+            sidebarBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            sidebarBtn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+            sidebarBtn.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+            if (persist) {
+                try {
+                    window.localStorage.setItem(SIDEBAR_KEY, collapsed ? 'collapsed' : 'expanded');
+                } catch (e) { /* ignore */ }
+            }
+        };
+
+        try {
+            if (window.localStorage.getItem(SIDEBAR_KEY) === 'collapsed') {
+                setSidebarCollapsed(true, false);
+            }
+        } catch (e) { /* ignore */ }
+
+        sidebarBtn.addEventListener('click', function () {
+            const next = !document.documentElement.classList.contains('is-sidebar-collapsed');
+            setSidebarCollapsed(next, true);
+        });
+    }
+
+    // -----------------------------------------------------------------
     // Header navigation
     // -----------------------------------------------------------------
     const navToggle = document.getElementById('nav-toggle');

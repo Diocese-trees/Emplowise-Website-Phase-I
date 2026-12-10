@@ -102,9 +102,25 @@ html[data-theme="dark"] ::-webkit-scrollbar-track { background: rgba(255, 255, 2
 /* The primary wordmark is navy; on the dark page it needs the reverse mark.
    Both live in the DOM so a theme switch is instant, and CSS picks one. */
 .brand .brand-logo--dark { display: none; }
+.brand .brand-mark--dark { display: none; }
 
 html[data-theme="dark"] .brand .brand-logo--light { display: none; }
 html[data-theme="dark"] .brand .brand-logo--dark { display: block; }
+
+html[data-theme="dark"] .app-splash { background: var(--d-page); }
+html[data-theme="dark"] .app-splash-logo--light { display: none; }
+html[data-theme="dark"] .app-splash-logo--dark { display: block; }
+
+html[data-theme="dark"] .sidebar-collapse {
+    background: var(--d-surface-2);
+    border-color: var(--d-line);
+    color: var(--d-ink-soft);
+}
+html[data-theme="dark"] .sidebar-collapse:hover {
+    color: var(--d-ink);
+    border-color: var(--d-accent);
+    background: var(--d-surface-3);
+}
 
 /* ------------------------------------------------------------- sections */
 
