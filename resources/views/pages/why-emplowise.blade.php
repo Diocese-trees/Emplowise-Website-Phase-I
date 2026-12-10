@@ -88,42 +88,11 @@
         </div>
     </section>
 
-    <section class="section section--alt">
-        <div class="shell">
-            <div class="section-head">
-                <p class="kicker">{{ $copy['catalogue']['kicker'] }}</p>
-                <h2>{{ $copy['catalogue']['heading'] }}</h2>
-                <p class="lede">
-                    {{ $copy['catalogue']['lede'] }}
-                </p>
-            </div>
-
-            <div class="catalogue-grid">
-                @foreach (collect($services)->groupBy('pillar') as $family => $items)
-                    <div class="catalogue-col">
-                        <p class="catalogue-family">{{ $family }}</p>
-                        <ul class="catalogue-list">
-                            @foreach ($items as $service)
-                                <li>{{ $service['name'] }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endforeach
-            </div>
-            <p class="service-table-note">
-                Service scope is set out on the
-                <a href="{{ route('what-we-do') }}">{{ $copy['catalogue']['link'] }}</a>.
-                Which services sit inside your retainer is confirmed after your Free HR Audit.
-            </p>
-        </div>
-    </section>
-
     <section class="cta-band">
         <div class="shell cta-inner">
             <h2>{{ $copy['cta_band']['heading'] }}</h2>
             <div class="cta-actions">
                 <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('faq') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
             </div>
         </div>
     </section>

@@ -43,25 +43,6 @@
         </div>
     </section>
 
-    <section class="section section--alt">
-        <div class="shell">
-            <div class="section-head">
-                <p class="kicker">{{ $copy['values']['kicker'] }}</p>
-                <h2>{{ $copy['values']['heading'] }}</h2>
-            </div>
-
-            <div class="grid-4">
-                @foreach ($values as $index => $value)
-                    <article class="value-card">
-                        <span class="value-index">0{{ $index + 1 }}</span>
-                        <h3>{{ $value['title'] }}</h3>
-                        <p>{{ $value['text'] }}</p>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
     <section class="section team-section" id="team">
         <div class="shell">
             <div class="section-head">
@@ -71,29 +52,6 @@
             </div>
 
             @include('partials.team-showcase')
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="shell">
-            <div class="section-head">
-                <p class="kicker">{{ $copy['audiences']['kicker'] }}</p>
-                <h2>{{ $copy['audiences']['heading'] }}</h2>
-            </div>
-
-            <div class="grid-3">
-                @foreach ($positioning as $key => $position)
-                    <article class="pos-card">
-                        <h3>{{ $position['title'] }}</h3>
-                        <p>{{ $position['text'] }}</p>
-                        @if ($key === 'talent')
-                            <a href="{{ route('emplostart') }}" class="link-arrow s8">{{ $copy['audiences']['link_talent'] }}</a>
-                        @else
-                            <a href="{{ route('why-emplowise') }}" class="link-arrow s8">{{ $copy['audiences']['link_client'] }}</a>
-                        @endif
-                    </article>
-                @endforeach
-            </div>
         </div>
     </section>
 
@@ -112,31 +70,6 @@
                         <li><span>{{ $line }}</span></li>
                     @endforeach
                 </ul>
-                <p class="small muted s8">
-                    {{ $copy['delivery']['note'] }}
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="shell">
-            <div class="card card--flat">
-                <div class="panel-head s30">
-                    <div>
-                        <p class="kicker s24">{{ $copy['scope']['kicker'] }}</p>
-                        <h2 class="s31">{{ $copy['scope']['heading'] }}</h2>
-                    </div>
-                    <span class="badge badge--pending">{{ $copy['scope']['badge'] }}</span>
-                </div>
-                <p class="small muted s30">
-                    {{ $copy['scope']['intro'] }}
-                </p>
-                <ul class="checklist">
-                    @foreach ($pending as $item)
-                        <li class="is-fail">{{ $item }}</li>
-                    @endforeach
-                </ul>
             </div>
         </div>
     </section>
@@ -146,7 +79,6 @@
             <h2>{{ $copy['cta_band']['heading'] }}</h2>
             <div class="cta-actions">
                 <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('what-we-do') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
             </div>
         </div>
     </section>

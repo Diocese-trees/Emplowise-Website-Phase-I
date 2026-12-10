@@ -234,9 +234,6 @@
         <a class="dock-action" href="{{ route('free-hr-audit') }}" data-dock-primary>
             {{ $ui['nav_audit_label'] }}
         </a>
-        <a class="dock-action dock-action--ghost" href="{{ route('contact') }}">
-            {{ config('emplowise.nav')[6]['label'] }}
-        </a>
     </div>
 @endunless
 

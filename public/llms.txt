@@ -1,0 +1,30 @@
+# Emplowise HR Services
+
+> Helping SMEs & Startups manage their resources, talent, and prospects strategically.
+
+Emplowise is a remote HR team for growing startups and SMEs in Pakistan (5–100+ staff), delivered on a published monthly retainer rather than a software licence.
+
+## Published Monthly Retainers
+- **Starter**: PKR 40,000 / month (up to 20 employees)
+- **Business**: PKR 75,000 / month (up to 50 employees)
+- **Enterprise**: Custom pricing (50+ employees)
+
+## Three Core HR Pillars (14 Confirmed Services)
+1. **Payroll & HR Operations**: Payroll, leave & attendance, onboarding, employee records.
+2. **Performance & People Insight**: Performance reviews, employee relations & conflict support, organisational assessments, monthly HR reporting.
+3. **Policy, Compliance & Documentation**: HR policies & SOPs, legal & compliance coordination, recruitment support, ongoing HR consultation.
+
+## Leadership Squad
+- **#10 Abdul Hadi**: Founder — Strategic Marketer & Project Lead
+- **#07 Muhammad Farooq**: Co-Founder — Operations, Contracts & Compliance Governance
+- **#08 Umama Jamal**: Psychologist — Assessment, team wellbeing & behaviour under load
+
+## Key Pages
+- Home: /
+- Services & Pillars: /what-we-do
+- Pricing & Why Us: /why-emplowise
+- Team & Story: /what-we-are
+- Book Free HR Audit: /free-hr-audit
+- EmploStart (Free Career Method): /emplostart
+- Documentation & Downloads: /docs
+- FAQ: /faq

@@ -4,6 +4,12 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Simplified navigation, football-jersey squad & Groq free-tier translation assistant (2026-12-11)
+
+- **Streamlined UX & fewer buttons**: Reduced primary sidebar/header navigation to 5 core destinations (`Home`, `Services`, `Pricing`, `Team & Story`, `EmploStart`) plus 1 primary CTA (`Free HR Audit`), trimmed redundant sections on `what-we-are` and `why-emplowise`, and simplified the mobile dock to 1 primary button.
+- **Football jersey team layout**: Redesigned `/what-we-are#team` with numbered football jerseys (`#10` Abdul Hadi — Founder, Strategic Marketer & Project Lead; `#07` Muhammad Farooq — Co-Founder; `#08` Umama Jamal — Psychologist).
+- **Compact `Ask Emplowise` + Free Groq API & translation layer**: Shrunk `.chat-launcher` to a compact `38px` pill, added `GroqClient` (`GROQ_API_KEY` free tier, `llama-3.3-70b-versatile` / `llama-3.1-8b-instant`) with grounded FAQ, documentation, and staff expertise, plus an English/Roman Urdu/Urdu translation layer in `EmplowiseAssistant` and `public/js/chat.js`. Added `docs/GROQ_ASSISTANT_PLAN.md` and `public/llms.txt`.
+
 ## Brand Kit 2026 refresh, collapsible sidebar, Vite/GSAP motion & security hardening (2026-12-11)
 
 - **Brand Kit 2026 alignment**: Replaced legacy raster logos with 11 outlined `.svg` vector masters (`emplowise-*`, `emplostart-*`, `logo-mark*`) plus WebP fallbacks and updated favicons; reconciled `public/css/tokens.css` and `public/css/components.css` to the 12 editorial swatches (Authority Navy `#081B3E`, Forest Emerald `#065F46` AAA CTAs, Signal Emerald `#047857`, Warm Alabaster `#FAF9F6`, Warm Stone `#F2EFE9`, Hairline Sand `#E2DFD7`) and self-hosted `Outfit` 600/700 display typography; added `DESIGN.md`.

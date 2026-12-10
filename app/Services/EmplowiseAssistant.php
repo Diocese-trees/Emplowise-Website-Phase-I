@@ -8,14 +8,17 @@ use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * The Emplowise assistant. Quirky Gen Z voice, strictly grounded answers.
- * The model is grounded on the confirmed business dataset in config/emplowise.php.
- * When the model is unavailable the assistant answers from a deterministic
- * rule set with the same facts and the same tone.
+ * The Emplowise assistant. Strictly grounded on confirmed FAQ, documentation,
+ * and Emplowise leadership/staff expertise. Uses Groq free-tier inference first
+ * (with optional Alibaba Cloud fallback) and a translation layer for Urdu /
+ * Roman Urdu queries, falling back cleanly to deterministic local rules.
  */
 final class EmplowiseAssistant
 {
-    public function __construct(private readonly AlibabaCloudClient $client) {}
+    public function __construct(
+        private readonly AlibabaCloudClient $alibaba,
+        private readonly GroqClient $groq,
+    ) {}
 
     /**
      * @param  array<int, array{role: string, content: string}>  $history
@@ -23,50 +26,146 @@ final class EmplowiseAssistant
      */
     public function reply(string $message, array $history = [], string $previousIntent = ''): array
     {
-        $intent = $this->detectIntent($message, $previousIntent);
+        $translated = $this->translateInput($message);
+        $intent = $this->detectIntent($translated['normalized'], $previousIntent);
         $suggestions = $this->suggestions($intent);
 
-        if (! $this->client->configured()) {
-            return [
-                'reply' => $this->shorten($this->fallbackReply($intent)),
-                'intent' => $intent,
-                'model' => 'local-rules',
-                'source' => 'fallback',
-                'suggestions' => $suggestions,
-            ];
-        }
-
         $messages = [
-            ['role' => 'system', 'content' => $this->systemPrompt()],
+            ['role' => 'system', 'content' => $this->systemPrompt($translated['lang'])],
             ...array_slice($history, -6),
             ['role' => 'user', 'content' => $message],
         ];
 
-        try {
-            $result = $this->client->chat($messages, 0.7, 320);
+        if ($this->groq->configured()) {
+            try {
+                $result = $this->groq->chat($messages, 0.5, 320);
 
-            return [
-                'reply' => $this->shorten($this->tidy($result['content'])),
-                'intent' => $intent,
-                'model' => $result['model'],
-                'source' => 'model',
-                'suggestions' => $suggestions,
-            ];
-        } catch (RuntimeException) {
-            return [
-                'reply' => $this->shorten($this->fallbackReply($intent)),
-                'intent' => $intent,
-                'model' => 'local-rules',
-                'source' => 'fallback',
-                'suggestions' => $suggestions,
-            ];
+                return [
+                    'reply' => $this->shorten($this->tidy($result['content'])),
+                    'intent' => $intent,
+                    'model' => $result['model'],
+                    'source' => 'groq',
+                    'suggestions' => $suggestions,
+                ];
+            } catch (RuntimeException) {
+                // Fall through to Alibaba or deterministic local rules.
+            }
         }
+
+        if ($this->alibaba->configured()) {
+            try {
+                $result = $this->alibaba->chat($messages, 0.6, 320);
+
+                return [
+                    'reply' => $this->shorten($this->tidy($result['content'])),
+                    'intent' => $intent,
+                    'model' => $result['model'],
+                    'source' => 'model',
+                    'suggestions' => $suggestions,
+                ];
+            } catch (RuntimeException) {
+                // Fall through to deterministic local rules.
+            }
+        }
+
+        $fallback = $translated['lang'] === 'ur-roman'
+            ? $this->fallbackReplyRomanUrdu($intent)
+            : $this->fallbackReply($intent);
+
+        return [
+            'reply' => $this->shorten($fallback),
+            'intent' => $intent,
+            'model' => 'local-rules',
+            'source' => 'fallback',
+            'suggestions' => $suggestions,
+        ];
     }
 
     /**
-     * Score every intent and take the best match. First-match rules lose
-     * mixed messages such as "how much is the free audit", so phrases count
-     * double and the previous turn acts as a weak prior for follow-ups.
+     * Translation & normalization layer: detects Urdu script or Roman Urdu
+     * HR terms and maps them into canonical English intent tokens so scoring
+     * works reliably across English, Roman Urdu, and Urdu queries.
+     *
+     * @return array{normalized: string, lang: string}
+     */
+    public function translateInput(string $message): array
+    {
+        $text = Str::lower(trim($message));
+        $hasUrduScript = preg_match('/\p{Arabic}/u', $message) === 1;
+
+        $romanDictionary = [
+            'tankhwa' => 'salary payroll',
+            'tankhwah' => 'salary payroll',
+            'muash' => 'salary payroll',
+            'chutti' => 'leave',
+            'chutiyan' => 'leave',
+            'hazri' => 'attendance',
+            'mulazim' => 'employee',
+            'mulazmeen' => 'employees',
+            'qeemat' => 'pricing cost',
+            'kitne paise' => 'how much price',
+            'kitna kharcha' => 'how much cost',
+            'kharcha' => 'cost',
+            'mahana' => 'per month',
+            'qanoon' => 'legal compliance',
+            'qanooni' => 'legal compliance',
+            'mashwara' => 'consultation audit',
+            'muft' => 'free',
+            'kaam' => 'services',
+            'kya karte' => 'what do you do',
+            'kaun hai' => 'who are you',
+            'kon hai' => 'who are you',
+            'kahan' => 'where location',
+            'kahan ho' => 'where based',
+            'rabta' => 'contact',
+            'naukri' => 'job career',
+            'rozgar' => 'career',
+            'shuru' => 'start',
+            'assalam o alaikum' => 'salam',
+            'assalam' => 'salam',
+        ];
+
+        $matchedRoman = false;
+        $expanded = $text;
+
+        foreach ($romanDictionary as $term => $english) {
+            if (str_contains($text, $term)) {
+                $expanded .= ' '.$english;
+                $matchedRoman = true;
+            }
+        }
+
+        if ($hasUrduScript) {
+            // Map high-frequency Urdu script HR terms to English intents.
+            $urduScriptMap = [
+                'تنخواہ' => 'salary payroll',
+                'قیمت' => 'pricing cost',
+                'فیس' => 'fee pricing',
+                'چھٹی' => 'leave',
+                'حاضری' => 'attendance',
+                'نوکری' => 'job career',
+                'پالیسی' => 'policy',
+                'آڈٹ' => 'audit',
+                'رابطہ' => 'contact',
+                'سلام' => 'salam',
+            ];
+            foreach ($urduScriptMap as $u => $en) {
+                if (str_contains($message, $u)) {
+                    $expanded .= ' '.$en;
+                }
+            }
+        }
+
+        $lang = ($hasUrduScript || $matchedRoman) ? 'ur-roman' : 'en';
+
+        return [
+            'normalized' => $expanded,
+            'lang' => $lang,
+        ];
+    }
+
+    /**
+     * Score every intent and take the best match.
      */
     public function detectIntent(string $message, string $previousIntent = ''): string
     {
@@ -88,7 +187,7 @@ final class EmplowiseAssistant
             'contact' => ['contact', 'email', 'phone', 'whatsapp', 'reach you', 'number', 'inbox', 'address', 'office'],
             'careers' => ['job', 'career', 'hiring me', 'apply', 'vacancy', 'open role'],
             'why' => ['why', 'different', 'better than', 'vs', 'instead of', 'in-house', 'in house'],
-            'who' => ['who are you', 'who is', 'about you', 'about emplowise', 'what is emplowise', 'your team', 'founder', 'ceo', 'company'],
+            'who' => ['who are you', 'who is', 'about you', 'about emplowise', 'what is emplowise', 'your team', 'founder', 'co-founder', 'ceo', 'company', 'abdul hadi', 'muhammad farooq', 'umama'],
             'where' => ['where', 'location', 'based', 'city', 'onsite', 'on-site', 'pakistan', 'remote', 'international'],
             'when' => ['when', 'timeline', 'how soon', 'start date', 'how long', 'duration', 'notice period'],
         ];
@@ -130,8 +229,6 @@ final class EmplowiseAssistant
         $top = $scores[$intents[0]];
         $second = count($intents) > 1 ? $scores[$intents[1]] : 0.0;
 
-        // A near tie means the message could belong to either intent, so ask
-        // rather than guessing. The previous turn breaks the tie when it can.
         if ($second > 0 && ($top - $second) < 0.5) {
             if ($previousIntent !== '' && isset($scores[$previousIntent]) && $scores[$previousIntent] === $top) {
                 return $previousIntent;
@@ -185,7 +282,7 @@ final class EmplowiseAssistant
         return $groups[$intent] ?? $fallback;
     }
 
-    private function systemPrompt(): string
+    private function systemPrompt(string $lang = 'en'): string
     {
         $brand = config('emplowise.brand');
         $packages = collect(config('emplowise.packages'))
@@ -194,30 +291,47 @@ final class EmplowiseAssistant
         $services = collect(config('emplowise.services'))->pluck('name')->implode(', ');
         $pending = implode('; ', array_slice(config('emplowise.pending_inputs'), 0, 7));
 
-        return <<<PROMPT
-You are the Emplowise assistant, the chat voice on the Emplowise HR Services website.
+        $teamFacts = collect(config('emplowise.copy.team.profiles'))
+            ->map(fn (array $m): string => sprintf('%s (#%s, %s - %s): %s', $m['name'], $m['num'], $m['role'], $m['focus'], $m['bio']))
+            ->implode(' | ');
 
-VOICE
-You are a Gen Z HR bestie: warm, quick, a little playful. Short sentences. Lowercase openers are fine. Lines like "ok so", "here is the tea", "no cap" are allowed sparingly, at most once per reply. Never more than one emoji, and only when the user is casual. You are never sarcastic about money, legal risk, or someone's job. Clarity beats slang. If the user sounds formal, match them and drop the slang.
+        $faqFacts = collect(config('emplowise.faqs'))
+            ->flatMap(fn (array $g): array => $g['items'] ?? [])
+            ->take(12)
+            ->map(fn (array $f): string => sprintf('Q: %s A: %s', $f['q'], $f['a']))
+            ->implode(' | ');
+
+        $langRule = $lang === 'ur-roman'
+            ? 'TRANSLATION LAYER: The user wrote in Urdu or Roman Urdu. Reply clearly in friendly Roman Urdu (keep exact numbers, PKR amounts, and /free-hr-audit or /emplostart paths in English).'
+            : 'LANGUAGE: Reply in crisp, plain English matching the user register.';
+
+        return <<<PROMPT
+You are the Emplowise assistant, grounded strictly on Emplowise FAQ, Brand Kit documentation, and staff expertise.
+
+{$langRule}
 
 HARD RULES
 1. Use only the verified facts below. Never invent prices, clients, results, savings, package inclusions, or timelines.
-2. Pricing is exact. Starter is PKR 40,000 per month for up to 20 employees. Business is PKR 75,000 per month for up to 50 employees. Enterprise is custom for 50 or more employees.
-3. Package inclusions, recruitment fee terms, payroll tax and disbursement scope, legal qualifications, and representative allocation are confirmed in writing after the free HR audit. Say so plainly. Never guess.
-4. Never promise legal compliance, guaranteed productivity, conflict elimination, or board authority.
-5. Never call Emplowise the cheapest. Never describe the platform as proprietary AI software.
-6. If the question needs a real scoping conversation, point to the Free HR Audit at /free-hr-audit.
-7. Answer in 40 words or fewer, maximum four short sentences, one idea per line. Hard cap is five lines. Plain text only: no markdown, no headings, no asterisks, no numbered lists.
+2. Pricing is exact: Starter is PKR 40,000 per month (up to 20 employees). Business is PKR 75,000 per month (up to 50 employees). Enterprise is custom (50+ employees).
+3. Inclusions, recruitment fees, payroll tax scope, legal coverage, and dedicated rep allocation are confirmed in writing after the free HR audit (/free-hr-audit).
+4. Never promise legal outcomes, guaranteed productivity, or board authority.
+5. Answer in 45 words or fewer, max 4 short lines. Plain text only: no markdown, no asterisks, no bullet lists.
 
-VERIFIED FACTS
-Brand: Emplowise HR Services. Positioning: {$brand['headline']}. Category: {$brand['category']}. Market: {$brand['market']}. Expansion: {$brand['expansion']}. Audience: {$brand['audience']}.
-Delivery: remote HR support, consultants with specialist support, a dedicated HR representative, direct access to the client CEO or founder.
+VERIFIED BRAND & SERVICES
+Brand: {$brand['legal_name']}. Positioning: {$brand['headline']}. Market: {$brand['market']}.
 Packages: {$packages}.
-Confirmed services: {$services}.
+Services: {$services}.
 Method: Assess, Identify, Improve, Review.
-EmploStart: six free career modules. Career pivot planner, career reimagination, market assessment, ATS resume checker, interview prep, profile builder. Three live on the site; no account needed.
-Confirmed in writing after the free HR audit: {$pending}.
-Guardrails: no invented metrics, no client names, no guarantees, no board authority.
+EmploStart: Six free career modules at /emplostart (Career Pivot, Reimagination, Market Assessment, ATS Resume Checker, Interview Prep, Profile Builder).
+
+STAFF EXPERTISE
+{$teamFacts}
+
+DOCUMENTED FAQs
+{$faqFacts}
+
+PENDING CONFIRMATIONS
+{$pending}
 PROMPT;
     }
 
@@ -229,10 +343,6 @@ PROMPT;
         return trim($reply);
     }
 
-    /**
-     * Hard cap: four short sentences on their own lines, never more than five
-     * rendered lines, under 260 characters. Keeps every answer terse.
-     */
     private function shorten(string $reply): string
     {
         $reply = trim(preg_replace('/\s+/', ' ', $reply) ?? $reply);
@@ -271,6 +381,19 @@ PROMPT;
         }
 
         return implode("\n", $lines);
+    }
+
+    private function fallbackReplyRomanUrdu(string $intent): string
+    {
+        return match ($intent) {
+            'pricing' => "Starter package PKR 40,000 mahana hai (20 employees tak).\nBusiness PKR 75,000 mahana hai (50 tak) aur Enterprise custom hai.\nMukammal tafseel Free HR Audit ke baad likh kar confirm ki jati hai.",
+            'audit' => "Free HR Audit shuru karne ka sab se behtar rasta hai.\n/free-hr-audit par form fill karein aur apna waqt muntakhib karein.\nHum payroll, performance aur policy gaps check kar ke plan dete hain.",
+            'payroll' => "Payroll, chutti aur hazri, onboarding aur employee records humari confirmed services hain.\nTax aur disbursement scope Free HR Audit ke baad likh kar confirm hota hai.",
+            'policy' => "HR policies, SOPs aur compliance coordination humari team sambhalti hai.\nLegal coverage aur terms Free HR Audit ke baad likh kar confirm kiye jate hain.",
+            'who' => "Emplowise Pakistan ke startups aur SMEs ke liye remote HR team hai.\nFounder Abdul Hadi aur Co-Founder Muhammad Farooq specialist HR psychology ke sath team lead karte hain.",
+            'greeting' => "Salam! Main Emplowise assistant hoon.\nAap pricing, HR services, Free HR Audit ya EmploStart ke bare mein pooch sakte hain.",
+            default => $this->fallbackReply($intent),
+        };
     }
 
     private function fallbackReply(string $intent): string

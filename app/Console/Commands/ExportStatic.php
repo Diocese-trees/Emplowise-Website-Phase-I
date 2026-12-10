@@ -144,7 +144,7 @@ final class ExportStatic extends Command
             File::put($stylesheet->getPathname(), $css);
         }
 
-        foreach (['favicon.png', 'favicon.ico'] as $asset) {
+        foreach (['favicon.png', 'favicon.ico', 'llms.txt'] as $asset) {
             if (File::exists(public_path($asset))) {
                 File::copy(public_path($asset), $target.'/'.$asset);
             }

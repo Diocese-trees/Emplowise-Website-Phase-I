@@ -1,30 +1,12 @@
 @php
-    $nav = config('emplowise.nav');
-    $home = $nav[0];
-    $emplostart = $nav[4];
-    $contact = $nav[6];
-    $company = array_values(array_filter(config('emplowise.footer_company'), function ($item) {
-        return in_array($item['route'], ['what-we-are', 'what-we-do', 'why-emplowise', 'what-we-are-building', 'company-profile', 'portfolio'], true);
-    }));
-
-    $footerLabels = collect(config('emplowise.footer_company'))->keyBy('route');
-    $drawer = [
-        ['label' => $footerLabels['what-we-do']['label'] ?? 'What We Do', 'route' => 'what-we-do', 'hash' => null, 'icon' => 'briefcase'],
-        ['label' => $nav[1]['label'], 'route' => $nav[1]['route'], 'hash' => null, 'icon' => 'users'],
-        ['label' => $nav[2]['label'], 'route' => $nav[2]['route'], 'hash' => $nav[2]['hash'] ?? 'team', 'icon' => 'users'],
-        ['label' => $nav[3]['label'], 'route' => $nav[3]['route'], 'hash' => null, 'icon' => 'shield-check'],
-        ['label' => $nav[5]['label'], 'route' => $nav[5]['route'], 'hash' => null, 'icon' => 'chip'],
-        ['label' => 'Documentation', 'route' => 'docs', 'hash' => null, 'icon' => 'book'],
-        ['label' => 'FAQ', 'route' => 'faq', 'hash' => null, 'icon' => 'help-circle'],
-    ];
-
-    $iconMap = [
-        'what-we-are' => 'users',
-        'what-we-do' => 'briefcase',
-        'why-emplowise' => 'shield-check',
-        'what-we-are-building' => 'chip',
-        'company-profile' => 'file-check',
-        'portfolio' => 'chart-line',
+    // Focused 5-destination primary navigation + 1 primary CTA.
+    // Supporting pages (Contact, FAQ, Docs, Company Profile, Portfolio, Legal) live in the footer.
+    $items = [
+        ['label' => 'Home', 'route' => 'home', 'hash' => null, 'icon' => 'home', 'class' => ''],
+        ['label' => 'Services', 'route' => 'what-we-do', 'hash' => null, 'icon' => 'briefcase', 'class' => ''],
+        ['label' => 'Pricing', 'route' => 'why-emplowise', 'hash' => null, 'icon' => 'shield-check', 'class' => ''],
+        ['label' => 'Team & Story', 'route' => 'what-we-are', 'hash' => null, 'icon' => 'users', 'class' => ''],
+        ['label' => 'EmploStart', 'route' => 'emplostart', 'hash' => null, 'icon' => 'sparkles', 'class' => 'nav-link--student'],
     ];
 @endphp
 <header class="site-header" id="site-header">
@@ -54,78 +36,16 @@
         </div>
 
         <nav class="main-nav" id="main-nav" aria-label="Primary">
-            <a href="{{ route($home['route']) }}"
-               title="{{ $home['label'] }}"
-               class="nav-link {{ request()->routeIs($home['route']) ? 'is-current' : '' }}"
-               @if (request()->routeIs($home['route'])) aria-current="page" @endif>
-                <x-icon name="home" class="nav-icon" :size="17" />
-                <span class="nav-label">{{ $home['label'] }}</span>
-            </a>
-
-            @foreach ($drawer as $item)
-                @php($isHere = request()->routeIs($item['route']) && ! $item['hash'])
+            @foreach ($items as $item)
+                @php($isHere = request()->routeIs($item['route']))
                 <a href="{{ route($item['route']) }}{{ $item['hash'] ? '#'.$item['hash'] : '' }}"
                    title="{{ $item['label'] }}"
-                   class="nav-link nav-link--drawer {{ $isHere ? 'is-current' : '' }}"
+                   class="nav-link {{ $item['class'] }} {{ $isHere ? 'is-current' : '' }}"
                    @if ($isHere) aria-current="page" @endif>
                     <x-icon :name="$item['icon']" class="nav-icon" :size="17" />
                     <span class="nav-label">{{ $item['label'] }}</span>
                 </a>
             @endforeach
-
-            <details class="nav-group" open>
-                <summary class="nav-link nav-group-toggle" title="Company">
-                    <span class="nav-group-title">
-                        <x-icon name="briefcase" class="nav-icon" :size="17" />
-                        <span class="nav-label">Company</span>
-                    </span>
-                    <span class="nav-group-caret" aria-hidden="true"></span>
-                </summary>
-                <div class="nav-group-panel">
-                    @foreach ($company as $item)
-                        @php($hasHash = isset($item['hash']))
-                        <a href="{{ route($item['route']) }}{{ $hasHash ? '#'.$item['hash'] : '' }}"
-                           title="{{ $item['label'] }}"
-                           class="nav-link nav-link--sub {{ ! $hasHash && request()->routeIs($item['route']) ? 'is-current' : '' }}"
-                           @if (! $hasHash && request()->routeIs($item['route'])) aria-current="page" @endif>
-                            <x-icon :name="$iconMap[$item['route']] ?? 'file-check'" class="nav-icon" :size="16" />
-                            <span class="nav-label">{{ $item['label'] }}</span>
-                        </a>
-                    @endforeach
-                </div>
-            </details>
-
-            <a href="{{ route('docs') }}"
-               title="Docs"
-               class="nav-link nav-link--rail {{ request()->routeIs('docs') ? 'is-current' : '' }}"
-               @if (request()->routeIs('docs')) aria-current="page" @endif>
-                <x-icon name="book" class="nav-icon" :size="17" />
-                <span class="nav-label">Docs</span>
-            </a>
-
-            <a href="{{ route('faq') }}"
-               title="FAQ"
-               class="nav-link nav-link--rail {{ request()->routeIs('faq') ? 'is-current' : '' }}"
-               @if (request()->routeIs('faq')) aria-current="page" @endif>
-                <x-icon name="help-circle" class="nav-icon" :size="17" />
-                <span class="nav-label">FAQ</span>
-            </a>
-
-            <a href="{{ route($emplostart['route']) }}"
-               title="{{ $emplostart['label'] }}"
-               class="nav-link nav-link--student {{ request()->routeIs($emplostart['route']) ? 'is-current' : '' }}"
-               @if (request()->routeIs($emplostart['route'])) aria-current="page" @endif>
-                <x-icon name="sparkles" class="nav-icon" :size="17" />
-                <span class="nav-label">{{ $emplostart['label'] }}</span>
-            </a>
-
-            <a href="{{ route($contact['route']) }}"
-               title="{{ $contact['label'] }}"
-               class="nav-link {{ request()->routeIs($contact['route']) ? 'is-current' : '' }}"
-               @if (request()->routeIs($contact['route'])) aria-current="page" @endif>
-                <x-icon name="mail" class="nav-icon" :size="17" />
-                <span class="nav-label">{{ $contact['label'] }}</span>
-            </a>
 
             <a href="{{ route('free-hr-audit') }}"
                title="{{ $ui['nav_audit_label'] }}"

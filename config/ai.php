@@ -6,13 +6,27 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Alibaba Cloud Model Studio (OpenAI compatible)
+    | Groq Free-Tier Inference (Primary OpenAI-compatible provider)
     |--------------------------------------------------------------------------
     |
-    | Every AI endpoint in this application talks to Model Studio through its
-    | OpenAI compatible chat completions surface. The primary model runs first.
-    | The fallback model runs only when the primary call fails.
+    | Free API keys from console.groq.com run Llama 3.3 70B with an instant
+    | 8B fallback, grounded on Emplowise FAQ, documentation, and staff insight.
     |
+    */
+
+    'groq' => [
+        'api_key' => env('GROQ_API_KEY'),
+        'base_url' => env('GROQ_BASE_URL', 'https://api.groq.com/openai/v1'),
+        'primary_model' => env('GROQ_PRIMARY_MODEL', 'llama-3.3-70b-versatile'),
+        'fallback_model' => env('GROQ_FALLBACK_MODEL', 'llama-3.1-8b-instant'),
+        'timeout' => (int) env('GROQ_TIMEOUT', 25),
+        'connect_timeout' => (int) env('GROQ_CONNECT_TIMEOUT', 8),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Alibaba Cloud Model Studio (Secondary OpenAI-compatible provider)
+    |--------------------------------------------------------------------------
     */
 
     'alibaba' => [

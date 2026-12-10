@@ -367,7 +367,7 @@ final class SiteAndApiTest extends TestCase
             $this->assertStringContainsString(e($profile['bio']), $html);
         }
 
-        $this->assertSame(4, substr_count($html, 'class="team-avatar '));
+        $this->assertSame(count(config('emplowise.copy.team.profiles')), substr_count($html, 'class="team-avatar '));
 
         // No simulated browser chrome or stacked-card props: the showcase is
         // one honest card with a reporting line.

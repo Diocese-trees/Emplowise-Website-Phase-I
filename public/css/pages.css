@@ -1901,7 +1901,7 @@ mark {
 .team-chart {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(0.8rem, 1.6vw, 1.2rem);
     row-gap: 0;
     margin: 0;
@@ -1914,7 +1914,7 @@ mark {
     content: "";
     grid-column: 1 / -1;
     justify-self: center;
-    width: calc(66.666% + 0.4rem);
+    width: calc(50% + 0.4rem);
     height: 1px;
     background: var(--border-subtle);
 }
@@ -2019,13 +2019,62 @@ mark {
 
 .team-avatar.team-portrait--sm,
 .team-photo.team-portrait--sm {
-    width: 48px;
-    height: 48px;
+    width: 68px;
+    height: 74px;
     flex: none;
     border-radius: 12px;
 }
 
 .team-avatar.team-portrait--sm { font-size: 0.86rem; }
+
+/* Football jersey squad presentation */
+.team-jersey {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sage-mist);
+    border: 1px solid var(--border-subtle);
+    padding: 0.35rem;
+}
+
+.team-jersey--captain {
+    background: var(--sage-mist);
+    border-color: var(--emerald-signal);
+}
+
+.jersey-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.jersey-body {
+    fill: var(--navy);
+}
+
+.team-jersey--captain .jersey-body {
+    fill: var(--emerald-forest);
+}
+
+.jersey-trim {
+    stroke: var(--sage-mist);
+}
+
+.jersey-name {
+    fill: var(--sage-mist);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.jersey-num {
+    fill: var(--white);
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
 
 .team-photo {
     margin: 0;

@@ -17,7 +17,7 @@
         <div class="team-lead">
             @include('partials.team-portrait', ['profile' => $lead, 'size' => 'lead'])
             <div class="team-lead-body">
-                <p class="team-role">{{ $lead['role'] }}</p>
+                <p class="team-role">#{{ $lead['num'] }} · {{ $lead['role'] }}</p>
                 <h3>{{ $lead['name'] }}</h3>
                 <p class="team-focus">
                     <span>{{ $team['focus_label'] }}</span>
@@ -38,7 +38,7 @@
                         <div class="team-report-head">
                             @include('partials.team-portrait', ['profile' => $profile, 'size' => 'sm'])
                             <div class="team-report-id">
-                                <p class="team-role">{{ $profile['num'] }} · {{ $profile['role'] }}</p>
+                                <p class="team-role">#{{ $profile['num'] }} · {{ $profile['role'] }}</p>
                                 <h3>{{ $profile['name'] }}</h3>
                             </div>
                         </div>
