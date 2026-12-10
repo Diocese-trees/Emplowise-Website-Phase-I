@@ -1,93 +1,149 @@
-# Emplowise Website (2026)
+<p align="center">
+  <img src="public/img/emplowise-horiz.svg" alt="Emplowise" width="280">
+</p>
 
-**Remote HR services website, grounded AI assistant, and launcher for EmploStart — built with the 2026 Brand Kit.**
+<h3 align="center">Helping SMEs &amp; Startups manage their resources, talent, and prospects strategically.</h3>
 
-[![Live demo](https://img.shields.io/badge/live%20demo-open-065f46?style=flat-square)](https://diocese-trees.github.io/Emplowise-Website-Phase-I/)
-[![CI](https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml/badge.svg)](https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?style=flat-square)](composer.json)
+<p align="center">
+  Emplowise helps you save your time, manages your talent, and allows you to strategically grow your business from expert-level advice on managing human capital.
+</p>
 
-**Live GitHub Pages:** https://diocese-trees.github.io/Emplowise-Website-Phase-I/  
-**Vercel Target:** Configured via [`vercel.json`](vercel.json) and [`.github/workflows/deploy-vercel.yml`](.github/workflows/deploy-vercel.yml).
+<p align="center">
+  <a href="https://diocese-trees.github.io/Emplowise-Website-Phase-I/">
+    <img src="https://img.shields.io/badge/Live%20Website-Open-065f46?style=flat-square" alt="Live Website">
+  </a>
+  <a href="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml">
+    <img src="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml/badge.svg" alt="CI Status">
+  </a>
+</p>
 
 ---
 
-## Plain-English Guide to the Languages Used
+## Website Preview (Desktop & Mobile · Light & Dark Mode)
 
-| Language | Folder(s) | What It Does |
+### Desktop (`1440 × 900`)
+
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![Emplowise Desktop Light Mode](docs/media/desktop-light.jpg) | ![Emplowise Desktop Dark Mode](docs/media/desktop-dark.jpg) |
+
+### Mobile (`375 × 812`)
+
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| <img src="docs/media/mobile-light.jpg" width="280" alt="Emplowise Mobile Light Mode"> | <img src="docs/media/mobile-dark.jpg" width="280" alt="Emplowise Mobile Dark Mode"> |
+
+---
+
+## Website Features
+
+- **2026 Brand Identity & Dual Theme**: Warm Alabaster (`#FAF9F6`) light mode and Midnight Ink (`#050F26`) dark mode with instant toggle persistence, Authority Navy (`#081B3E`) headings, and high-contrast Forest Emerald (`#065F46`) calls to action.
+- **Collapsible Sidebar & Responsive Drawer**: Desktop left-rail navigation that expands (`236px`) or collapses (`72px` icon rail) on demand, switching to a touch-friendly drawer on tablet and mobile screens.
+- **Three Core HR Pillars**: Clear service structure covering **Payroll & HR Operations**, **Performance & People Insight**, and **Policy, Compliance & Documentation**, backed by published PKR monthly retainers.
+- **Free HR Audit Wizard (`/free-hr-audit`)**: Guided multi-step intake with inline validation, draft saving, and instant booking confirmation or reference tracking.
+- **Grounded AI Assistant (`Ask Emplowise`)**: Built-in chat widget answering service, pricing, and EmploStart questions using verified business facts.
+- **EmploStart Career Launcher (`/emplostart`)**: Entry hub connecting early-career candidates and career pivoters to EmploStart's six free career-readiness modules.
+- **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based 8-slide deck alongside downloadable Word (`.docx`) and PowerPoint (`.pptx`) brand documents.
+- **Fast Navigation & Motion**: Session-gated splash screen, top navigation progress bar, hover/focus page prefetching, and reduced-motion accessibility support.
+
+---
+
+## Emplowise Website Site Map
+
+```mermaid
+flowchart TD
+    Home["/ (Home)"] --> Core["Core Buyer Journey"]
+    Home --> Company["Company & Trust"]
+    Home --> Resources["Tools, Docs & Legal"]
+
+    Core --> WhatWeDo["/what-we-do — Services & 3 Pillars"]
+    Core --> WhyUs["/why-emplowise — Pricing & Comparison"]
+    Core --> Audit["/free-hr-audit — Free HR Audit Wizard"]
+
+    Company --> Story["/what-we-are — Our Story & Team (#team)"]
+    Company --> Profile["/company-profile — Company Profile"]
+    Company --> Portfolio["/portfolio — Portfolio"]
+    Company --> AI["/what-we-are-building — Where's AI"]
+    Company --> Pitch["/pitch-deck — 8-Slide Pitch Deck"]
+
+    Resources --> EmploStart["/emplostart — EmploStart Launcher"]
+    Resources --> Docs["/docs — Documentation & Downloads"]
+    Resources --> FAQ["/faq — Frequently Asked Questions"]
+    Resources --> Contact["/contact — Contact Us"]
+    Resources --> Legal["/terms & /privacy"]
+```
+
+| Section | Live Routes | Legacy Redirects (`301`) |
 | :--- | :--- | :--- |
-| **PHP** | `app/`, `routes/`, `config/`, `database/` | Runs the server logic: maps URLs to pages, validates the HR audit form, runs the AI assistant fallback, and exports the site to static HTML for GitHub Pages / Vercel. |
-| **Blade** | `resources/views/` | HTML templates with placeholders so the header, collapsible sidebar, and footer are written once and shared across all 15 pages. |
-| **CSS** | `public/css/` | Controls colors, `Outfit` + `Plus Jakarta Sans` typography, dark mode, and the collapsible sidebar. Source files are combined into `public/css/site.css`. |
-| **JavaScript** | `public/js/`, `resources/js/` | Powers browser interactions: collapsible sidebar, theme toggle, 4-step HR audit wizard, chat assistant, splash screen, page loader, and GSAP animations (`public/build/motion.js`). |
-| **Shell / YAML** | `deploy/`, `.github/workflows/` | Server startup scripts and GitHub Actions automation that test and publish the site on every push to `main`. |
-| **Python** | `tools/` | Optional helper scripts for generating Brand Kit `.docx`/`.pptx` files and running headless UX checks. |
-| **JSON** | `composer.json`, `package.json`, `vercel.json` | Dependency lists and Vercel routing/caching/security header rules. |
+| **Core Buyer Pages** | `/`, `/what-we-do`, `/why-emplowise`, `/free-hr-audit` | `/pricing` → `/why-emplowise` |
+| **Company & Proof** | `/what-we-are`, `/company-profile`, `/portfolio`, `/what-we-are-building`, `/pitch-deck` | `/team` → `/what-we-are#team`, `/ai-automation` → `/what-we-are-building` |
+| **Toolkit & Support** | `/emplostart`, `/docs`, `/faq`, `/contact`, `/terms`, `/privacy` | `/career-hub` → `/emplostart`, `/student-hub` → `/emplostart` |
 
 ---
 
-## Key Features
+## Tool Stack
 
-- **15 Public Routes**: Home, Our Story (+ Team), What We Do, Where's AI, Why Us (Pricing), EmploStart, FAQ, Contact, Free HR Audit, Terms, Privacy, Company Profile, Portfolio, Pitch Deck, and Docs Hub.
-- **2026 Brand Kit & Design System (`DESIGN.md`)**: Outlined `.svg` vector masters + WebP fallbacks, 12 editorial swatches (`#081B3E` Authority Navy, `#065F46` Forest Emerald AAA CTAs, `#047857` Signal Emerald, `#FAF9F6` Warm Alabaster), and self-hosted `Outfit` + `Plus Jakarta Sans`.
-- **Collapsible Desktop Sidebar (`1200px+`)**: Expands (`236px`) or collapses (`72px` icon rail) with state saved in `localStorage`.
-- **Fast Loading & Motion**: Vite-bundled self-hosted GSAP 3 (`public/build/motion.js`), session-gated splash screen, top navigation progress bar, and hover/focus route prefetching (`prefers-reduced-motion` safe).
-- **Security Hardening**: Enforced CSP (`SECURITY_CSP_MODE=enforce`), HSTS preload, `X-Frame-Options: DENY`, UUID-validated chat sessions, and sanitized CSP violation reporting.
-
----
-
-## Repository Structure
-
-```text
-app/                Laravel controllers, middleware, AI assistant, static exporter
-config/             Site configuration, SEO copy (emplowise.php), security policy
-database/           SQLite migrations (audit_requests, chat_messages)
-deploy/             Docker / Nginx / Apache server configs
-docs/               Brand Kit docs, Audit & Strategic Plan, SonarQube/Vercel Plan
-public/build/       Compiled GSAP motion bundle (motion.js)
-public/css/         Source stylesheets + minified site.css bundle
-public/downloads/   Editable Brand Kit DOCX/PPTX files
-public/fonts/       Self-hosted Outfit & Plus Jakarta Sans .woff2 fonts
-public/img/         2026 Brand Kit outlined .svg masters & .webp fallbacks
-public/js/          Vanilla JS modules (app, audit, chat, consent, deck, faq, home, theme)
-resources/js/       Vite source entry (motion.js)
-resources/views/    Blade layouts, partials (header/sidebar, footer, chat), and 15 pages
-routes/             Web and API route definitions
-tests/              PHPUnit Feature test suite
-```
+- **Backend & Rendering**: PHP 8.3, Laravel 13, Blade Templates, SQLite
+- **Frontend & Motion**: Custom CSS Design Tokens (`Outfit` + `Plus Jakarta Sans`), Vanilla JavaScript, Vite 6, GSAP 3 (`ScrollTrigger`)
+- **AI & Forms**: Alibaba Cloud Model Studio (`qwen-max` / `kimi`) with deterministic local fallback; Web3Forms for static audit submissions
+- **Brand & Quality Tooling**: Python (`python-docx`, `python-pptx`, `Pillow`) for Office deliverables; PHPUnit, GitHub Actions, and SonarQube-ready configuration
+- **Hosting Targets**: GitHub Pages (current demo) and Vercel (configured for production custom domain)
 
 ---
 
-## Quick Start & Deployment
+## What Is Planned Ahead (Future Roadmap)
 
-### Local Development
-```bash
-composer install
-npm install && npm run build
-cp .env.example .env && php artisan key:generate
-php artisan migrate
-php artisan serve
-```
-
-### Tests & Static Export
-```bash
-php artisan test
-php artisan emplowise:seo-audit
-php artisan emplowise:export-static build/static --base=https://your-domain.com --audit-key=YOUR_KEY
-```
-
-### Deploying to Vercel
-See [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md) (or the PDF edition [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf)) for the complete Vercel + custom domain setup and SonarQube quality gate plan.
+- **Vercel Production Launch & Custom Domain**: Cut over from the GitHub Pages preview to Vercel with a custom domain, edge caching, and live Web3Forms audit delivery.
+- **UX & Navigation Consolidation**: Streamline the sidebar from 12+ links down to 5 core destinations, reduce audit form friction, and trim overlapping brochure sections.
+- **EmploStart Standalone Integration**: Deep-link the 6 live career utility modules from the standalone `EmploStart` product repository.
+- **Client Portal & Reporting (Phase II)**: Authenticated client workspaces for monthly HR reporting packs, payroll calendars, and audit tracking.
+- **SonarQube Cloud Quality Gate**: Connect automated PR scanning via `sonar-project.properties` for continuous code, duplication, and security monitoring.
+- **Official Team Photography & Vector Signage**: Replace placeholder initials with official leadership portraits and roll out the 2026 `.svg` logo masters across print collateral.
 
 ---
 
-## Documentation Index
+## Documentation
 
-| Document | Purpose |
+| Document | Description |
 | :--- | :--- |
-| [`DESIGN.md`](DESIGN.md) | 2026 visual tokens, typography, layout, and accessibility floor |
-| [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md) | Plain-English language guide, SonarQube plan, debloat log, Vercel rollout ([PDF](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf)) |
-| [`docs/AUDIT_AND_STRATEGIC_PLAN.md`](docs/AUDIT_AND_STRATEGIC_PLAN.md) | UX, UI, Cybersecurity, and Code/File Structure audits |
-| [`docs/brand-kit/BRAND_KIT.md`](docs/brand-kit/BRAND_KIT.md) | 2026 logo, color, type, and surface rules |
-| [`docs/brand-kit/TOOL_STACK.md`](docs/brand-kit/TOOL_STACK.md) | Backend, frontend, Vite/GSAP, and delivery stack |
-| [`docs/STATIC_HOSTING.md`](docs/STATIC_HOSTING.md) | Static export & Web3Forms setup |
-| [`CONTENT_EDITING_GUIDE.md`](CONTENT_EDITING_GUIDE.md) | Safely editing `config/emplowise.php` without breaking SEO |
+| [`DESIGN.md`](DESIGN.md) | 2026 visual tokens, typography scale, layout rules, and accessibility floor |
+| [`docs/brand-kit/BRAND_KIT.md`](docs/brand-kit/BRAND_KIT.md) | 2026 logo construction, colour swatches, spacing, and surface guidelines |
+| [`docs/brand-kit/BRANDING_GUIDELINES.md`](docs/brand-kit/BRANDING_GUIDELINES.md) | Brand voice, positioning, evidence tiers, and evaluation rubric |
+| [`docs/brand-kit/COMPANY_PROFILE.md`](docs/brand-kit/COMPANY_PROFILE.md) | Company overview, retainers, and service model |
+| [`docs/brand-kit/PORTFOLIO.md`](docs/brand-kit/PORTFOLIO.md) | Evidenced deliverables and shipped work |
+| [`docs/brand-kit/PITCH_DECK.md`](docs/brand-kit/PITCH_DECK.md) | Eight-slide pitch deck narrative and speaker notes |
+| [`docs/brand-kit/WEBSITE_BREAKDOWN.md`](docs/brand-kit/WEBSITE_BREAKDOWN.md) | Route inventory, interactive modules, and URL structure |
+| [`docs/brand-kit/TOOL_STACK.md`](docs/brand-kit/TOOL_STACK.md) | Platform versions, quality gates, and Phase II upgrade ledger |
+| [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md) | Code quality, repo cleanup, and Vercel custom-domain rollout ([PDF](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf)) |
+| [`docs/AUDIT_AND_STRATEGIC_PLAN.md`](docs/AUDIT_AND_STRATEGIC_PLAN.md) | UX, UI, cybersecurity, and structural audit report |
+| [`CHANGELOG.md`](CHANGELOG.md) | Chronological record of shipped website releases |
+
+---
+
+## Technical Breakdown
+
+| Layer | Technology / Mechanism | Role on the Site |
+| :--- | :--- | :--- |
+| **Application Core** | Laravel 13 (PHP 8.3) | Routes all 15 pages, validates inputs, manages security headers, and generates static exports |
+| **Templates & Copy** | Blade + `config/emplowise.php` | Single source of truth for SEO metadata, pricing, services, and shared UI layouts |
+| **Styling System** | Custom CSS Tokens (`public/css/site.css`) | Enforces the 12 Brand Kit 2026 swatches, dark mode, and collapsible sidebar without frameworks |
+| **Interactivity & Motion** | Vanilla JS + Vite / GSAP 3 | Drives the sidebar toggle, theme switch, audit wizard, chat widget, splash screen, and loader |
+| **Static Delivery** | `emplowise:export-static` + `vercel.json` | Compiles pages to static HTML with subpath/domain URLs, caching rules, and security headers |
+| **Security Posture** | Enforced CSP, HSTS, UUID validation | Blocks unauthorized scripts/frames, sanitizes violation reports, and protects form endpoints |
+| **Database (Server Mode)** | SQLite (`audit_requests`, `chat_messages`) | Stores audit submissions and chat transcripts when hosted on a live PHP server |
+
+---
+
+## Known Limitations
+
+- **Static Host Constraints (GitHub Pages)**: GitHub Pages serves static HTML only, so server-side SQLite persistence, live Model Studio AI calls, and HTTP response headers (`HSTS`, server `CSP`) are unavailable there; the static build falls back to a `<meta>` CSP, browser-side chat rules, and Web3Forms (or `mailto:` when unconfigured).
+- **Web3Forms Key Required for Live Static Forms**: Online booking on static exports (GitHub Pages / Vercel) requires `WEB3FORMS_ACCESS_KEY` to be configured in repository secrets.
+- **Unresolved Commercial & Team Assets**: Official leadership portrait photography, signed client references, and final recruitment/legal fee schedules remain pending confirmation after Free HR Audits.
+- **Standalone EmploStart Runtime**: The 6 interactive career modules live in the separate `EmploStart` repository; `/emplostart` on this site functions as the launcher and method overview.
+- **Monolithic Content Config**: Site copy currently resides in a single large configuration file (`config/emplowise.php`), planned for modular splitting in Phase II.
+
+---
+
+## A Note from the Board of Directors
+
+> *(Left empty for now.)*
