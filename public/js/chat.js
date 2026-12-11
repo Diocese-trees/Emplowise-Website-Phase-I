@@ -313,37 +313,47 @@
                 score += Math.round(maxSampleDice * 14 * 10) / 10;
             }
 
-            // Token-level Dice matching catches typos like "recrutment", "attndance", "frational", "karach".
-            if (score < 10 && longWords.length) {
+            // Token-level Dice matching catches typos like "recrutment", "salry", "attndance", "frational".
+            if (longWords.length) {
                 let fuzzyHits = 0;
                 longWords.forEach(function (w) {
-                    const hitPrimary = node.pk.some(function (kw) {
-                        return kw.indexOf(' ') === -1 && kw.length >= 4 && diceSimilarity(w, kw) >= 0.68;
+                    let bestPrimarySim = 0;
+                    node.pk.forEach(function (kw) {
+                        if (kw.indexOf(' ') === -1 && kw.length >= 4) {
+                            const sim = diceSimilarity(w, kw);
+                            if (sim > bestPrimarySim) bestPrimarySim = sim;
+                        }
                     });
-                    if (hitPrimary) {
-                        score += 8;
+                    if (bestPrimarySim >= 0.62) {
+                        score += Math.round(bestPrimarySim * 10 * 10) / 10;
                         fuzzyHits += 1;
                         return;
                     }
-                    const hitSyn = node.sk.some(function (kw) {
-                        return kw.indexOf(' ') === -1 && kw.length >= 4 && diceSimilarity(w, kw) >= 0.7;
+                    let bestSynSim = 0;
+                    node.sk.forEach(function (kw) {
+                        if (kw.indexOf(' ') === -1 && kw.length >= 4) {
+                            const sim = diceSimilarity(w, kw);
+                            if (sim > bestSynSim) bestSynSim = sim;
+                        }
                     });
-                    if (hitSyn && fuzzyHits < 2) {
-                        score += 4;
+                    if (bestSynSim >= 0.65 && fuzzyHits < 2) {
+                        score += Math.round(bestSynSim * 6 * 10) / 10;
                         fuzzyHits += 1;
                     }
                 });
             }
 
-            // Active persona & conversational graph continuity memory.
-            if (safeState.persona && node.persona === safeState.persona) {
-                score += 8;
-            }
-            if (Array.isArray(safeState.lastNext) && safeState.lastNext.indexOf(node.id) !== -1 && score > 0) {
-                score += 6;
-            }
-            if (Array.isArray(safeState.visited) && safeState.visited.indexOf(node.id) !== -1 && node.cat !== 'Routing_Menu') {
-                score -= 2.5;
+            // Apply persona & continuity boosts only when real query signal matched first.
+            if (score >= 4) {
+                if (safeState.persona && node.persona === safeState.persona) {
+                    score += 5;
+                }
+                if (Array.isArray(safeState.lastNext) && safeState.lastNext.indexOf(node.id) !== -1) {
+                    score += 4;
+                }
+                if (Array.isArray(safeState.visited) && safeState.visited.indexOf(node.id) !== -1 && node.cat !== 'Routing_Menu') {
+                    score -= 2.5;
+                }
             }
 
             // Tie-breaker from dataset priority.
