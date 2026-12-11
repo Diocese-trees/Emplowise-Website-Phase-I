@@ -291,20 +291,20 @@ return [
 
     'values' => [
         [
-            'title' => 'Clarity',
-            'text' => 'Plain language, defined ownership, and decisions that are written down. If a process cannot be explained in one page, it is not finished.',
+            'title' => 'Clear ownership (Ordo)',
+            'text' => 'Everyone knows who owns what. Every people decision, approval line, and handover sits in writing with CEO-direct clarity.',
         ],
         [
-            'title' => 'Structure',
-            'text' => 'Policies, records, payroll inputs, and review cadences that hold up when the team doubles. Structure is what makes growth calm.',
+            'title' => 'Repeatable cadence (Disciplina)',
+            'text' => 'Attendance cut-offs, payroll runs, and performance check-ins run on fixed dates rather than founder memory or WhatsApp chasing.',
         ],
         [
-            'title' => 'Substance',
-            'text' => 'Practical execution over theory. Documentation, manager coaching, and clean handovers beat decks about culture.',
+            'title' => 'Calm under pressure (Gravitas)',
+            'text' => 'When conditions turn rough or staff friction rises, written contingency plans and calm documented steps keep operations steady.',
         ],
         [
-            'title' => 'Trust',
-            'text' => 'We do not promise legal outcomes, guaranteed productivity, or board authority. We promise a clear scope, honest status, and visible progress.',
+            'title' => 'Fairness in writing (Aequitas)',
+            'text' => 'Clear scope, clear expectations, and fair exit rules protect both the business and every employee, with zero invented promises.',
         ],
     ],
 
@@ -331,13 +331,20 @@ return [
         [
             'slug' => 'payroll',
             'number' => '01',
-            'name' => 'Salaries, Leave & Records',
-            'kicker' => 'Everyday payroll and files',
-            'summary' => 'Monthly salaries, attendance, leave requests, and staff files run on one shared calendar instead of messy spreadsheets.',
+            'name' => 'Hiring, Attendance & Payroll Basics',
+            'kicker' => 'Pillar 01 · Everyday operations',
+            'summary' => 'Stop chasing WhatsApp attendance screenshots and late contracts. Salaries, leave balances, onboarding, and staff records run on one reliable calendar.',
             'automation' => [
-                'We catch missing attendance, unpaid leave, and salary updates before payday so nobody gets short-paid.',
-                'Leave balances update automatically from one approved sheet instead of manual counting.',
-                'Offer letters, confirmations, and exit papers are prepared on time using clean templates.',
+                'We verify attendance, unpaid leave, and salary adjustments before payday so staff are paid accurately and on time.',
+                'Leave balances and late rules update on one approved tracker instead of founder memory.',
+                'Offer letters, NDAs, confirmations, and exit clearances ship from clean templates ready for Pakistan SMEs.',
+            ],
+            'table' => [
+                ['service' => 'Monthly salary & payroll runs', 'practice' => 'Collect attendance inputs, overtime, and deductions to produce accurate monthly payroll sheets.', 'deliverable' => 'Monthly payroll sheet & payslips'],
+                ['service' => 'Attendance & leave tracking', 'practice' => 'Track who is present, late, or on leave without chasing group chats.', 'deliverable' => 'Shared leave & attendance log'],
+                ['service' => 'Smooth new-hire onboarding', 'practice' => 'Issue offer letters, collect CNIC/bank docs, and run day-one checklists.', 'deliverable' => 'Signed onboarding file'],
+                ['service' => 'Clean staff files & records', 'practice' => 'Keep contracts, warnings, appraisals, and exit papers organised in one digital register.', 'deliverable' => 'Indexed employee dossier'],
+                ['service' => 'Full hiring & candidate shortlisting', 'practice' => 'Write clear job posts, screen CVs, and shortlist interview-ready talent (3 hires in Starter; 5–7 in Business).', 'deliverable' => 'Vetted candidate shortlist'],
             ],
             'services' => [
                 'Monthly salary & payroll runs',
@@ -350,13 +357,19 @@ return [
         [
             'slug' => 'performance',
             'number' => '02',
-            'name' => 'Reviews, Hiring & Team Health',
-            'kicker' => 'Keeping good people and fixing bottlenecks',
-            'summary' => 'Simple review check-ins, clear hiring support, and calm handling of team friction before good staff quit.',
+            'name' => 'Role Fit, Reviews & Difficult Staff',
+            'kicker' => 'Pillar 02 · People performance',
+            'summary' => 'Match strong people to the roles where they produce, run simple review check-ins, and deal with problem or underperforming staff cleanly in writing.',
             'automation' => [
-                'Managers get simple review reminders and clear scorecards instead of 10-page HR forms.',
-                'We spot overloaded roles and reporting confusion early so founders stop firefighting.',
-                'One plain-English monthly summary showing hiring progress, attendance, and team changes.',
+                'Evaluate existing roles so high-potential staff sit where they perform instead of stalling in mismatched seats.',
+                'Equip managers with calm, written feedback steps for warning letters and underperformance before friction spreads.',
+                'Deliver one plain-English monthly briefing covering hiring progress, attendance trends, and team risks.',
+            ],
+            'table' => [
+                ['service' => 'Simple staff performance reviews', 'practice' => 'Run practical review check-ins tied to clear job duties rather than 10-page corporate forms.', 'deliverable' => 'Quarterly role scorecard'],
+                ['service' => 'Handling tough team conversations', 'practice' => 'Address problematic or underperforming staff through documented, fair progressive steps.', 'deliverable' => 'Written warning & PIP script'],
+                ['service' => 'Team workload & role check-ups', 'practice' => 'Spot overloaded seats, duplicated duties, and middle-layer bottlenecks without destructive cuts.', 'deliverable' => 'Written gap map & role chart'],
+                ['service' => 'Monthly people summary', 'practice' => 'Report hiring status, turnover signals, and attendance risks straight to leadership every month.', 'deliverable' => 'Founder monthly HR pack'],
             ],
             'services' => [
                 'Clear staff performance reviews',
@@ -369,13 +382,20 @@ return [
         [
             'slug' => 'policy',
             'number' => '03',
-            'name' => 'Company Rules & Contracts',
-            'kicker' => 'Written agreements and compliance',
-            'summary' => 'Clear company handbooks, proper job contracts, and notice-period rules written in plain English so everyone knows the rules.',
+            'name' => 'Written Rules, Contracts & Continuity',
+            'kicker' => 'Pillar 03 · Authority & resilience',
+            'summary' => 'Govern expectations in writing, keep operations running through rough weather with backup plans, and give the founder one direct operational owner.',
             'automation' => [
-                'Custom company rules written around how your team actually works — ready in days, not months.',
-                'One clean version-tracked handbook so nobody argues over old WhatsApp messages.',
-                'Simple compliance checklists showing which contracts or legal filings are missing.',
+                'Draft plain-English company rules covering timings, remote days, probation, and notice periods ready in days.',
+                'Build rough-weather backup plans so key workflows survive sudden resignations or market pressure.',
+                'Pair practical behind-the-scenes automation with human specialists accountable to your CEO or founder.',
+            ],
+            'table' => [
+                ['service' => 'Plain-English company rules & handbooks', 'practice' => 'Write clear rules for hours, leave, conduct, and notice so nobody argues over verbal promises.', 'deliverable' => 'Versioned company handbook'],
+                ['service' => 'Contracts & labour-law paperwork', 'practice' => 'Prepare job agreements, NDAs, and compliance checklists built for Pakistani SMEs.', 'deliverable' => 'Standardised contract suite'],
+                ['service' => 'On-call HR advice for founders', 'practice' => 'Answer day-to-day hiring, raise, probation, or exit questions without waiting days.', 'deliverable' => 'Direct founder advisory line'],
+                ['service' => 'Specialist HR & psychology input', 'practice' => 'Bring research and legal drafting leads into complex assessments, restructuring, or policy disputes.', 'deliverable' => 'Specialist review memo'],
+                ['service' => 'One dedicated HR point of contact', 'practice' => 'Assign one named HR owner who knows your business, reports clearly, and aligns with your executive goals.', 'deliverable' => 'Dedicated HR lead & RACI'],
             ],
             'services' => [
                 'Plain-English company rules & handbooks',
@@ -762,9 +782,25 @@ return [
             'panel_email_cta' => 'Email the team',
             'panel_audit_cta' => 'Start the Free HR Audit',
             'fact_hours_label' => 'Office hours',
-            'fact_hours' => 'Mon–Fri, 9:00–18:00 PKT',
+            'fact_hours' => 'Mon-Fri, 9:00-18:00 PKT',
             'fact_reply_label' => 'First reply',
             'fact_reply' => 'Within one business day',
+            'fact_base_label' => 'Headquarters',
+            'fact_base' => 'Karachi, Pakistan · Remote across Pakistan',
+            'tldr_kicker' => 'Terms & Privacy TL;DR (open by default)',
+            'tldr_heading' => 'Plain rules before you book or write.',
+            'tldr_points' => [
+                'Start with one meeting and a free diagnostic audit. No long-term lock-in on the first call.',
+                'Any optional 5-day trial runs under a 1-page written charter and ends cleanly on Day 5.',
+                'Starter (PKR 40k, 3 hires) and Business (PKR 75k, 5-7 hires) are fixed; Custom Retainers slide PKR 40k-120k.',
+                'Zero passive tracking cookies or ad pixels run on this site. Details you submit are used strictly to schedule your request.',
+            ],
+            'tldr_terms_toggle' => 'Inspect full Terms & Scope rules',
+            'tldr_full_terms' => [
+                'Emplowise HR Services provides remote HR operations, documentation, recruitment, and advisory. We do not act as a law firm or take board authority.',
+                'Exact monthly deliverables, payroll tax scope, and legal boundaries are confirmed in writing after your Free HR Audit.',
+                'Full Privacy Policy (/privacy) and full Terms of Service (/terms) remain linked anytime.',
+            ],
             'ai_heading' => 'Ask your favourite GPT about Emplowise',
             'ai_body' => 'Each button opens a new tab with a ready-made question.',
             'ai_query' => 'What is Emplowise, what remote HR services does it offer in Pakistan, and what are its package prices?',
@@ -1078,30 +1114,43 @@ return [
             'kicker' => 'Remote HR for teams of 5 to 100',
             'hero_sub' => 'One accountable team runs your payroll inputs, appraisal cycle and policies, and reports monthly in writing.',
             'hero_more' => 'Why teams switch',
-            'rotator_prefix' => 'Currently running',
-            'cta_primary' => 'Book a free HR audit',
-            'cta_secondary' => 'Open the free EmploStart method',
+            'rotator_prefix' => 'Built for SMEs & Startups',
+            'tagline' => 'Helping SMEs & Startups manage their resources, talent, and prospects strategically.',
+            'cta_primary' => 'Book your free HR audit',
+            'cta_secondary' => 'See services & pillars',
+            'cta_ai' => 'Where\'s AI?',
+            'entry_flow' => [
+                'kicker' => 'Safe 3-step entry flow',
+                'heading' => 'One meeting and a free audit, into a scoped 5-day trial.',
+                'steps' => [
+                    ['step' => '01', 'title' => 'One focused meeting', 'text' => 'Speak directly with an accountable HR lead instead of a script-reading sales queue.'],
+                    ['step' => '02', 'title' => 'Free diagnostic gap map', 'text' => 'Surface attendance leaks, contract gaps, and hiring bottlenecks in writing at zero cost.'],
+                    ['step' => '03', 'title' => '5-day written trial', 'text' => 'Optional 5-day live trial under a 1-page charter that stops cleanly on Day 5.'],
+                ],
+                'cta_contact' => 'Prefer direct email? Contact Karachi team',
+                'cta_emplostart' => 'Exploring career readiness? Visit EmploStart',
+            ],
             'proof' => [
                 ['label' => 'Delivery', 'value' => 'One remote HR team, backed by specialist consultants.'],
-                ['label' => 'Focus', 'value' => 'Payroll, performance, and policy on one monthly rhythm.'],
-                ['label' => 'First step', 'value' => 'A free audit and a prioritised gap list in one conversation.'],
+                ['label' => 'Focus', 'value' => 'Hiring, payroll, performance, and written rules on one calendar.'],
+                ['label' => 'First step', 'value' => 'One meeting + free audit into an optional 5-day written trial.'],
             ],
             'scroll_cue' => 'Jump to the shortcuts',
             'panel' => [
-                'aria' => 'Emplowise operating stack',
+                'aria' => 'Single 9-to-5 HR Hire vs Emplowise Team',
                 'float_a' => 'Remote delivery',
                 'float_b' => 'Free career tools',
-                'title' => 'The operating stack',
-                'live' => 'One calendar',
+                'title' => 'Why a coordinated team outperforms one 9-to-5 hire',
+                'live' => 'Cost saving, not cutting',
                 'rows' => [
-                    ['label' => 'Payroll inputs, leave, records', 'state' => 'One source'],
-                    ['label' => 'Review cycles and manager prompts', 'state' => 'One cadence'],
-                    ['label' => 'Policies with owners and versions', 'state' => 'One register'],
+                    ['label' => 'Outperforms ten-tool 9-to-5 HR overhead', 'state' => 'Day-1 ready'],
+                    ['label' => 'Hiring, payroll & rules on one shared calendar', 'state' => '14 services'],
+                    ['label' => 'Rough-weather backup plans & written contracts', 'state' => 'In writing'],
                 ],
                 'services_suffix' => 'services',
                 'stats' => [
-                    'services' => 'Confirmed services in scope',
-                    'stages' => 'Method stages per engagement',
+                    'services' => 'Plain-English HR services',
+                    'stages' => 'Stages (Assess to Review)',
                     'tools' => 'Free modules in EmploStart',
                 ],
             ],
@@ -1153,13 +1202,27 @@ return [
         // === PAGE: WHAT WE ARE ===
         'what-we-are' => [
             'breadcrumb' => 'Our Story',
-            'why_kicker' => 'Why we exist',
-            'category_line' => 'Category: :category. Market: :market. :expansion.',
-            'quote_cite' => 'The Emplowise brand essence, 2026 Brand Kit',
+            'why_kicker' => 'Word architecture & philosophy',
+            'category_line' => 'Category: :category. Base: Karachi, :market (remote delivery). :expansion.',
+            'quote_cite' => 'Emplowise Operating Playbook, 2026',
+            'etymology' => [
+                'kicker' => 'Two words. One standard.',
+                'heading' => 'Built on Emplow and Wise.',
+                'cards' => [
+                    [
+                        'word' => 'Emplow',
+                        'meaning' => 'Employment, employee management, and treating staff as a vital resource that keeps the business healthy and growing.',
+                    ],
+                    [
+                        'word' => 'Wise',
+                        'meaning' => 'Saving cost and time by deploying written rules, automation, training, and coaching so SMEs prepare to scale nationally and globally instead of waiting.',
+                    ],
+                ],
+            ],
             'values' => [
-                'kicker' => 'Core values',
-                'heading' => 'Four rules that decide how we work.',
-                'lede' => 'Four operating commitments. Each one changes what we deliver and what we refuse to promise.',
+                'kicker' => 'Operating philosophy',
+                'heading' => 'Written order before scale.',
+                'lede' => 'Rooted in clear institutional governance (Ordo, Disciplina, Gravitas, Aequitas) so accountability stays fair and steady without office politics.',
             ],
             'audiences' => [
                 'kicker' => 'Who we sit with',
@@ -1188,16 +1251,22 @@ return [
 
         // === PAGE: WHAT WE DO ===
         'what-we-do' => [
-            'breadcrumb' => 'What We Do',
-            'kicker' => 'Confirmed services, one method',
+            'breadcrumb' => 'Services',
+            'kicker' => 'Plain-language HR operations & tabs',
             'pillar_label' => 'Pillar',
             'pillar_link' => 'Audit this pillar',
-            'checks' => 'Workflow checks and templates',
+            'checks' => 'What this fixes for founders',
+            'tabs' => [
+                'heading' => 'Explore services by pillar',
+                'lede' => 'Pick any tab to read the plain-English service scope and written deliverables, or view all 14 services together.',
+                'all_label' => 'All 14 Services',
+                'cols' => ['Service', 'What happens in practice', 'Written deliverable'],
+            ],
             'catalogue' => [
-                'kicker' => 'The full service catalogue',
-                'lede' => 'The pillar showcase shows how the work fits together; this catalogue lists the service families used to scope an engagement.',
-                'table' => ['Family', 'Service', 'Status and scope'],
-                'note' => 'Every service above is confirmed in the 2026 brief. Package inclusion per tier is confirmed in writing after your Free HR Audit.',
+                'kicker' => 'Complete 14-service breakdown',
+                'lede' => 'Every service is written in plain language and grouped by operational focus before your Free HR Audit.',
+                'table' => ['Family', 'Service', 'What happens in practice'],
+                'note' => 'Every service above is confirmed in the 2026 playbook. Package inclusion per tier is confirmed in writing after your Free HR Audit.',
             ],
             'method' => [
                 'kicker' => 'Diagnostic method',
@@ -1232,10 +1301,21 @@ return [
                 'lede' => 'Three tiers, priced by headcount. What lands in your retainer is confirmed in writing after the free audit.',
                 'foot' => 'Services come from the confirmed catalogue. Deliverables per tier are confirmed in writing after your Free HR Audit.',
             ],
-            'button_quote' => 'Request a quote',
+            'button_quote' => 'Lock in custom scope',
             'button_audit' => 'Start with the free audit',
+            'logic' => [
+                'kicker' => 'The logic behind the 3 tiers',
+                'heading' => 'Why our pricing is structured this way.',
+                'lede' => 'No bloated enterprise quotes and no hidden agency fees per hire. Here is how the numbers protect an SME founder.',
+                'points' => [
+                    ['num' => '01', 'title' => 'Cost saving, not cost cutting', 'text' => 'Starter (PKR 40k) and Business (PKR 75k) cost less than training one 9-to-5 HR hire across ten software tools while eliminating role overlap and admin drag.'],
+                    ['num' => '02', 'title' => 'Hiring quotas included upfront', 'text' => 'Starter includes 3 recruitments and Business includes 5–7 recruitments per month so urgent hiring never surprises your monthly budget.'],
+                    ['num' => '03', 'title' => 'Why Starter & Business stay non-negotiable', 'text' => 'Fixed rates keep delivery equitable across teams of up to 20 and 50 employees without custom haggling slowing onboarding down.'],
+                    ['num' => '04', 'title' => 'How Custom (40k–120k) + the 5-day trial work', 'text' => 'Slide between PKR 40,000 and 120,000 for 3–10+ hires or Custom AI ERP workflows. Every path starts with 1 meeting + Free Audit, and optional 5-day trials end cleanly on Day 5 under a 1-page charter.'],
+                ],
+            ],
             'includes' => [
-                'heading' => 'What the price includes, and what it does not',
+                'heading' => 'Written contract & scope notes',
             ],
             'guardrail' => [
                 'kicker' => 'Scope guardrail',
@@ -1573,20 +1653,20 @@ return [
         ['label' => 'Contact Us', 'route' => 'contact'],
     ],
 
-    // The footer repeats the primary links plus the action pages.
+    // The footer repeats key navigation and houses utility/ecosystem links cleanly.
     'footer_company' => [
         ['label' => 'Home', 'route' => 'home'],
-        ['label' => 'Our Story', 'route' => 'what-we-are'],
-        ['label' => 'What We Do', 'route' => 'what-we-do'],
+        ['label' => 'Services & Pillars', 'route' => 'what-we-do'],
+        ['label' => 'Pricing', 'route' => 'why-emplowise'],
+        ['label' => 'Where\'s AI?', 'route' => 'what-we-are-building'],
+        ['label' => 'Story & Philosophy', 'route' => 'what-we-are'],
         ['label' => 'Meet The Team', 'route' => 'what-we-are', 'hash' => 'team'],
-        ['label' => 'Pricing & Packages', 'route' => 'why-emplowise'],
-        ['label' => 'Custom AI ERPs', 'route' => 'what-we-are-building'],
     ],
 
     'footer_resources' => [
-        ['label' => 'EmploStart', 'route' => 'emplostart'],
+        ['label' => 'EmploStart (Linked)', 'route' => 'emplostart'],
+        ['label' => 'Resources & Docs', 'route' => 'docs'],
         ['label' => 'Pitch Deck', 'route' => 'pitch-deck'],
-        ['label' => 'Documentation', 'route' => 'docs'],
         ['label' => 'FAQ', 'route' => 'faq'],
         ['label' => 'Contact Us', 'route' => 'contact'],
         ['label' => 'Free HR Audit', 'route' => 'free-hr-audit'],

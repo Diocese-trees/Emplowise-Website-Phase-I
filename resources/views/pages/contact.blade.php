@@ -49,7 +49,33 @@
                         <dt><x-icon name="mail" :size="15" />{{ $copy['fact_reply_label'] }}</dt>
                         <dd>{{ $copy['fact_reply'] }}</dd>
                     </div>
+                    <div class="contact-fact">
+                        <dt><x-icon name="shield-check" :size="15" />{{ $copy['fact_base_label'] }}</dt>
+                        <dd>{{ $copy['fact_base'] }}</dd>
+                    </div>
                 </dl>
+            </section>
+
+            <section class="card contact-tldr" aria-labelledby="contact-tldr-title">
+                <p class="kicker">{{ $copy['tldr_kicker'] }}</p>
+                <h2 id="contact-tldr-title">{{ $copy['tldr_heading'] }}</h2>
+                <ul class="notes-list">
+                    @foreach ($copy['tldr_points'] as $point)
+                        <li><span>{{ $point }}</span></li>
+                    @endforeach
+                </ul>
+                <details class="contact-tldr-details">
+                    <summary>{{ $copy['tldr_terms_toggle'] }}</summary>
+                    <ul class="notes-list">
+                        @foreach ($copy['tldr_full_terms'] as $clause)
+                            <li><span>{{ $clause }}</span></li>
+                        @endforeach
+                    </ul>
+                    <div class="contact-email-actions">
+                        <a class="btn btn--ghost btn--sm" href="{{ route('terms') }}">Read Terms of Service</a>
+                        <a class="btn btn--ghost btn--sm" href="{{ route('privacy') }}">Read Privacy Policy</a>
+                    </div>
+                </details>
             </section>
 
             <div class="contact-grid">

@@ -1,11 +1,14 @@
 @php
-    // Focused 4-link primary sidebar + 1 primary CTA for seamless, uncluttered navigation.
-    // AI ERPs, EmploStart, Docs, FAQ, Contact, and Legal live cleanly in page cards and the footer.
+    // Main layout sidebar: core pages requested upfront without secondary clutter;
+    // EmploStart (linked as-is), Contact, Pitch Deck, Terms & Privacy live in the bottom taper & contextual links.
     $items = [
         ['label' => 'Home', 'route' => 'home', 'hash' => null, 'icon' => 'home'],
         ['label' => 'Services', 'route' => 'what-we-do', 'hash' => null, 'icon' => 'briefcase'],
-        ['label' => 'Pricing', 'route' => 'why-emplowise', 'hash' => null, 'icon' => 'shield-check'],
-        ['label' => 'Team', 'route' => 'what-we-are', 'hash' => 'team', 'icon' => 'users'],
+        ['label' => 'Pricing', 'route' => 'why-emplowise', 'hash' => null, 'icon' => 'card'],
+        ['label' => 'Where\'s AI?', 'route' => 'what-we-are-building', 'hash' => null, 'icon' => 'chip'],
+        ['label' => 'Our Story', 'route' => 'what-we-are', 'hash' => null, 'icon' => 'users'],
+        ['label' => 'Resources', 'route' => 'docs', 'hash' => null, 'icon' => 'book'],
+        ['label' => 'FAQ', 'route' => 'faq', 'hash' => null, 'icon' => 'help-circle'],
     ];
 @endphp
 <header class="site-header" id="site-header">

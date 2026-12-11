@@ -4,6 +4,14 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Editorial home redesign, tabbed services, pricing logic, team philosophy & expanded sidebar (2026-12-11)
+
+- **Main sidebar & bottom taper**: Added `Where's AI?`, `Our Story` (Story, Philosophy & Team), `Resources` (`/docs`), and `FAQ` alongside `Home`, `Services`, `Pricing`, and `Free HR Audit` in `header.blade.php`; kept `EmploStart` (untouched), `Contact`, `Pitch Deck`, `Terms`, and `Privacy` cleanly in the footer taper and contextual links.
+- **New Home look (`home.blade.php`)**: Warm Alabaster editorial split hero featuring the playbook tagline, 9-to-5 HR hire contrast scorecard, 3 upgraded Content Pillars, and the 3-step `1 Meeting + Free Audit → 5-Day Written Trial` entry strip.
+- **Clickable pillar tabs & breakdown tables (`what-we-do.blade.php`, `public/js/services.js`)**: Added keyboard-accessible ARIA pillar tabs (`01`, `02`, `03`, `All 14`) pairing plain-English outcomes with a responsive breakdown table (`Service | What happens in practice | Written deliverable`).
+- **Basic 3-tier pricing + logic band (`why-emplowise.blade.php`)**: Kept Starter (`PKR 40k`, 3 hires), Business (`PKR 75k`, 5–7 hires), and Custom (`PKR 40k–120k` slider) crisp and added the 4-point pricing & 5-day trial logic explanation directly underneath.
+- **Philosophy + Team & Contact TL;DR (`what-we-are.blade.php`, `contact.blade.php`)**: Added `Emplow + Wise` word architecture, 4 Philosophy cards (`Ordo`, `Disciplina`, `Gravitas`, `Aequitas`) above the jersey squad, and default-open TL;DR Terms + Karachi HQ anchor on `/contact` (keeping `/free-hr-audit` and `/contact` separate).
+
 ## Playbook audit, copy scripts & Brand Kit 2026 documentation upgrade (2026-12-11)
 
 - **Playbook analysis & upgraded scripts (`docs/PLAYBOOK_ANALYSIS_AND_UPGRADE.md`)**: Audited the *Master Playbook*, *14-Page Website Plan*, and *Copywriting Playbook* PDFs, resolved conflicts against Brand Kit 2026 and current packages (`40k`/`75k`/`40k–120k` slider + Custom AI ERPs), produced ready-to-deploy layman-first copy scripts (Blocks A–J), and mapped all sections onto the uncluttered 4-link sidebar without expanding navigation bloat.
