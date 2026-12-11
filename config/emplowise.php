@@ -1435,7 +1435,43 @@ return [
             'modules_next' => 'In build',
             'launch_cta' => 'Open EmploStart',
             'launch_secondary' => 'See the six modules',
-            'launch_note' => 'Opens the standalone app in a new tab. Nothing installs, and no account is needed.',
+            'launch_note' => 'Opens the standalone web-native app in a new tab. Emplowise does not collect your data.',
+            'explainer' => [
+                'kicker' => 'What is EmploStart',
+                'heading' => 'A free, web-native career app that runs inside your own browser.',
+                'body' => 'EmploStart is the candidate-facing platform built by Emplowise HR Services for job seekers, graduates, career returners and solo builders. Start with a quick browser survey to unlock a private Profile Dashboard, process your CV or portfolio locally without accounts, and work across five focused bottom tabs.',
+                'points' => [
+                    [
+                        'num' => '01',
+                        'title' => 'Survey to 4-quadrant dashboard',
+                        'text' => 'Pick your lane, map Who You Are, What You Do, Who You Want To Be and What You Need To Do, plus save your official LinkedIn and portfolio links.',
+                    ],
+                    [
+                        'num' => '02',
+                        'title' => 'Six local engines with text or file upload',
+                        'text' => 'Drop a .docx, .txt or .md CV file or paste text directly into the Career Pivot, ATS Analyser, Market Assessment, Interview Prep and Profile tools.',
+                    ],
+                    [
+                        'num' => '03',
+                        'title' => 'Five clean tabs and upcoming native builds',
+                        'text' => 'Navigate Profile, Tools and Resources today, preview Bite-Size Videos (TBD) and Mentor Chat (TBD), with standalone Desktop and Mobile apps planned.',
+                    ],
+                ],
+                'screens' => [
+                    [
+                        'webp' => 'img/emplostart-screen-dashboard.webp',
+                        'png' => 'img/emplostart-screen-dashboard.png',
+                        'alt' => 'EmploStart Profile Dashboard displaying Who You Are, What You Do, Who You Want To Be, What You Need To Do and bottom tab navigation',
+                        'caption' => 'Profile Dashboard unlocked after the quick survey, with fixed 5-tab bottom navigation.',
+                    ],
+                    [
+                        'webp' => 'img/emplostart-screen-survey.webp',
+                        'png' => 'img/emplostart-screen-survey.png',
+                        'alt' => 'EmploStart post-splash Survey screen with persona selection, file upload and local CV processor',
+                        'caption' => 'Post-splash Survey screen: choose your lane, upload a CV or run the 12-tap check locally.',
+                    ],
+                ],
+            ],
             'library_kicker' => '14 letters',
             'library_heading' => 'Fourteen letters that ask for evidence, not a prompt to paste.',
             'library_lede' => 'Each letter names one move in the method and ends with a written next step, from a skills inventory to a signed offer, a first client or a planned venture.',

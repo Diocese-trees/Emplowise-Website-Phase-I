@@ -776,6 +776,9 @@ html[data-theme="dark"] .launcher-module-num,
 html[data-theme="dark"] .launcher-track-range,
 html[data-theme="dark"] .launcher-prompt-id,
 html[data-theme="dark"] .launcher-lane-num { color: var(--d-accent); }
+html[data-theme="dark"] .launcher-explainer-item h3 { color: var(--d-ink); }
+html[data-theme="dark"] .launcher-explainer-item p,
+html[data-theme="dark"] .launcher-screen-card figcaption { color: var(--d-ink-soft); }
 
 html[data-theme="dark"] .catalogue-family { color: var(--d-accent); }
 

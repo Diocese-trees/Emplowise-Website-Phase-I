@@ -67,6 +67,42 @@
         </div>
     </section>
 
+    <section class="section section--tight launcher-overview" id="what-is-emplostart" aria-labelledby="what-is-emplostart-heading">
+        <div class="shell">
+            <div class="launcher-overview-grid">
+                <div class="launcher-explainer">
+                    <p class="kicker">{{ $copy['explainer']['kicker'] }}</p>
+                    <h2 id="what-is-emplostart-heading">{{ $copy['explainer']['heading'] }}</h2>
+                    <p class="lede">{{ $copy['explainer']['body'] }}</p>
+
+                    <ol class="launcher-explainer-list">
+                        @foreach ($copy['explainer']['points'] as $point)
+                            <li class="launcher-explainer-item">
+                                <span class="launcher-module-num">{{ $point['num'] }}</span>
+                                <div>
+                                    <h3>{{ $point['title'] }}</h3>
+                                    <p>{{ $point['text'] }}</p>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
+
+                <div class="launcher-screens">
+                    @foreach ($copy['explainer']['screens'] as $index => $screen)
+                        <figure class="card launcher-screen-card {{ $index === 0 ? 'launcher-screen-card--primary' : '' }}">
+                            <picture>
+                                <source srcset="{{ asset($screen['webp']) }}" type="image/webp">
+                                <img src="{{ asset($screen['png']) }}" width="1280" height="800" alt="{{ $screen['alt'] }}" loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
+                            </picture>
+                            <figcaption>{{ $screen['caption'] }}</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="section section--tight" id="modules">
         <div class="shell">
             <div class="section-head section-head--split">
