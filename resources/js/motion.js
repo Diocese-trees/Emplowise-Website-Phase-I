@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
             alreadySeen = !isHomePage && window.sessionStorage.getItem(SPLASH_KEY) === '1';
         } catch (e) { /* ignore */ }
 
-        if (reducedMotion || alreadySeen) {
+        if ((reducedMotion && !isHomePage) || alreadySeen) {
             splash.remove();
         } else {
             try {
@@ -31,8 +31,8 @@ gsap.registerPlugin(ScrollTrigger);
             const finishSplash = () => {
                 gsap.to(splash, {
                     opacity: 0,
-                    y: -12,
-                    duration: 0.4,
+                    y: reducedMotion ? 0 : -12,
+                    duration: reducedMotion ? 0.22 : 0.4,
                     ease: 'power2.out',
                     onComplete: () => splash.remove(),
                 });
