@@ -165,8 +165,10 @@ final class ExportStaticTest extends TestCase
         }
 
         $sitemap = (string) File::get($this->target.'/sitemap.xml');
-        $this->assertStringContainsString('https://example.github.io/demo/company-profile/', $sitemap);
-        $this->assertStringContainsString('https://example.github.io/demo/portfolio/', $sitemap);
+        $this->assertStringContainsString('https://example.github.io/demo/what-we-are/', $sitemap);
+        $this->assertStringContainsString('https://example.github.io/demo/what-we-do/', $sitemap);
+        $this->assertStringNotContainsString('/company-profile/', $sitemap);
+        $this->assertStringNotContainsString('/portfolio/', $sitemap);
         $this->assertStringNotContainsString('/pitch-deck/', $sitemap);
     }
 
