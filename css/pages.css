@@ -3585,8 +3585,15 @@ body.page-ai { background: var(--surface-canvas); }
 
 @media (max-width: 640px) {
     .hero--editorial {
-        padding-top: 1.15rem;
+        padding-top: 1rem;
         padding-bottom: 3.5rem;
+    }
+    .hero--editorial .hero-brand-mark { margin-bottom: 0.5rem; }
+    .hero--editorial .hero-brand-logo { height: 28px; }
+    .hero--editorial .hero-grid { gap: 1.25rem; }
+    .hero--editorial h1 {
+        font-size: 1.72rem;
+        margin-bottom: 0.65rem;
     }
 }
 
