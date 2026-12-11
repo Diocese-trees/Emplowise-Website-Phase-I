@@ -4,6 +4,11 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Upgraded 7-slide Pitch Deck & regenerated PPTX download (2026-12-11)
+
+- **Upgraded interactive deck (`resources/views/pages/pitch-deck.blade.php`, `public/css/showcase.css`, `config/emplowise.php`)**: Rebuilt `/pitch-deck` into 7 focused corporate slides (**What is Emplowise?**, **One-Line Solution + 3 Examples**, **Case Study**, **What's EmploStart?**, **GTM**, **What Emplowise Does Different**, **Contact**) with Obsidian Charcoal, White, Sage Mist, and Forest Emerald alternating slides (zero cobalt navy).
+- **Synchronized Office deck (`docs/brand-kit/PITCH_DECK.md`, `tools/brand-kit/build-pptx.py`, `tools/brand-kit/verify-office.py`, `public/downloads/Emplowise-Pitch-Deck-2026.pptx`)**: Updated Markdown single-source-of-truth, rebuilt the downloadable 7-slide PowerPoint deck, and verified 7/7 DOCX + 7/7 PPTX slides pass `verify-office.py`.
+
 ## Four clear HR pillars, corporate copy, alternating box contrast, anchored Contact & clean scrolling (2026-12-11)
 
 - **Four clearly named HR pillars (`config/emplowise.php`)**: Organized all 14 confirmed services cleanly under **Payroll** (`#payroll`), **Performance Management** (`#performance`), **Policy & Documentation** (`#policy`), and **Recruitment** (`#recruitment`) in concise corporate English across Home, Services, and Pricing.

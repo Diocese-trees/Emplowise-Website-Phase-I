@@ -218,12 +218,12 @@ return [
         'pitch-deck' => [
             'primary_keyword' => 'Emplowise pitch deck',
             'secondary_keywords' => ['remote HR slide deck', 'HR service pitch slides'],
-            'title' => 'Emplowise Pitch Deck: Eight Slides, One Question | Emplowise',
-            'description' => 'The Emplowise pitch deck in eight slides: product, problem, method, pricing, market wedge, go-to-market, shipped proof and roadmap. Shareable by link.',
-            'h1' => 'The Emplowise pitch deck, eight slides, one question each.',
-            'h1_accent' => 'eight slides',
-            'h2' => 'What the Emplowise pitch deck answers.',
-            'intro' => 'The Emplowise pitch deck as a slide-by-slide page: one buyer question per slide, unresolved numbers in the speaker notes, shareable by direct link.',
+            'title' => 'Emplowise Pitch Deck: Seven Slides, One Story | Emplowise',
+            'description' => 'The upgraded Emplowise pitch deck in seven slides: what it is, three solved examples, case study, EmploStart, GTM, differentiation and contact.',
+            'h1' => 'The Emplowise pitch deck in seven crisp slides.',
+            'h1_accent' => 'seven crisp slides',
+            'h2' => 'What the Emplowise pitch deck covers.',
+            'intro' => 'The upgraded Emplowise pitch deck: what Emplowise is, what it solves with three examples, case benchmarks, EmploStart, GTM, differentiation, and contact.',
         ],
     ],
 
@@ -1609,7 +1609,7 @@ return [
             'download' => [
                 'path' => 'downloads/Emplowise-Pitch-Deck-2026.pptx',
                 'label' => 'Download the deck',
-                'meta' => 'PowerPoint file, 80 KB, 8 slides',
+                'meta' => 'PowerPoint file, 82 KB, 7 slides',
             ],
         ],
     ],
