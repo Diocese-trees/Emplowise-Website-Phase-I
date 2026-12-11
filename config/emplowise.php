@@ -63,7 +63,7 @@ return [
             'primary_keyword' => 'HR operations outsourcing',
             'secondary_keywords' => ['payroll and compliance services', 'HR process management'],
             'title' => 'HR Operations Outsourcing for Teams in Pakistan | Emplowise',
-            'description' => 'HR operations outsourcing across Payroll, Performance Management, Policy & Documentation, and Recruitment. Fourteen services delivered remotely.',
+            'description' => 'HR operations outsourcing across Payroll, Performance Management, Policy and Documentation, and Recruitment. 14 services delivered remotely.',
             'h1' => 'HR operations outsourcing across four core pillars.',
             'h1_accent' => 'four core pillars',
             'h2' => 'Fourteen services inside HR operations outsourcing.',
