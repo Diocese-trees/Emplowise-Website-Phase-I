@@ -4,6 +4,11 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Replace Brand Kit 2026 and Branding Guidelines 2026 with updated editions (2026-12-11)
+
+- **Brand Kit 2026 (`public/downloads/Emplowise-Brand-Kit-2026.docx`, `docs/brand-kit/BRAND_KIT.md`)**: Installed the updated 9-page Brand Kit featuring all 11 visual Emplowise/EmploStart lockup swatches (with and without icon), 12 editorial swatches with exact CMYK/RGB/WCAG 2.1 values, `--bg-surface`/`--emerald-forest` CSS token reconciliation, `Outfit` + `Plus Jakarta Sans` type hierarchy, and Heading 1 OOXML structure verified by `verify-office.py`.
+- **Branding Guidelines 2026 (`public/downloads/Emplowise-Branding-Guidelines-2026.docx`, `docs/brand-kit/BRANDING_GUIDELINES.md`)**: Installed the updated 7-page Branding Guidelines covering Positioning, Verbal Identity, 6-Tier Evidence Discipline, Scope Boundaries, Interface Rules, Channel Matrix, Decision Owners, and the 7-Point Creative Evaluation Rubric.
+
 ## Deterministic SLM Dice bot engine & 66-node playbook dataset (2026-12-11)
 
 - **Deep audit & strategic SLM architecture (`docs/BOT_ANALYSIS_AND_SLM_PLAN.md`, `docs/bot/emplowise-bot-master-dataset.csv`)**: Audited all 62 uploaded CSV nodes, resolved conflicting USD prices/unfilled `[AGENT_FILL]` placeholders to live PKR tiers (`40k`/`75k`/`40k–120k`), 5-day trial charter, squad `#10/#07/#08/#01`, `Karachi, Pakistan` contacts, and added 4 core pillar & Custom AI ERP nodes (`66` verified nodes total).
