@@ -143,7 +143,8 @@
             applyTimer = window.setTimeout(apply, 110);
         }
 
-        faqSearch.addEventListener('input', scheduleApply);
+        faqSearch.addEventListener('input', apply);
+        faqSearch.addEventListener('search', apply);
 
         faqSearch.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && faqSearch.value !== '') {

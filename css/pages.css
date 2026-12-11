@@ -857,11 +857,8 @@
     border-radius: var(--radius-lg);
     background: var(--surface-card);
     border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: calc(var(--header-h) + 0.75rem);
-    z-index: var(--z-sticky);
+    box-shadow: var(--shadow-xs);
+    position: static;
     margin-bottom: var(--s-5);
 }
 
@@ -2219,14 +2216,15 @@ mark {
 .team-player-badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem 0.65rem;
-    border-radius: var(--radius-pill);
-    background: var(--sage-mist);
+    gap: 0.45rem;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
     color: var(--emerald-forest);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
@@ -2405,12 +2403,12 @@ body.page-ai { background: var(--surface-canvas); }
 }
 
 .ai-banner-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 2px;
     flex: 0 0 auto;
-    border-radius: 50%;
-    background: #9ca3af;
-    box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.18);
+    border-radius: 1px;
+    background: var(--emerald-glow);
+    box-shadow: none;
 }
 
 .ai-hero {
@@ -3361,8 +3359,8 @@ body.page-ai { background: var(--surface-canvas); }
 
 .pledge-band .kicker {
     color: var(--white);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.34);
+    background: transparent;
+    border: 0;
 }
 
 .pledge-band h2 {
@@ -3580,9 +3578,16 @@ body.page-ai { background: var(--surface-canvas); }
 }
 
 .hero--editorial .kicker {
-    background: var(--sage-mist);
-    border-color: var(--border-subtle);
+    background: transparent;
+    border: 0;
     color: var(--emerald-forest);
+}
+
+@media (max-width: 640px) {
+    .hero--editorial {
+        padding-top: 1.15rem;
+        padding-bottom: 3.5rem;
+    }
 }
 
 .hero--editorial h1 {

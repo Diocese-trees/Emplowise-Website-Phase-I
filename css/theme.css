@@ -847,8 +847,8 @@ html[data-theme="dark"] .hero--editorial h1 em {
 }
 
 html[data-theme="dark"] .hero--editorial .kicker {
-    background: rgba(94, 234, 212, 0.1);
-    border-color: rgba(94, 234, 212, 0.24);
+    background: transparent;
+    border: 0;
     color: var(--d-accent);
 }
 
@@ -1097,7 +1097,7 @@ html[data-theme="dark"] .team-player-crest {
 }
 
 html[data-theme="dark"] .team-player-badge {
-    background: rgba(52, 211, 153, 0.14);
+    background: transparent;
     color: var(--d-accent);
 }
 
