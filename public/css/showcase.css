@@ -615,6 +615,18 @@ html[data-theme="dark"][data-amoled="1"] .deck-bar { background: #000000; border
 .deck-dl-short { display: none; }
 
 @media (max-width: 640px) {
+    .deck-bar-inner {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 0.35rem;
+        padding: 0.45rem 0.75rem;
+    }
+    .deck-btn {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 0.25rem 0.55rem;
+        font-size: 0.74rem;
+    }
     .deck-dl-full { display: none; }
     .deck-dl-short { display: inline; }
 }

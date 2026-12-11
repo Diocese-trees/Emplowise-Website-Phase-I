@@ -47,7 +47,7 @@
 - **Grounded AI Assistant (`Emplobot`)**: Built-in chat widget answering service, pricing, and EmploStart questions using verified business facts.
 - **EmploStart Career Launcher (`/emplostart`)**: Entry hub connecting early-career candidates and career pivoters to EmploStart's career-readiness platform.
 - **Dedicated Our Story (`/what-we-are`) & Animated Team (`/team`) Pages**: Focused Story beat (`Why Emplowise`, `How We Started`, `What We Do Different`) separated from interactive live animated football player cards (`#10` Abdul Hadi, `#07` Muhammad Farooq, `#08` Umama Jamal, `#01` Muhammad Ali).
-- **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based 8-slide deck alongside downloadable Word (`.docx`) and PowerPoint (`.pptx`) brand documents.
+- **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based 7-slide deck alongside downloadable Word (`.docx`) and PowerPoint (`.pptx`) brand documents.
 - **Fast Navigation & Motion**: Always-on Home splash reveal before entering the landing page, top navigation progress bar, hover/focus page prefetching, and reduced-motion accessibility support.
 
 ---
@@ -69,7 +69,7 @@ flowchart TD
     Company --> Profile["/company-profile — Company Profile"]
     Company --> Portfolio["/portfolio — Portfolio"]
     Company --> AI["/what-we-are-building — Where's AI"]
-    Company --> Pitch["/pitch-deck — 8-Slide Pitch Deck"]
+    Company --> Pitch["/pitch-deck — 7-Slide Pitch Deck"]
 
     Resources --> EmploStart["/emplostart — EmploStart Launcher"]
     Resources --> Docs["/docs — Documentation & Downloads"]

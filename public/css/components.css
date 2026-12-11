@@ -479,7 +479,7 @@ table.data .is-pending {
 }
 
 .input,
-.field input,
+.field input:not([type="checkbox"]):not([type="radio"]),
 .field select,
 .field textarea,
 textarea.input,
@@ -513,16 +513,16 @@ textarea.input,
 }
 
 .input::placeholder,
-.field input::placeholder,
+.field input:not([type="checkbox"]):not([type="radio"])::placeholder,
 .field textarea::placeholder { color: var(--slate-400); }
 
 .input:hover,
-.field input:hover,
+.field input:not([type="checkbox"]):not([type="radio"]):hover,
 .field select:hover,
 .field textarea:hover { border-color: var(--slate-300); }
 
 .input:focus,
-.field input:focus,
+.field input:not([type="checkbox"]):not([type="radio"]):focus,
 .field select:focus,
 .field textarea:focus {
     outline: none;
@@ -531,12 +531,16 @@ textarea.input,
     box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
 }
 
-.field.has-error input,
+.field.has-error input:not([type="checkbox"]):not([type="radio"]),
 .field.has-error select,
 .field.has-error textarea {
     border-color: var(--danger);
     background: #fff7f8;
     box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
+}
+
+.field.has-error .check {
+    border-color: rgba(225, 29, 72, 0.45);
 }
 
 .field-error {

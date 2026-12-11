@@ -677,6 +677,7 @@
         document.addEventListener('click', function (event) {
             if (panel.hidden) return;
             if (panel.contains(event.target) || launcher.contains(event.target)) return;
+            if (event.target.closest && event.target.closest('[data-open-chat]')) return;
             setOpen(false);
             launcher.focus({ preventScroll: true });
         });

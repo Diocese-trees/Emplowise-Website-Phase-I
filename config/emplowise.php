@@ -863,9 +863,10 @@ return [
             'resources_note' => 'Every page here is public. The audit is the only form.',
             'resources' => [
                 ['label' => 'Our Story', 'route' => 'what-we-are'],
-                ['label' => 'What We Do', 'route' => 'what-we-do'],
+                ['label' => 'Team', 'route' => 'team'],
+                ['label' => 'Services', 'route' => 'what-we-do'],
                 ['label' => 'Where\'s AI', 'route' => 'what-we-are-building'],
-                ['label' => 'Why Us', 'route' => 'why-emplowise'],
+                ['label' => 'Pricing', 'route' => 'why-emplowise'],
                 ['label' => 'EmploStart', 'route' => 'emplostart'],
                 ['label' => 'FAQ', 'route' => 'faq'],
                 ['label' => 'Free HR Audit', 'route' => 'free-hr-audit'],
