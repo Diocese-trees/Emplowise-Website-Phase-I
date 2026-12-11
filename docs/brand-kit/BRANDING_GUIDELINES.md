@@ -7,10 +7,7 @@ deck, a social post or an email on behalf of Emplowise.
 
 ## 1. Positioning
 
-**Emplowise is a remote HR team for growing businesses in Pakistan.** It is a
-service, not software. Buyers keep their headcount and their systems; they gain
-a named HR owner, written scope and a predictable cadence, on a published
-monthly retainer starting at PKR 40,000.
+**Emplowise is a remote HR and Custom AI ERP partner for growing businesses in Pakistan.** It is a service backed by practical systems, not bloated SaaS licences. Buyers keep their staff and control while gaining a named HR owner, written rules, fixed recruitment quotas, and predictable monthly retainers starting at PKR 40,000 (Starter, 3 recruitments included), PKR 75,000 (Business, 5–7 recruitments included), or a Custom Retainer slider (PKR 40,000–120,000).
 
 Two audiences, ranked:
 
@@ -43,23 +40,15 @@ sentence that could appear on any consultancy site is rewritten or deleted.
 
 **Rules.**
 
-- Lead with the buyer's situation, then the mechanism, then the next step.
-- Name the owner of every promise. "Your HR team" is acceptable only where the
-  named team is described on the same page.
-- Quantify only what is confirmed. Prices and headcount bands are confirmed;
-  percentages saved, hours returned and satisfaction scores are not.
-- Say what is out of scope in the same breath as what is in scope.
-- Use British spelling for Pakistan-facing copy: organise, prioritise,
-  optimisation. The wordmark and product names keep their own spelling.
-- Never use an em dash in public copy; the site's SEO audit rejects it.
-- Banned words: leverage, ecosystem, landscape, holistic, seamless. The audit
-  enforces these five.
-- No exclamation marks. No "revolutionary", "game-changing", "next-generation".
+- **Three-Beat Diagnostic Cadence:** Every buyer section starts by diagnosing the operational bottleneck (Beat 1), installs the written fix and named owner (Beat 2), and gives one single next step (Beat 3).
+- **Layman-First Clarity:** Describe services in everyday business English (hiring, payroll, leave, written warnings, staff records) before using formal HR labels. Never make founders decode consulting jargon.
+- **No Internal Sabotage Framing:** Frame CEO-direct visibility positively around clarity and speed—never write aggressively about "bypassing management" on buyer pages.
+- Quantify only what is confirmed: PKR 40,000 (3 recruitments), PKR 75,000 (5–7 recruitments), PKR 40,000–120,000 custom slider, and explicit 5-day trial boundaries (any trial ends cleanly at Day 5 under a 1-page written charter).
+- Location & Privacy precision: state **Karachi, Pakistan** only (zero street addresses or postal codes) and clarify **zero passive visitor tracking** with voluntary form inputs used strictly to schedule requested audits.
+- Never use an em dash in public `config/emplowise.php` copy; the CI SEO audit enforces this alongside banning `leverage`, `ecosystem`, `landscape`, `holistic`, `seamless`, `synergy`, `game-changer`, and exclamation marks.
 - Never promise a legal outcome, guaranteed productivity, or board authority.
 
-**Naming lock.** The toolkit is `EmploStart`, always, one word, capital E and S.
-`Student Hub` is retired; `/student-hub` survives only as a redirect. The company
-is `Emplowise`; the legal entity is `Emplowise HR Services`.
+**Naming lock.** The career readiness toolkit is `EmploStart` (camel-case `E` and `S`, hosted on `#EDF5F1` Sage Mist / White surfaces). `Student Hub` is retired (`/student-hub` redirects 301). The legal entity is `Emplowise HR Services`. Taglines appear in editorial copy only and never inside logo lockups.
 
 **SEO alignment.** The public copy is frozen by contract. Titles, descriptions,
 h1s, intros and FAQs come from `config/emplowise.php` and are audited for length,

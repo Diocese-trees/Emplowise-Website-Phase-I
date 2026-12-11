@@ -6,9 +6,7 @@ three or four blocks whose answers stay under eighteen words so Arial or Calibri
 cannot reflow them into a fifth line. Every unresolved number is in the speaker
 notes, never on the slide.
 
-**Grounds.** Navy `#081B3E`, white `#FFFFFF`, mist `#F0F9F9` or `#F7F7F7`, deep
-teal `#0F766E`. Reverse lockup on navy and deep teal, primary lockup on white and
-mist.
+**Grounds.** Navy `#081B3E`, white `#FFFFFF`, warm stone `#F2EFE9` or warm alabaster `#FAF9F6`, forest emerald `#065F46`. Reverse lockup on navy and forest emerald, primary lockup on white and light paper.
 
 **Counter.** `01 / 08` through `08 / 08`, bottom right, small print.
 
@@ -132,25 +130,18 @@ across the middle, headline above, one note line below, primary lockup top left.
 
 Headline: *Published retainers priced by headcount*
 
-- **How we earn.** Monthly retainers by headcount: 40,000, 75,000, or a custom
-  enterprise quote.
-- **What tiers include.** Fourteen services across payroll, performance and
-  policy, delivered remotely.
-- **Who pays, who enters free.** SMEs pay monthly; the audit and EmploStart are
-  free.
-- **Why clients retain.** The payroll calendar and the review cycle live with
-  Emplowise.
+- **How we earn.** Monthly retainers: PKR 40,000, PKR 75,000, or custom PKR 40k–120k slider.
+- **What tiers include.** Fourteen plain-language HR services plus fixed hiring quotas per tier.
+- **Who pays, who enters free.** SMEs pay retainers; Free HR Audit and EmploStart stay free.
+- **Why clients retain.** Payroll calendars, hiring, SOPs and reviews run with one team.
 
 **Speaker Notes.**
 
-- Starter: up to 20 employees, PKR 40,000 per month. Business: up to 50, PKR
-  75,000 per month. Enterprise: 50+, custom and scoped after the audit.
-- Package-by-package inclusions are still [To Verify: exact inclusions and limits
-  per tier, confirmed in writing after the Free HR Audit].
-- Recruitment fee treatment, payroll tax scope and legal qualifications are also
-  confirmed in writing after the audit. Say so before a buyer asks.
-- Retention comes from cadence: payroll and review dates sit in Emplowise's
-  calendar, not the founder's.
+- Starter: PKR 40,000/month (non-negotiable), up to 20 employees, 3 recruitments included.
+- Business: PKR 75,000/month (non-negotiable), up to 50 employees, 5–7 recruitments included.
+- Custom Retainer: interactive slider from PKR 40,000 to PKR 120,000/month for tailored hiring (3–10+) or Custom AI ERPs.
+- Entry path under review: 1 meeting + free audit into an optional scoped 5-day trial with a written charter and hard stop on Day 5.
+- [To Verify: final confirmation on recruitment fee limits and statutory tax scope per tier.]
 
 **Evidence Status.** Prices and capacities are tier 5 confirmed business facts.
 Inclusions are open, tracked as ledger items 1 to 3.
@@ -242,20 +233,16 @@ left.
 
 Headline: *Shipped platform, not promised platform*
 
-- **What is shipped.** Fifteen pages, three live career tools inside a
-  six-module EmploStart plan, an audit wizard and a grounded assistant.
-- **Who engaged.** No named client study yet; the proof is the shipped
-  repository.
-- **Where tracked.** Outputs in the repository, effects in client words, outcomes
-  only with baselines.
+- **What is shipped.** Thirteen rendered routes, collapsible sidebar, Groq bilingual chat, pricing slider and EmploStart.
+- **Who engaged.** No named client study yet; the proof is the shipped repository.
+- **Where tracked.** Outputs in the repository, effects in client words, outcomes only with baselines.
 
 **Speaker Notes.**
 
-- Outputs today: 50 tests and 821 assertions, a six-module standalone product
-  repo, and a static export on every push to `main`.
+- Outputs today: 57 tests and 892 assertions, 11 outlined SVG brand marks, Groq free-tier assistant with English/Urdu/Roman Urdu translation, standalone EmploStart repo, and automated GitHub Pages + Vercel builds.
 - [To Verify: audits completed per month, retainers signed, and any client willing
   to be named with numbers.]
-- Do not present the 2,000+ employee figure in a co-founder bio as company
+- Do not present the 2,000+ employee figure in external materials as company
   traction. [To Verify: permission and framing.]
 - The honest line: the platform is real, the client proof is not collected yet.
 
@@ -276,21 +263,15 @@ three-column Phase I / II / III timeline, headline above, white type only.
 
 Headline: *From toolkit to retained client work*
 
-- **What ships next.** Showcase pages, downloadable documents and a vector brand
-  system.
-- **When phases land.** Phase II adds the Office suite and public proof; timing
-  stays internal.
-- **How product ties to revenue.** EmploStart feeds the audit; the audit feeds
-  the retainer.
-- **Who owns execution.** Founders own commercial and brand; engineering owns the
-  platform.
+- **What ships next.** Affordable Custom AI ERPs, verified client case studies, and sitemap refinement.
+- **When phases land.** Phase II completes custom AI ERP workflows and client proof; timing stays internal.
+- **How product ties to revenue.** EmploStart feeds the audit; the audit feeds the retainer.
+- **Who owns execution.** Squad leadership owns strategy, drafting, research and product design; engineering ships builds.
 
 **Speaker Notes.**
 
-- Phase I: live site, audit, EmploStart, brand system. Phase II: showcase pages,
-  editable documents, vector logo, collected client proof. Phase III: AI
-  automation division, still pre-launch.
-- [To Verify: dates for each phase, and the AI division launch window.]
+- Phase I: live site, collapsible 4-link sidebar, 40k–120k pricing slider, Groq assistant, EmploStart, SVG vector brand system. Phase II: affordable Custom AI ERPs for SMEs, uncluttered sitemap section upgrades, collected client proof. Phase III: scale expansion beyond Karachi and regional SMEs.
+- [To Verify: dates for each phase, and Custom AI ERP rollout milestones.]
 - The ask, if there is one, belongs on this slide and not earlier. State it in
   one sentence and stop talking.
 - Close by returning to the audit: one free intake, one named lead, one gap map.

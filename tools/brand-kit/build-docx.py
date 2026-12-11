@@ -30,19 +30,19 @@ DOCS_MD = ROOT / "docs" / "brand-kit"
 PUBLIC = ROOT / "public" / "downloads"
 
 NAVY = RGBColor(0x08, 0x1B, 0x3E)
-TEAL = RGBColor(0x0D, 0x94, 0x88)
-DEEP_TEAL = RGBColor(0x0F, 0x76, 0x6E)
-SLATE = RGBColor(0x1E, 0x29, 0x3B)
+TEAL = RGBColor(0x04, 0x78, 0x57)
+DEEP_TEAL = RGBColor(0x06, 0x5F, 0x46)
+SLATE = RGBColor(0x1C, 0x24, 0x34)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-GREY = RGBColor(0x54, 0x63, 0x7A)
+GREY = RGBColor(0x52, 0x5B, 0x6C)
 
 NAVY_HEX = "081B3E"
-TEAL_HEX = "0D9488"
-ICE_HEX = "F0F9F9"
-OFFWHITE_HEX = "F7F7F7"
-BORDER_HEX = "E4EAF1"
+TEAL_HEX = "065F46"
+ICE_HEX = "EDF5F1"
+OFFWHITE_HEX = "FAF9F6"
+BORDER_HEX = "E2DFD7"
 
-DISPLAY = "Montserrat"
+DISPLAY = "Outfit"
 BODY = "Plus Jakarta Sans"
 
 # (source markdown, output file, cover title, cover subtitle)
@@ -276,7 +276,7 @@ def base_document() -> Document:
 
 
 def add_cover(document: Document, title: str, subtitle: str, source: str) -> None:
-    logo = ROOT / "public" / "img" / "logo-primary-375.png"
+    logo = ROOT / "public" / "img" / "logo-primary.png"
     paragraph = document.add_paragraph()
     paragraph.paragraph_format.space_before = Pt(90)
     if logo.exists():

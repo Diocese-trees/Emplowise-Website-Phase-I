@@ -14,10 +14,10 @@ never reaches a slide face, a DOCX body or a public page.
 
 | Markdown source | Office file in `public/downloads/` | Hosted route | Owner | Status |
 | --- | --- | --- | --- | --- |
-| [`BRAND_KIT.md`](BRAND_KIT.md) | `Emplowise-Brand-Kit-2026.docx` | none, download only | Brand lead | Source complete, live CSS drift flagged |
-| [`BRANDING_GUIDELINES.md`](BRANDING_GUIDELINES.md) | `Emplowise-Branding-Guidelines-2026.docx` | none, download only | Brand lead | Source complete |
-| [`COMPANY_PROFILE.md`](COMPANY_PROFILE.md) | `Emplowise-Company-Profile-2026.docx` | `/company-profile` | Founder / HR lead | Source complete, open items in the ledger |
-| [`PORTFOLIO.md`](PORTFOLIO.md) | `Emplowise-Portfolio-2026.docx` | `/portfolio` | Founder | Source complete, repo-evidenced only |
+| [`BRAND_KIT.md`](BRAND_KIT.md) | `Emplowise-Brand-Kit-2026.docx` | none, download only | Brand lead | Source complete, synced to `tokens.css` & SVG masters |
+| [`BRANDING_GUIDELINES.md`](BRANDING_GUIDELINES.md) | `Emplowise-Branding-Guidelines-2026.docx` | none, download only | Brand lead | Source complete, 3-beat & layman rules synced |
+| [`COMPANY_PROFILE.md`](COMPANY_PROFILE.md) | `Emplowise-Company-Profile-2026.docx` | `/what-we-are` (alias `/company-profile` 301) | Founder / HR lead | Source complete, 40k/75k/40k–120k & squad synced |
+| [`PORTFOLIO.md`](PORTFOLIO.md) | `Emplowise-Portfolio-2026.docx` | `/what-we-do` (alias `/portfolio` 301) | Founder | Source complete, 57 tests & Groq AI synced |
 | [`WEBSITE_BREAKDOWN.md`](WEBSITE_BREAKDOWN.md) | `Emplowise-Website-Breakdown-2026.docx` | none, download only | Engineering | Source complete |
 | [`TOOL_STACK.md`](TOOL_STACK.md) | `Emplowise-Tool-Stack-2026.docx` | none, download only | Engineering | Source complete |
 | [`PITCH_DECK.md`](PITCH_DECK.md) | `Emplowise-Pitch-Deck-2026.pptx` | `/pitch-deck` | Founder | Source complete, TAM/SAM/SOM in speaker notes only |
@@ -57,8 +57,8 @@ Markdown that produced them.
 Word, PowerPoint and Google Slides substitute fonts they do not have. To see the
 documents exactly as designed, install both families locally:
 
-1. Download Montserrat (weights 700, 800) and Plus Jakarta Sans (weights 400,
-   500, 600) from Google Fonts.
+1. Install Outfit (weights 600, 700) and Plus Jakarta Sans (weights 400,
+   500, 600) from Google Fonts (self-hosted `.woff2` copies live in `public/fonts/`).
 2. Install them for the current user (Windows: right-click the `.ttf` files,
    **Install**; macOS: open them in Font Book and choose **Install Font**).
 3. Restart Word or PowerPoint. The templates name the fonts explicitly and set

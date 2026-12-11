@@ -31,27 +31,27 @@ SOURCE = ROOT / "docs" / "brand-kit" / "PITCH_DECK.md"
 PUBLIC = ROOT / "public" / "downloads"
 OUTPUT = "Emplowise-Pitch-Deck-2026.pptx"
 
-LOGO_PRIMARY = ROOT / "public" / "img" / "logo-primary-375.png"
+LOGO_PRIMARY = ROOT / "public" / "img" / "logo-primary.png"
 LOGO_REVERSE = ROOT / "public" / "img" / "logo-reverse-375.png"
 
 NAVY = RGBColor(0x08, 0x1B, 0x3E)
-TEAL = RGBColor(0x0D, 0x94, 0x88)
-DEEP_TEAL = RGBColor(0x0F, 0x76, 0x6E)
-AQUA = RGBColor(0x5E, 0xEA, 0xD4)
-ICE = RGBColor(0xF0, 0xF9, 0xF9)
-OFF_WHITE = RGBColor(0xF7, 0xF7, 0xF7)
-SLATE = RGBColor(0x1E, 0x29, 0x3B)
+TEAL = RGBColor(0x04, 0x78, 0x57)
+DEEP_TEAL = RGBColor(0x06, 0x5F, 0x46)
+AQUA = RGBColor(0xED, 0xF5, 0xF1)
+ICE = RGBColor(0xF2, 0xEF, 0xE9)
+OFF_WHITE = RGBColor(0xFA, 0xF9, 0xF6)
+SLATE = RGBColor(0x1C, 0x24, 0x34)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-GREY = RGBColor(0x54, 0x63, 0x7A)
+GREY = RGBColor(0x52, 0x5B, 0x6C)
 
-BORDER_LIGHT = "E4EAF1"
+BORDER_LIGHT = "E2DFD7"
 BORDER_NAVY = "2A4064"
-BORDER_TEAL = "2F948A"
+BORDER_TEAL = "1B7A5D"
 NAVY_HEX = "081B3E"
-ICE_HEX = "F0F9F9"
-TEAL_HEX = "0D9488"
+ICE_HEX = "EDF5F1"
+TEAL_HEX = "065F46"
 
-DISPLAY = "Montserrat"
+DISPLAY = "Outfit"
 BODY = "Plus Jakarta Sans"
 
 SLIDE_W, SLIDE_H = 13.333, 7.5
@@ -341,10 +341,10 @@ def slide_solution(slide, spec, theme):
 
 def slide_model(slide, spec, theme):
     rows = [
-        ("Tier", "Headcount", "Price"),
-        ("Starter", "Up to 20 employees", "PKR 40,000 per month"),
-        ("Business", "Up to 50 employees", "PKR 75,000 per month"),
-        ("Enterprise", "50+ employees", "Custom, scoped after the audit"),
+        ("Tier", "Hiring & Capacity", "Price"),
+        ("Starter (Non-negotiable)", "Up to 20 staff · 3 recruitments", "PKR 40,000 per month"),
+        ("Business (Non-negotiable)", "Up to 50 staff · 5–7 recruitments", "PKR 75,000 per month"),
+        ("Custom Retainer", "3–10+ hires · Tailored scope", "PKR 40,000 – 120,000 slider"),
     ]
     table_shape = slide.shapes.add_table(
         len(rows), 3, Inches(MARGIN_X), Inches(2.4), Inches(CONTENT_W), Inches(2.0)
@@ -462,10 +462,9 @@ def slide_traction(slide, spec, theme):
 
 def slide_roadmap(slide, spec, theme):
     phases = [
-        ("Phase I", ["Live site", "Free HR audit", "EmploStart", "Brand system"]),
-        ("Phase II", ["Showcase pages", "Editable documents", "Vector logo",
-                      "Client proof"]),
-        ("Phase III", ["AI automation division", "Pre-launch"]),
+        ("Phase I", ["Uncluttered 4-link sidebar", "Groq bilingual assistant", "40k–120k slider", "SVG brand kit"]),
+        ("Phase II", ["Custom AI ERPs", "Selected sitemap upgrades", "5-day trial charter", "Client proof"]),
+        ("Phase III", ["Scale beyond Karachi", "Regional SME onboarding"]),
     ]
     gap = 0.3
     width = (CONTENT_W - gap * 2) / 3

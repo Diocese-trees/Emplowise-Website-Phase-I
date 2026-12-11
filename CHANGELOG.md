@@ -4,6 +4,11 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Playbook audit, copy scripts & Brand Kit 2026 documentation upgrade (2026-12-11)
+
+- **Playbook analysis & upgraded scripts (`docs/PLAYBOOK_ANALYSIS_AND_UPGRADE.md`)**: Audited the *Master Playbook*, *14-Page Website Plan*, and *Copywriting Playbook* PDFs, resolved conflicts against Brand Kit 2026 and current packages (`40k`/`75k`/`40k–120k` slider + Custom AI ERPs), produced ready-to-deploy layman-first copy scripts (Blocks A–J), and mapped all sections onto the uncluttered 4-link sidebar without expanding navigation bloat.
+- **Full documentation & Office suite synchronization**: Updated `docs/brand-kit/{BRAND_KIT,BRANDING_GUIDELINES,COMPANY_PROFILE,PORTFOLIO,PITCH_DECK,WEBSITE_BREAKDOWN,TOOL_STACK,README}.md`, `docs/GROQ_ASSISTANT_PLAN.md`, and `docs/STATIC_HOSTING.md`; fixed missing logo paths and migrated `tools/brand-kit/{build-docx,build-pptx}.py` to the 2026 palette and `Outfit` typography; rebuilt and verified all 7 DOCX + 1 PPTX deliverables in `public/downloads/` (`verify-office.py`).
+
 ## 4-link sidebar, slim landing page, 40k–120k slider & Custom AI ERPs (2026-12-11)
 
 - **Ultra-slim sidebar & trimmed landing page**: Reduced sidebar to 4 primary links (`Home`, `Services`, `Pricing`, `Team`) + `Free HR Audit` CTA; trimmed `home.blade.php` to Hero + 3 Pillars; removed `company-profile` and `portfolio` pages (preserved via `301` redirects).
