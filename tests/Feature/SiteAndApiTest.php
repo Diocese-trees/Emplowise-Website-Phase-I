@@ -308,13 +308,15 @@ final class SiteAndApiTest extends TestCase
     public function test_contact_hub_links_out_safely_and_keeps_the_email_copyable(): void
     {
         $copy = config('emplowise.copy.contact');
-        $query = rawurlencode($copy['ai_query']);
         $html = (string) $this->get('/contact')->assertOk()->getContent();
 
-        foreach ($copy['ai_links'] as $link) {
-            $this->assertStringContainsString('href="'.$link['href'].$query.'"', $html);
-            $this->assertStringContainsString('target="_blank" rel="noopener noreferrer"', $html);
-        }
+        $this->assertStringContainsString('id="contact-form"', $html);
+        $this->assertStringContainsString('name="contact_name"', $html);
+        $this->assertStringContainsString('name="message"', $html);
+
+        $this->assertStringContainsString($copy['founder_name'], $html);
+        $this->assertStringContainsString('mailto:'.$copy['founder_email'], $html);
+        $this->assertStringContainsString('id="copy-founder-email"', $html);
 
         $this->assertStringContainsString('mailto:'.$copy['email'], $html);
         $this->assertStringContainsString('id="copy-email"', $html);
@@ -326,10 +328,12 @@ final class SiteAndApiTest extends TestCase
         $this->assertStringContainsString((string) date('Y'), $html);
         $this->assertStringContainsString(config('emplowise.copy.layout.footer_tagline'), $html);
 
-        foreach ($copy['resources'] as $resource) {
-            $this->assertStringContainsString('href="'.route($resource['route'], [], false).'"', $html);
-            $this->assertStringContainsString(e($resource['label']), $html);
-        }
+        // Extra TL;DR / GPT clutter removed in favour of focused decision prompt.
+        $this->assertStringContainsString($copy['looking_heading'], $html);
+        $this->assertStringContainsString(route('what-we-do', [], false).'#cost-calculation', $html);
+        $this->assertStringContainsString(route('free-hr-audit', [], false), $html);
+        $this->assertStringNotContainsString('contact-anchor-bar', $html);
+        $this->assertStringNotContainsString('Ask your favourite GPT', $html);
 
         // Placeholder social profiles are gone until a real address exists (I-25).
         $this->assertStringNotContainsString('data-social-pending', $html);

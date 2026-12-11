@@ -238,7 +238,7 @@ final class ExportStatic extends Command
             .'<input type="hidden" name="from_name" value="Emplowise website">'
             .'<input type="checkbox" name="botcheck" hidden>';
 
-        return preg_replace('/(<form[^>]*id="audit-form"[^>]*>)/', '$1'.$hidden, $html, 1) ?? $html;
+        return preg_replace('/(<form[^>]*id="(?:audit|contact)-form"[^>]*>)/', '$1'.$hidden, $html, 1) ?? $html;
     }
 
     private function redirectPage(string $base, string $destination): string
