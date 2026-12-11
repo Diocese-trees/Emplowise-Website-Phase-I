@@ -776,9 +776,15 @@ html[data-theme="dark"] .launcher-module-num,
 html[data-theme="dark"] .launcher-track-range,
 html[data-theme="dark"] .launcher-prompt-id,
 html[data-theme="dark"] .launcher-lane-num { color: var(--d-accent); }
-html[data-theme="dark"] .launcher-explainer-item h3 { color: var(--d-ink); }
+html[data-theme="dark"] .launcher-explainer-item h3,
+html[data-theme="dark"] .burning-question-text,
+html[data-theme="dark"] .look-surface,
+html[data-theme="dark"] .method-bold-badge { color: var(--d-ink); }
+html[data-theme="dark"] .burning-question-card { background: var(--d-surface-2); border-left-color: var(--d-accent); }
+html[data-theme="dark"] .method-bold-badge { background: var(--d-surface-2); border-color: var(--d-line); }
 html[data-theme="dark"] .launcher-explainer-item p,
-html[data-theme="dark"] .launcher-screen-card figcaption { color: var(--d-ink-soft); }
+html[data-theme="dark"] .launcher-screen-card figcaption,
+html[data-theme="dark"] .look-card figcaption { color: var(--d-ink-soft); }
 
 html[data-theme="dark"] .catalogue-family { color: var(--d-accent); }
 

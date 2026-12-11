@@ -5,10 +5,6 @@
 
 @section('content')
     @php
-        // Mirrors the EMPLOWISE x START library shipped in the standalone
-        // EmploStart app. Kept inline in this view, and above the sections, so
-        // the launcher stays a plain link out: it loads no app code and no app
-        // data files.
         $promptLibrary = [
             'EMPLOWISE' => [
                 ['id' => 'P01', 'letter' => 'E', 'title' => 'Evidence & Career Inventory'],
@@ -31,9 +27,14 @@
         ];
     @endphp
 
+    {{-- 1. HERO + EDITABLE BURNING QUESTION + METHOD BADGE --}}
     <section class="page-head launcher-head">
         <div class="shell">
-            <p class="kicker">{{ $copy['kicker'] }}</p>
+            <div class="burning-question-card" data-burning-question>
+                <span class="kicker">Burning Question</span>
+                <p class="burning-question-text">{{ $copy['burning_question'] }}</p>
+            </div>
+
             @php($h1Text = $seo['h1'] ?? '')
             @php($h1Accent = $seo['h1_accent'] ?? null)
             <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
@@ -44,17 +45,43 @@
                     {{ $copy['launch_cta'] }}
                     <x-icon name="arrow-right" :size="16" />
                 </a>
-                <a href="#modules" class="btn btn--ghost">{{ $copy['launch_secondary'] }}</a>
+                <span class="method-bold-badge"><strong>{{ $copy['method_badge'] }}</strong></span>
             </div>
             <p class="launcher-note small muted">{{ $copy['launch_note'] }}</p>
+        </div>
+    </section>
 
-            <div class="launcher-stats">
-                <div class="launcher-stat"><b>{{ count($modules) }}</b><span>{{ $copy['stats'][0] }}</span></div>
-                <div class="launcher-stat"><b>0</b><span>{{ $copy['stats'][1] }}</span></div>
-                <div class="launcher-stat"><b>0</b><span>{{ $copy['stats'][2] }}</span></div>
-                <div class="launcher-stat"><b>Off</b><span>{{ $copy['stats'][3] }}</span></div>
+    {{-- 2. THREE APP SURFACES & THREE DISPLAY LOOKS --}}
+    <section class="section section--tight" id="app-looks" aria-labelledby="app-looks-heading">
+        <div class="shell">
+            <div class="section-head">
+                <p class="kicker">{{ $copy['looks_kicker'] }}</p>
+                <h2 id="app-looks-heading">{{ $copy['looks_heading'] }}</h2>
             </div>
 
+            <div class="looks-grid">
+                @foreach ($copy['looks'] as $look)
+                    <figure class="card look-card {{ $look['class'] }}">
+                        <div class="look-head">
+                            <span class="look-surface">{{ $look['surface'] }}</span>
+                            <span class="badge">{{ $look['theme'] }}</span>
+                        </div>
+                        <div class="look-frame">
+                            <picture>
+                                <source srcset="{{ asset_v($look['webp']) }}" type="image/webp">
+                                <img src="{{ asset_v($look['png']) }}" width="{{ $look['width'] }}" height="{{ $look['height'] }}" alt="{{ $look['alt'] }}" loading="eager">
+                            </picture>
+                        </div>
+                        <figcaption>{{ $look['caption'] }}</figcaption>
+                    </figure>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. FOUR-WAY MATRIX: EXPERT ADVICE · COACHING · UPSKILLING · CAREER PIVOT --}}
+    <section class="section section--tight" id="four-way-matrix">
+        <div class="shell">
             <p class="launcher-paths-label">{{ $copy['paths_label'] }}</p>
             <ul class="launcher-paths">
                 @foreach ($copy['paths'] as $path)
@@ -67,42 +94,18 @@
         </div>
     </section>
 
+    {{-- 4. CONCISE WHAT IS EMPLOSTART EXPLAINER --}}
     <section class="section section--tight launcher-overview" id="what-is-emplostart" aria-labelledby="what-is-emplostart-heading">
         <div class="shell">
-            <div class="launcher-overview-grid">
-                <div class="launcher-explainer">
-                    <p class="kicker">{{ $copy['explainer']['kicker'] }}</p>
-                    <h2 id="what-is-emplostart-heading">{{ $copy['explainer']['heading'] }}</h2>
-                    <p class="lede">{{ $copy['explainer']['body'] }}</p>
-
-                    <ol class="launcher-explainer-list">
-                        @foreach ($copy['explainer']['points'] as $point)
-                            <li class="launcher-explainer-item">
-                                <span class="launcher-module-num">{{ $point['num'] }}</span>
-                                <div>
-                                    <h3>{{ $point['title'] }}</h3>
-                                    <p>{{ $point['text'] }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ol>
-                </div>
-
-                <div class="launcher-screens">
-                    @foreach ($copy['explainer']['screens'] as $index => $screen)
-                        <figure class="card launcher-screen-card {{ $index === 0 ? 'launcher-screen-card--primary' : '' }}">
-                            <picture>
-                                <source srcset="{{ asset($screen['webp']) }}" type="image/webp">
-                                <img src="{{ asset($screen['png']) }}" width="1280" height="800" alt="{{ $screen['alt'] }}" loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
-                            </picture>
-                            <figcaption>{{ $screen['caption'] }}</figcaption>
-                        </figure>
-                    @endforeach
-                </div>
+            <div class="launcher-explainer-compact">
+                <p class="kicker">{{ $copy['explainer']['kicker'] }}</p>
+                <h2 id="what-is-emplostart-heading">{{ $copy['explainer']['heading'] }}</h2>
+                <p class="lede">{{ $copy['explainer']['body'] }}</p>
             </div>
         </div>
     </section>
 
+    {{-- 5. DEFINE EACH FEATURE WITH "OPEN IN APP" + 6. 14-LETTER BREAKDOWN --}}
     <section class="section section--tight" id="modules">
         <div class="shell">
             <div class="section-head section-head--split">
@@ -113,7 +116,7 @@
                 <p class="lede">{{ $copy['modules_lede'] }}</p>
             </div>
 
-            <ol class="launcher-modules">
+            <ol class="launcher-modules launcher-modules--four">
                 @foreach ($modules as $module)
                     <li class="card launcher-module">
                         <span class="launcher-module-num">{{ $module['num'] }}</span>
@@ -129,7 +132,7 @@
         </div>
     </section>
 
-    <section class="section" id="prompt-letters" aria-labelledby="prompt-letters-heading">
+    <section class="section section--tight" id="prompt-letters" aria-labelledby="prompt-letters-heading">
         <div class="shell">
             <div class="section-head section-head--split">
                 <div>
@@ -166,31 +169,7 @@
         </div>
     </section>
 
-    <section class="section section--tight" id="intake" aria-labelledby="intake-heading">
-        <div class="shell">
-            <div class="section-head section-head--split">
-                <div>
-                    <p class="kicker">{{ $copy['intake_kicker'] }}</p>
-                    <h2 id="intake-heading">{{ $copy['intake_heading'] }}</h2>
-                </div>
-                <p class="lede">{{ $copy['intake_lede'] }}</p>
-            </div>
-
-            <ol class="launcher-lanes">
-                @foreach ($copy['intake_lanes'] as $index => $lane)
-                    <li class="launcher-lane">
-                        <span class="launcher-lane-num">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3>{{ $lane['title'] }}</h3>
-                        <p>{{ $lane['desc'] }}</p>
-                        <p class="launcher-lane-detail">{{ $lane['detail'] }}</p>
-                    </li>
-                @endforeach
-            </ol>
-
-            <p class="launcher-note small muted">{{ $copy['intake_note'] }}</p>
-        </div>
-    </section>
-
+    {{-- 7. DEFAULT NO-AI + LOCAL VS ACCOUNT CHOICE --}}
     <section class="section section--ice" id="runs-where">
         <div class="shell">
             <div class="section-head section-head--split">
@@ -225,6 +204,38 @@
         </div>
     </section>
 
+    {{-- 8. START WITH QUESTIONNAIRE OR ASK FOR A DEMO --}}
+    <section class="section section--tight" id="intake" aria-labelledby="intake-heading">
+        <div class="shell">
+            <div class="section-head section-head--split">
+                <div>
+                    <p class="kicker">{{ $copy['intake_kicker'] }}</p>
+                    <h2 id="intake-heading">{{ $copy['intake_heading'] }}</h2>
+                </div>
+                <p class="lede">{{ $copy['intake_lede'] }}</p>
+            </div>
+
+            <ol class="launcher-lanes launcher-lanes--two">
+                @foreach ($copy['intake_lanes'] as $index => $lane)
+                    <li class="launcher-lane">
+                        <span class="launcher-lane-num">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3>{{ $lane['title'] }}</h3>
+                        <p>{{ $lane['desc'] }}</p>
+                        <p class="launcher-lane-detail">{{ $lane['detail'] }}</p>
+                        <div class="launcher-lane-cta">
+                            @if (($lane['type'] ?? '') === 'demo')
+                                <a href="mailto:{{ config('emplowise.copy.contact.email') }}?subject={{ rawurlencode('EmploStart Demo Request') }}" class="btn btn--ghost">{{ $lane['cta'] }}</a>
+                            @else
+                                <a href="{{ $emplostartUrl }}" class="btn btn--primary" target="_blank" rel="noopener">{{ $lane['cta'] }}</a>
+                            @endif
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+
+    {{-- 9. HOW WE WORK ON SDGs --}}
     <section class="pledge-band" id="pledge" aria-labelledby="pledge-heading">
         <div class="shell">
             <p class="kicker">{{ $pledge['kicker'] }}</p>
@@ -239,11 +250,12 @@
         </div>
     </section>
 
+    {{-- 10. EMPLOSTART RESOURCES + FAQ CTA BAND (NO BOOK FREE AUDIT) --}}
     <section class="cta-band">
         <div class="shell cta-inner">
             <h2>{{ $copy['cta_band']['heading'] }}</h2>
             <div class="cta-actions">
-                <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
+                <a href="{{ $emplostartUrl }}" class="btn btn--teal" target="_blank" rel="noopener">{{ $copy['cta_band']['primary'] }}</a>
                 <a href="{{ route('faq') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
             </div>
         </div>
