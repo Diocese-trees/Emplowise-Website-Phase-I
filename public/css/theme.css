@@ -289,7 +289,7 @@ html[data-theme="dark"] .filter-btn.is-active {
 }
 
 html[data-theme="dark"] .input,
-html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field input:not([type="checkbox"]):not([type="radio"]),
 html[data-theme="dark"] .field select,
 html[data-theme="dark"] .field textarea,
 html[data-theme="dark"] textarea.input,
@@ -301,7 +301,7 @@ html[data-theme="dark"] .search-box input {
 }
 
 html[data-theme="dark"] .input::placeholder,
-html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field input:not([type="checkbox"]):not([type="radio"])::placeholder,
 html[data-theme="dark"] .field textarea::placeholder { color: #6f8299; }
 
 html[data-theme="dark"] .field label,
@@ -322,7 +322,7 @@ html[data-theme="dark"] input:-webkit-autofill:focus {
 
 html[data-theme="dark"] .search-box input:focus,
 html[data-theme="dark"] .input:focus,
-html[data-theme="dark"] .field input:focus,
+html[data-theme="dark"] .field input:not([type="checkbox"]):not([type="radio"]):focus,
 html[data-theme="dark"] .field select:focus,
 html[data-theme="dark"] .field textarea:focus {
     background: var(--d-surface-3);
