@@ -451,19 +451,22 @@
 .price-card--featured .price-amount { color: var(--white); }
 
 .price-tag {
-    position: absolute;
-    top: 1.1rem;
-    right: 1.1rem;
-    background: var(--grad-aqua);
-    color: var(--navy);
+    align-self: flex-start;
+    margin-bottom: 0.75rem;
+    background: var(--emerald-forest);
+    color: var(--white);
     font-family: var(--font-mono);
     font-size: 0.6rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 0.35rem 0.75rem;
+    padding: 0.3rem 0.65rem;
     border-radius: var(--radius-pill);
-    box-shadow: 0 8px 20px -8px rgba(34, 211, 238, 0.8);
+}
+
+.price-card--featured .price-tag {
+    background: var(--emerald-signal);
+    color: var(--white);
 }
 
 .price-name {
@@ -556,6 +559,8 @@
 }
 
 .price-card--featured .price-list li { color: var(--text-on-dark); }
+.price-card--featured .price-list li strong { color: var(--white); }
+.price-card--featured .price-capacity { color: var(--white); border-color: rgba(237, 245, 241, 0.28); }
 .price-card--featured .price-list li::before { background: rgba(94, 234, 212, 0.14); border-color: rgba(94, 234, 212, 0.45); }
 .price-card--featured .price-list li::after { border-color: var(--aqua); }
 
