@@ -79,7 +79,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .app-splash { display: none !important; }
+    body:not(.page-home) .app-splash { display: none !important; }
+    body.page-home .app-splash-bar::after { animation: none; transform: scaleX(1); }
     .page-loader { transition: none; }
 }
 
