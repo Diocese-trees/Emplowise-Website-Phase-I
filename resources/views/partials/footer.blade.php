@@ -6,6 +6,7 @@
                     <img src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="150" height="32" loading="lazy" decoding="async">
                 </picture>
                 <p class="footer-note">{{ $ui['footer_note'] }}</p>
+                <p class="footer-data-promise">{{ $ui['data_promise'] ?? 'Emplowise does not collect data.' }}</p>
             </div>
 
             <nav class="footer-col" aria-label="{{ $ui['footer_company_title'] }}">

@@ -11,32 +11,41 @@
     function stored() {
         try {
             var value = window.localStorage.getItem(KEY);
-            return value === 'dark' || value === 'light' ? value : null;
+            return value === 'amoled' || value === 'dark' || value === 'light' ? value : null;
         } catch (error) {
             return null;
         }
     }
 
     function current() {
-        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        if (root.getAttribute('data-theme') !== 'dark') return 'light';
+        return root.getAttribute('data-amoled') === '1' ? 'amoled' : 'dark';
+    }
+
+    function nextTheme(theme) {
+        if (theme === 'light') return 'amoled';
+        if (theme === 'amoled') return 'dark';
+        return 'light';
     }
 
     function paintMeta(theme) {
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#050F26' : '#081B3E');
+        if (!meta) return;
+        meta.setAttribute('content', theme === 'amoled' ? '#000000' : (theme === 'dark' ? '#090E0C' : '#065F46'));
     }
 
     function sync(theme) {
-        var dark = theme === 'dark';
+        var isDarkOrAmoled = theme === 'dark' || theme === 'amoled';
+        var target = nextTheme(theme);
 
         document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-            button.setAttribute('aria-pressed', dark ? 'true' : 'false');
-            button.setAttribute(
-                'aria-label',
-                button.getAttribute(dark ? 'data-label-light' : 'data-label-dark') || ''
-            );
+            button.setAttribute('aria-pressed', isDarkOrAmoled ? 'true' : 'false');
+            button.setAttribute('data-theme-current', theme);
+            var nextLabel = button.getAttribute('data-label-' + target) || '';
+            button.setAttribute('aria-label', nextLabel);
+            if (nextLabel) button.setAttribute('title', nextLabel);
 
-            var text = button.getAttribute(dark ? 'data-text-light' : 'data-text-dark');
+            var text = button.getAttribute('data-text-' + target);
             if (text) {
                 var label = button.querySelector('[data-theme-text]');
                 if (label) label.textContent = text;
@@ -45,10 +54,15 @@
     }
 
     function apply(theme, persist) {
-        if (theme === 'dark') {
+        if (theme === 'amoled') {
             root.setAttribute('data-theme', 'dark');
+            root.setAttribute('data-amoled', '1');
+        } else if (theme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            root.removeAttribute('data-amoled');
         } else {
             root.removeAttribute('data-theme');
+            root.removeAttribute('data-amoled');
         }
 
         paintMeta(theme);
@@ -70,7 +84,7 @@
         var button = event.target.closest('[data-theme-toggle]');
         if (!button) return;
         event.preventDefault();
-        apply(current() === 'dark' ? 'light' : 'dark', true);
+        apply(nextTheme(current()), true);
     });
 
     // Follow the OS setting only while the visitor has not chosen explicitly.

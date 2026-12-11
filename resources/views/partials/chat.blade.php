@@ -37,8 +37,8 @@
         <p class="chat-note">{{ $chat['note'] }}</p>
     </section>
 
-    <button type="button" class="chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="chat-panel">
+    <button type="button" class="chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="chat-panel" aria-label="{{ $chat['launcher'] }}" title="{{ $chat['launcher'] }}">
         <span class="dot" aria-hidden="true"></span>
-        {{ $chat['launcher'] }}
+        <span>{{ $chat['launcher'] }}</span>
     </button>
 </div>

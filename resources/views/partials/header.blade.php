@@ -58,18 +58,21 @@
             </a>
 
             <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false"
+                    data-label-amoled="{{ $ui['theme_toggle_amoled'] ?? 'Switch to AMOLED black theme' }}"
                     data-label-dark="{{ $ui['theme_toggle_dark'] }}"
                     data-label-light="{{ $ui['theme_toggle_light'] }}"
+                    data-text-amoled="{{ $ui['theme_footer_amoled'] ?? 'AMOLED mode' }}"
                     data-text-dark="{{ $ui['theme_footer_dark'] }}"
                     data-text-light="{{ $ui['theme_footer_light'] }}">
                 <x-icon name="moon" class="theme-glyph icon-moon" :size="17" />
                 <x-icon name="sun" class="theme-glyph icon-sun" :size="17" />
-                <span data-theme-text>{{ $ui['theme_footer_dark'] }}</span>
+                <span data-theme-text>{{ $ui['theme_footer_amoled'] ?? 'AMOLED mode' }}</span>
             </button>
         </nav>
 
         <div class="header-actions">
             <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"
+                    data-label-amoled="{{ $ui['theme_toggle_amoled'] ?? 'Switch to AMOLED black theme' }}"
                     data-label-dark="{{ $ui['theme_toggle_dark'] }}"
                     data-label-light="{{ $ui['theme_toggle_light'] }}">
                 <span class="theme-glyph icon-moon"><x-icon name="moon" :size="18" /></span>

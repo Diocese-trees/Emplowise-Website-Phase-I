@@ -1,12 +1,14 @@
 :root {
     /* ------------------------------------------------------------------
-       Core brand. Emplowise Brand Kit 2026 (12 editorial swatches).
+       Core brand. Emplowise 2026: White, Forest Emerald & Deep Charcoal.
+       (Zero cobalt/navy blue — dark ink/surfaces stay obsidian-charcoal
+       so Forest Emerald & Signal Emerald stay crisp.)
     ------------------------------------------------------------------- */
-    --navy: #081b3e;
-    --navy-900: #050f26;
-    --navy-800: #0b2450;
-    --navy-700: #123061;
-    --navy-600: #1b3f7a;
+    --navy: #0f1916;
+    --navy-900: #070d0b;
+    --navy-800: #162420;
+    --navy-700: #1d2f2a;
+    --navy-600: #253b35;
     --emerald-forest: #065f46;
     --emerald-signal: #047857;
     --sage-mist: #edf5f1;
@@ -14,15 +16,15 @@
     --teal-deep: #065f46;
     --teal-ink: #065f46;
     --teal-600: #047857;
-    --aqua: #edf5f1;
-    --ice: #f2efe9;
-    --offwhite: #faf9f6;
+    --aqua: #a7f3d0;
+    --ice: #f2f5f3;
+    --offwhite: #fafaf8;
     --white: #ffffff;
 
-    /* Editorial semantic accents (no neon/cyan/violet drift) */
+    /* Editorial semantic accents (strictly emerald-first, zero blue/violet) */
     --cyan: #047857;
     --cyan-deep: #065f46;
-    --indigo: #081b3e;
+    --indigo: #065f46;
     --violet: #065f46;
     --magenta: #047857;
     --amber: #92400e;
@@ -33,45 +35,45 @@
     --success: #047857;
     --warning: #92400e;
     --danger: #991b1b;
-    --info: #081b3e;
+    --info: #065f46;
 
-    /* Neutrals: warm paper grounds and charcoal ink */
-    --slate: #1c2434;
-    --slate-700: #1c2434;
-    --slate-600: #525b6c;
-    --slate-500: #525b6c;
-    --slate-400: #64748b;
-    --slate-300: #cbd5e1;
-    --line: #e2dfd7;
-    --line-strong: #cfc9bc;
-    --sand: #f2efe9;
-    --sand-line: #e2dfd7;
+    /* Neutrals: warm paper grounds and neutral charcoal ink */
+    --slate: #1b2220;
+    --slate-700: #1b2220;
+    --slate-600: #4c5753;
+    --slate-500: #55615c;
+    --slate-400: #6b7772;
+    --slate-300: #cfd6d3;
+    --line: #dfe4e1;
+    --line-strong: #c8d0cc;
+    --sand: #f2f4f2;
+    --sand-line: #dfe4e1;
 
-    /* Surfaces: Warm Alabaster canvas with Gallery White cards */
+    /* Surfaces: Warm Paper White with Gallery White cards */
     --surface: #ffffff;
-    --surface-2: #f2efe9;
-    --surface-3: #e8e4da;
+    --surface-2: #f2f5f3;
+    --surface-3: #e7ece9;
     /* Semantic surface ladder: canvas < card < elevated. */
-    --surface-canvas: #faf9f6;
+    --surface-canvas: #fafaf8;
     --surface-card: #ffffff;
     --surface-elevated: #ffffff;
-    --border-subtle: #e2dfd7;
-    --ink-primary: #081b3e;
-    --ink-muted: #525b6c;
-    --overlay: rgba(8, 27, 62, 0.55);
-    --scrim: rgba(5, 15, 38, 0.72);
-    --glass: rgba(250, 249, 246, 0.92);
-    --glass-dark: rgba(8, 27, 62, 0.85);
-    --hairline-dark: rgba(226, 223, 215, 0.18);
+    --border-subtle: #dfe4e1;
+    --ink-primary: #0f1916;
+    --ink-muted: #4c5753;
+    --overlay: rgba(7, 13, 11, 0.58);
+    --scrim: rgba(7, 13, 11, 0.78);
+    --glass: rgba(250, 250, 248, 0.92);
+    --glass-dark: rgba(11, 19, 16, 0.88);
+    --hairline-dark: rgba(167, 243, 208, 0.16);
     --text-on-dark: #edf5f1;
-    --text-on-dark-soft: #cbd5e1;
+    --text-on-dark-soft: #cbd5d1;
 
-    /* Flat 2026 surfaces (no multi-stop gradients) */
+    /* Flat 2026 surfaces */
     --grad-brand: #065f46;
     --grad-teal: #065f46;
     --grad-aqua: #047857;
     --grad-student: #047857;
-    --grad-navy: #081b3e;
+    --grad-navy: #0c1512;
     --grad-amber: #92400e;
     --grad-sheen: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
     --grad-hairline: #e2dfd7;
@@ -122,13 +124,13 @@
     --radius-pill: 999px;
 
     /* Elevation */
-    --shadow-xs: 0 1px 2px rgba(8, 27, 62, 0.06), 0 2px 8px rgba(8, 27, 62, 0.04);
-    --shadow-sm: 0 2px 6px rgba(8, 27, 62, 0.05), 0 10px 24px -12px rgba(8, 27, 62, 0.16);
-    --shadow-md: 0 4px 12px rgba(8, 27, 62, 0.06), 0 22px 48px -22px rgba(8, 27, 62, 0.26);
-    --shadow-lg: 0 8px 20px rgba(8, 27, 62, 0.08), 0 40px 80px -32px rgba(8, 27, 62, 0.34);
-    --shadow-teal: 0 10px 30px -10px rgba(13, 148, 136, 0.55);
-    --shadow-navy: 0 18px 44px -18px rgba(8, 27, 62, 0.6);
-    --glow-aqua: 0 0 0 1px rgba(94, 234, 212, 0.28), 0 18px 60px -24px rgba(34, 211, 238, 0.55);
+    --shadow-xs: 0 1px 2px rgba(7, 13, 11, 0.06), 0 2px 8px rgba(7, 13, 11, 0.04);
+    --shadow-sm: 0 2px 6px rgba(7, 13, 11, 0.05), 0 10px 24px -12px rgba(7, 13, 11, 0.14);
+    --shadow-md: 0 4px 12px rgba(7, 13, 11, 0.06), 0 22px 48px -22px rgba(7, 13, 11, 0.22);
+    --shadow-lg: 0 8px 20px rgba(7, 13, 11, 0.08), 0 40px 80px -32px rgba(7, 13, 11, 0.30);
+    --shadow-teal: 0 10px 30px -10px rgba(4, 120, 87, 0.45);
+    --shadow-navy: 0 18px 44px -18px rgba(7, 13, 11, 0.58);
+    --glow-aqua: 0 0 0 1px rgba(16, 185, 129, 0.28), 0 18px 60px -24px rgba(4, 120, 87, 0.45);
 
     /* Motion */
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);

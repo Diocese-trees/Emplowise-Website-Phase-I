@@ -4,6 +4,13 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Compact Ask Emplowise button, navy-free Emerald design language, AMOLED theme & zero-data-collection line (2026-12-11)
+
+- **Compact `Ask Emplowise` launcher (`public/css/chat.css`, `resources/views/partials/chat.blade.php`)**: Reduced desktop launcher height from `38px` to a compact `30px` emerald pill (`34px` on mobile) with tighter corner spacing and forest-obsidian chat header contrast.
+- **Design language cleanup & navy removal (`public/css/tokens.css`, `layout.css`, `pages.css`, `theme.css`)**: Replaced cobalt/navy blue (`#081b3e`, `#050f26`, `#0a1a33`) and cyan/purple washes across cards, hero panels, dark bands, footer, and featured pricing tiers with Forest Charcoal / Obsidian (`#0f1916` / `#090e0c`) so Green + White harmonize without blue clashes, and fixed dark-mode pricing `.price-capacity` contrast.
+- **True `#000000` AMOLED theme (`theme.css`, `theme.js`, `ThemeBootstrap.php`, `header.blade.php`)**: Added pitch-black AMOLED mode (`#000000` background, `#040806` hairline cards, `#34d399` emerald accents) on 1-click cycle (`Light -> AMOLED -> Obsidian Dark -> Light`) with zero FOUC and updated CSP hash.
+- **Zero-data-collection notice (`config/emplowise.php`, `footer.blade.php`)**: Added `"Emplowise does not collect data."` prominently in the site-wide footer, consent dialog, and chat footer note.
+
 ## Service stack clarity, interactive cost calculator, case studies & pricing feature lists (2026-12-11)
 
 - **Clear 4-layer Service Stack + Cost Calculation -> Case Studies -> Book a Call flow (`what-we-do.blade.php`, `public/js/services.js`, `config/emplowise.php`)**: Added a 4-layer Service Stack overview at the top of `/what-we-do` leading into an interactive `#cost-calculation` PKR estimator, verified `#case-studies` benchmarks, and a prominent `Book a call` CTA (`route('contact')`).
