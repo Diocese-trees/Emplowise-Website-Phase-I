@@ -3979,8 +3979,42 @@ body.page-ai { background: var(--surface-canvas); }
     color: var(--slate-600);
 }
 
-.home-scope-list {
+.home-scope-list,
+.home-cases-ledger {
     border-bottom: 1px solid var(--border-subtle);
+}
+
+/* === CONTACT ANCHOR BAR, SLIM TAPER & ALTERNATING BOX COLOR BREAKS === */
+.contact-anchor-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--s-4);
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-anchor-bar .chip {
+    font-weight: 600;
+}
+
+.service-stack-grid > :nth-child(even),
+.case-study-grid > :nth-child(even),
+.method-grid > :nth-child(even),
+.pricing-logic-grid > :nth-child(even),
+.etymology-grid > :nth-child(even),
+.grid-2 > .card:nth-child(even),
+.grid-3 > .card:nth-child(even),
+.contact-grid > .contact-card:nth-child(even),
+.auto-list > .auto-item:nth-child(even),
+.calc-grid > .calc-output,
+.price-card--custom {
+    background: var(--sage-mist);
+    border-color: rgba(4, 120, 87, 0.22);
+}
+
+.cta-band {
+    padding: clamp(1.85rem, 3vw, 2.5rem) 0;
 }
 
 .home-scope-row {

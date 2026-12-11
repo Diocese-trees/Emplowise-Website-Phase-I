@@ -11,14 +11,21 @@
 html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
-    scrollbar-color: var(--teal) rgba(8, 27, 62, 0.08);
+    scroll-behavior: auto;
+    scrollbar-color: var(--teal) rgba(7, 13, 11, 0.14);
     scrollbar-width: thin;
     /* Reserve the gutter so opening a drawer never shifts the page sideways. */
     scrollbar-gutter: stable;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+[id] {
+    scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+@media (min-width: 1200px) {
+    [id] {
+        scroll-margin-top: 1.5rem;
+    }
 }
 
 /* Overlay lock: keeps scroll position, drops the scrollbar, no page jump. */

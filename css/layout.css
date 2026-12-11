@@ -350,7 +350,7 @@
     position: relative;
     background: var(--grad-navy);
     color: var(--text-on-dark-soft);
-    padding: clamp(2.2rem, 4vw, 3rem) 0 clamp(1.1rem, 2vw, 1.5rem);
+    padding: clamp(1.35rem, 2.5vw, 1.85rem) 0 clamp(0.85rem, 1.5vw, 1.1rem);
     overflow: hidden;
     isolation: isolate;
 }
