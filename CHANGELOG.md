@@ -4,6 +4,11 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Complete living document suite in DOCX, PDF, PPTX & ZIP across Website and Emplowise-Docs repos (2026-12-11)
+
+- **Automated document & PDF pipeline (`tools/brand-kit/build-all-docs.py`)**: Added PyMuPDF vector HTML-to-PDF and 16:9 slide PDF rendering alongside DOCX/PPTX generation so all living deliverables regenerate from Markdown in one command.
+- **Structured `documents/` folder (`documents/docx/`, `documents/pdf/`, `documents/pptx/`, `documents/Emplowise-All-Documents-2026.zip`, `documents/README.md`)**: Published all 18 Emplowise Brand, Corporate, Deck, Architecture, and Hosting documents in both DOCX and PDF formats (plus the 7-slide PPTX), synchronized to `Diocese-trees/Emplowise-Docs` as well.
+
 ## EmploBot v2: Query-first processor, tiny buttons, inline prose links & QA suite (2026-12-11)
 
 - **Query-first UI & tiny controls (`resources/views/partials/chat.blade.php`, `public/css/chat.css`, `public/css/theme.css`, `config/emplowise.php`)**: Removed dual `.chat-quick` chip bars, condensed opening copy, shrank controls and prompt chips to `21–22px` height, eliminated `.msg-site-link` bordered pills, and styled plain underlined inline links (`.chat-inline-link`) + live `"Processing query…"` state.
