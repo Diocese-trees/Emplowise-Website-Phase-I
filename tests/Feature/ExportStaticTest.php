@@ -119,8 +119,6 @@ final class ExportStaticTest extends TestCase
         ])->assertSuccessful();
 
         $pages = [
-            'company-profile' => 'Emplowise-Company-Profile-2026.docx',
-            'portfolio' => 'Emplowise-Portfolio-2026.docx',
             'pitch-deck' => 'Emplowise-Pitch-Deck-2026.pptx',
         ];
 

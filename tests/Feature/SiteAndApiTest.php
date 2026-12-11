@@ -400,7 +400,7 @@ final class SiteAndApiTest extends TestCase
         $this->assertStringContainsString('<h2>'.e(config('emplowise.seo.what-we-are-building.h2')).'</h2>', $html);
 
         foreach ($copy['modules'] as $module) {
-            $this->assertStringContainsString($module['name'], $html);
+            $this->assertStringContainsString(e($module['name']), $html);
             $this->assertStringContainsString(e($module['body']), $html);
         }
     }
