@@ -978,3 +978,43 @@ html[data-theme="dark"][data-amoled="1"] .section--navy::after,
 html[data-theme="dark"][data-amoled="1"] .site-footer::after {
     opacity: 0.28;
 }
+
+html[data-theme="dark"] .hero-mvp-title,
+html[data-theme="dark"] .hero-mvp-row dt strong,
+html[data-theme="dark"] .home-scope-body strong {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .hero-mvp-badge,
+html[data-theme="dark"] .hero-mvp-row dt span,
+html[data-theme="dark"] .home-finding-callout span,
+html[data-theme="dark"] .home-case-meta span,
+html[data-theme="dark"] .home-case-row p,
+html[data-theme="dark"] .home-scope-body span,
+html[data-theme="dark"] .home-build-strip p {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .hero-mvp-kicker,
+html[data-theme="dark"] .hero-mvp-row dd,
+html[data-theme="dark"] .home-finding-stat,
+html[data-theme="dark"] .home-case-meta strong,
+html[data-theme="dark"] .home-scope-num,
+html[data-theme="dark"] .home-scope-link,
+html[data-theme="dark"] .home-build-kicker {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .hero-mvp,
+html[data-theme="dark"] .home-build-strip {
+    border-top-color: var(--d-accent);
+}
+
+html[data-theme="dark"] .hero-mvp-row,
+html[data-theme="dark"] .home-finding-callout,
+html[data-theme="dark"] .home-cases-ledger,
+html[data-theme="dark"] .home-case-row,
+html[data-theme="dark"] .home-scope-list,
+html[data-theme="dark"] .home-scope-row {
+    border-color: var(--d-line);
+}
