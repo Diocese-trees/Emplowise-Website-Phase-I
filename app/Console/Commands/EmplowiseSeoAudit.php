@@ -197,8 +197,8 @@ final class EmplowiseSeoAudit extends Command
         if (count($services) !== 14) {
             $problems[] = 'services should count 14';
         }
-        if (count($pillars) !== 3) {
-            $problems[] = 'pillars should count 3';
+        if (count($pillars) !== 4) {
+            $problems[] = 'pillars should count 4';
         }
         if (implode(',', array_column($method, 'name')) !== 'Assess,Identify,Improve,Review') {
             $problems[] = 'methodology should run Assess, Identify, Improve, Review';
