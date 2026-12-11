@@ -245,6 +245,7 @@
 <script src="{{ asset_v('js/theme.js') }}" defer></script>
 <script src="{{ asset_v('js/app.js') }}" defer></script>
 <script src="{{ asset_v('js/consent.js') }}" defer></script>
+<script src="{{ asset_v('js/bot-dataset.js') }}" defer></script>
 <script src="{{ asset_v('js/chat.js') }}" defer></script>
 <script src="{{ asset_v('build/motion.js') }}" defer></script>
 @stack('scripts')

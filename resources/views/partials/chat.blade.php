@@ -23,7 +23,9 @@
 
         <div class="chat-quick" id="chat-quick">
             @foreach ($chat['quick'] as $chip)
-                <button type="button" class="quick-chip" data-q="{{ $chip['query'] }}">{{ $chip['label'] }}</button>
+                <button type="button" class="quick-chip"
+                        @if (! empty($chip['node_id'])) data-node-id="{{ $chip['node_id'] }}" @endif
+                        data-q="{{ $chip['query'] }}">{{ $chip['label'] }}</button>
             @endforeach
         </div>
 

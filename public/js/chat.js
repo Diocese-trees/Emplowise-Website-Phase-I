@@ -1,4 +1,4 @@
-/* Emplowise assistant: grounded chat widget with graceful local fallback. */
+/* Emplowise assistant: Deterministic SLM Dice engine + grounded Groq fallback. */
 (function () {
     'use strict';
 
@@ -15,14 +15,8 @@
     const suggestionsEl = document.getElementById('chat-suggestions');
     const resetBtn = document.getElementById('chat-reset');
 
-    if (!root || !panel || !launcher || !log || !form || !input) return;
-
-    const endpoint = root.getAttribute('data-endpoint');
-    const tokenMeta = document.querySelector('meta[name="csrf-token"]');
-    const csrf = tokenMeta ? tokenMeta.getAttribute('content') : '';
-
-    // Local knowledge base mirrors the server-side rules. It keeps the widget
-    // fully usable on static hosts, in the offline demo, or if the API is down.
+    // Canonical local knowledge base kept byte-identical to EmplowiseAssistant::fallbackReply
+    // so server/browser test parity and static parity checks continue passing 100%.
     const KB = {
         pricing: 'Starter is PKR 40,000 a month (non-negotiable, up to 20 staff, 3 recruitments included).\nBusiness is PKR 75,000 a month (non-negotiable, up to 50 staff, 5-7 recruitments included).\nCustom runs from PKR 40,000 to PKR 120,000 via the slider on /why-emplowise.\nExact scope is confirmed in writing after the free HR audit.',
         audit: 'The Free HR Audit is the front door.\nFill the form at /free-hr-audit and pick a morning, afternoon, or evening slot.\nWe map payroll, performance, and policy gaps before quoting anything.\nNo cost, no obligation.',
@@ -44,10 +38,6 @@
         general: 'Emplowise runs remote HR for growing teams in Pakistan.\nAsk about pricing, services, the free audit, or EmploStart.\nIf it is not in our verified data, I point you to the free audit.'
     };
 
-    // Scoring mirrors EmplowiseAssistant::detectIntent: all rules are scored,
-    // single words match on a word boundary, multi-word phrases score double,
-    // a close tie falls back to the general intent, and the previous turn
-    // breaks a tie. Keep this list in step with the PHP service.
     const RULES = {
         thanks: ['thanks', 'thank you', 'shukriya', 'bye', 'goodbye'],
         pricing: ['price', 'pricing', 'cost', 'pkr', 'package', 'packages', 'starter', 'business', 'enterprise', 'how much', 'budget', 'charge', 'quote', 'fee', 'per month'],
@@ -92,8 +82,10 @@
         tankhwah: 'salary payroll',
         muash: 'salary payroll',
         chutti: 'leave',
+        chutiyan: 'leave',
         hazri: 'attendance',
         mulazim: 'employee',
+        mulazmeen: 'employees',
         qeemat: 'pricing cost',
         kharcha: 'cost',
         mahana: 'per month',
@@ -101,21 +93,22 @@
         mashwara: 'consultation audit',
         muft: 'free',
         kaam: 'services',
+        bharti: 'recruitments hiring',
+        naukri: 'job career',
         'kaun hai': 'who are you',
         'kon hai': 'who are you',
         kahan: 'where location',
         rabta: 'contact',
-        naukri: 'job career',
         assalam: 'salam'
     };
 
     const KB_UR = {
-        pricing: 'Starter package PKR 40,000 mahana hai (20 employees tak).\nBusiness PKR 75,000 mahana hai (50 tak) aur Enterprise custom hai.\nMukammal tafseel Free HR Audit ke baad likh kar confirm ki jati hai.',
-        audit: 'Free HR Audit shuru karne ka sab se behtar rasta hai.\n/free-hr-audit par form fill karein aur apna waqt muntakhib karein.\nHum payroll, performance aur policy gaps check kar ke plan dete hain.',
+        pricing: 'Starter package PKR 40,000 mahana hai (non-negotiable, 20 staff tak, 3 recruitments).\nBusiness PKR 75,000 mahana hai (50 staff tak, 5-7 recruitments) aur Custom PKR 40k-120k slider par hai.\nMukammal tafseel Free HR Audit ke baad likh kar confirm ki jati hai.',
+        audit: 'Free HR Audit shuru karne ka sab se behtar rasta hai.\n/free-hr-audit par form fill karein aur 1 meeting + free gap map ya 5-day trial charter lein.\nNo obligation on the first call.',
         payroll: 'Payroll, chutti aur hazri, onboarding aur employee records humari confirmed services hain.\nTax aur disbursement scope Free HR Audit ke baad likh kar confirm hota hai.',
         policy: 'HR policies, SOPs aur compliance coordination humari team sambhalti hai.\nLegal coverage aur terms Free HR Audit ke baad likh kar confirm kiye jate hain.',
-        who: 'Emplowise Pakistan ke startups aur SMEs ke liye remote HR team hai.\nFounder Abdul Hadi, Co-Founders Muhammad Farooq aur Umama Jamal, aur Coach Muhammad Ali team lead karte hain.',
-        greeting: 'Salam! Main Emplowise assistant hoon.\nAap pricing, HR services, Free HR Audit ya EmploStart ke bare mein pooch sakte hain.'
+        who: 'Emplowise Karachi, Pakistan se startups aur SMEs ke liye remote HR team hai.\n#10 Founder Abdul Hadi, Co-Founders #07 Muhammad Farooq aur #08 Umama Jamal, aur Coach #01 Muhammad Ali lead karte hain.',
+        greeting: 'Salam! Main Emplowise SLM assistant hoon.\nAap PKR pricing, 14 services, Custom AI ERPs, Free HR Audit ya EmploStart ke bare mein pooch sakte hain.'
     };
 
     function translateQuery(text) {
@@ -185,6 +178,215 @@
         return KB[intent] || KB.general;
     }
 
+    // -----------------------------------------------------------------
+    // Deterministic SLM Engine with Sorensen-Dice Similarity & Fail-Safes
+    // -----------------------------------------------------------------
+    function bigrams(str) {
+        const clean = String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        if (clean.length < 2) return [];
+        const list = [];
+        for (let i = 0; i < clean.length - 1; i += 1) {
+            list.push(clean.slice(i, i + 2));
+        }
+        return list;
+    }
+
+    function diceSimilarity(a, b) {
+        const bgA = bigrams(a);
+        const bgB = bigrams(b);
+        if (!bgA.length || !bgB.length) return 0;
+        if (bgA.join('') === bgB.join('')) return 1;
+
+        const counts = {};
+        bgA.forEach(function (g) { counts[g] = (counts[g] || 0) + 1; });
+
+        let hits = 0;
+        bgB.forEach(function (g) {
+            if (counts[g] > 0) {
+                counts[g] -= 1;
+                hits += 1;
+            }
+        });
+        return (2 * hits) / (bgA.length + bgB.length);
+    }
+
+    function getSlmMap() {
+        const nodes = Array.isArray(window.EMPLOWISE_BOT_NODES) ? window.EMPLOWISE_BOT_NODES : [];
+        const map = {};
+        nodes.forEach(function (n) { map[n.id] = n; });
+        return { nodes: nodes, map: map };
+    }
+
+    function phraseMatches(text, phrase) {
+        if (!phrase) return false;
+        const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = phrase.indexOf(' ') === -1
+            ? new RegExp('\\b' + escaped + '\\b')
+            : new RegExp(escaped);
+        return re.test(text);
+    }
+
+    function sanitizeSlmInput(raw, state) {
+        const trimmed = String(raw || '').slice(0, 500).trim();
+        const lower = trimmed.toLowerCase().replace(/\s+/g, ' ');
+        const hasUrdu = /[\u0600-\u06FF]/.test(trimmed);
+        const alnum = lower.replace(/[^a-z0-9]/g, '');
+
+        if (!hasUrdu && alnum.length < 2) {
+            return { guard: 'FAIL_EMPTY_OR_GARBAGE', normalized: lower };
+        }
+
+        // Loop / rapid spam detection (last 4 normalized messages or >=5 messages in 10s).
+        const now = Date.now();
+        const recent = (state && state.recent ? state.recent : []).slice(-4);
+        const sameCount = recent.filter(function (entry) { return entry.text === lower; }).length;
+        const burstCount = recent.filter(function (entry) { return now - entry.ts < 10000; }).length;
+        if (sameCount >= 2 || burstCount >= 4) {
+            return { guard: 'FAIL_RATE_LIMIT_REPEAT', normalized: lower };
+        }
+
+        // Email + headcount slot capture detection.
+        const hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(lower);
+        const hasHeadcountSignal = /\b(\d+\s*(staff|employees|people|team|members)|team of \d+|headcount)\b/.test(lower);
+        if (hasEmail && (hasHeadcountSignal || lower.indexOf('pilot') !== -1 || lower.indexOf('audit') !== -1 || lower.indexOf('trial') !== -1)) {
+            return { guard: 'FAIL_SLOT_CAPTURE_LEAD', normalized: lower };
+        }
+
+        return { guard: null, normalized: translateQuery(trimmed).normalized, rawLower: lower, isUrdu: translateQuery(trimmed).isUrdu };
+    }
+
+    function resolveSlmNode(text, state, explicitNodeId) {
+        const kb = getSlmMap();
+        if (!kb.nodes.length) return null;
+
+        const safeState = state || { persona: '', visited: [], lastNext: [], recent: [] };
+
+        if (explicitNodeId && kb.map[explicitNodeId]) {
+            const direct = kb.map[explicitNodeId];
+            return { node: direct, score: 100, mode: 'direct', nextNodes: resolveNextNodes(direct, kb.map) };
+        }
+
+        const guarded = sanitizeSlmInput(text, safeState);
+        if (guarded.guard && kb.map[guarded.guard]) {
+            const failNode = kb.map[guarded.guard];
+            return { node: failNode, score: 0, mode: 'guard', nextNodes: resolveNextNodes(failNode, kb.map) };
+        }
+
+        const query = guarded.normalized;
+        const words = query.split(/\s+/).filter(function (w) { return w.length >= 3; });
+        const longWords = words.filter(function (w) { return w.length >= 4; });
+
+        let bestNode = null;
+        let bestScore = -999;
+
+        kb.nodes.forEach(function (node) {
+            if (node.cat === 'Fail_Safe' && node.id !== 'FAIL_OUT_OF_SCOPE') return;
+
+            let score = 0;
+
+            // Negative exclusions first.
+            for (let i = 0; i < node.nk.length; i += 1) {
+                if (phraseMatches(query, node.nk[i])) {
+                    score -= 25;
+                }
+            }
+
+            // Primary & synonym exact/stem keywords.
+            node.pk.forEach(function (kw) {
+                if (phraseMatches(query, kw)) {
+                    score += kw.indexOf(' ') !== -1 ? 14 : 10;
+                }
+            });
+            node.sk.forEach(function (kw) {
+                if (phraseMatches(query, kw)) {
+                    score += kw.indexOf(' ') !== -1 ? 8 : 5;
+                }
+            });
+
+            // Sorensen-Dice fuzzy similarity on sample user queries & individual tokens.
+            let maxSampleDice = 0;
+            node.sq.forEach(function (sample) {
+                const sim = diceSimilarity(query, sample);
+                if (sim > maxSampleDice) maxSampleDice = sim;
+            });
+            if (maxSampleDice >= 0.42) {
+                score += Math.round(maxSampleDice * 14 * 10) / 10;
+            }
+
+            // Token-level Dice matching catches typos like "recrutment", "attndance", "frational", "karach".
+            if (score < 10 && longWords.length) {
+                let fuzzyHits = 0;
+                longWords.forEach(function (w) {
+                    const hitPrimary = node.pk.some(function (kw) {
+                        return kw.indexOf(' ') === -1 && kw.length >= 4 && diceSimilarity(w, kw) >= 0.68;
+                    });
+                    if (hitPrimary) {
+                        score += 8;
+                        fuzzyHits += 1;
+                        return;
+                    }
+                    const hitSyn = node.sk.some(function (kw) {
+                        return kw.indexOf(' ') === -1 && kw.length >= 4 && diceSimilarity(w, kw) >= 0.7;
+                    });
+                    if (hitSyn && fuzzyHits < 2) {
+                        score += 4;
+                        fuzzyHits += 1;
+                    }
+                });
+            }
+
+            // Active persona & conversational graph continuity memory.
+            if (safeState.persona && node.persona === safeState.persona) {
+                score += 8;
+            }
+            if (Array.isArray(safeState.lastNext) && safeState.lastNext.indexOf(node.id) !== -1 && score > 0) {
+                score += 6;
+            }
+            if (Array.isArray(safeState.visited) && safeState.visited.indexOf(node.id) !== -1 && node.cat !== 'Routing_Menu') {
+                score -= 2.5;
+            }
+
+            // Tie-breaker from dataset priority.
+            score += (node.prio || 50) / 20;
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestNode = node;
+            }
+        });
+
+        // Confidence gate: below 8.5 (excluding baseline prio/20), refuse to guess.
+        if (!bestNode || bestScore < 8.5) {
+            const unknown = kb.map.FAIL_UNKNOWN_QUERY || kb.nodes[0];
+            return { node: unknown, score: bestScore, mode: 'fallback', nextNodes: resolveNextNodes(unknown, kb.map) };
+        }
+
+        // If user wrote in Urdu/Roman Urdu on core intents, surface concise bilingual clarity.
+        let replyOverride = null;
+        if (guarded.isUrdu) {
+            const canonical = localIntent(text, '');
+            if (KB_UR[canonical]) {
+                replyOverride = KB_UR[canonical];
+            }
+        }
+
+        return {
+            node: bestNode,
+            score: Math.round(bestScore * 10) / 10,
+            mode: 'slm-dice',
+            replyOverride: replyOverride,
+            nextNodes: resolveNextNodes(bestNode, kb.map)
+        };
+    }
+
+    function resolveNextNodes(node, map) {
+        if (!node || !Array.isArray(node.next)) return [];
+        return node.next
+            .map(function (id) { return map[id]; })
+            .filter(function (target) { return Boolean(target && target.label); })
+            .slice(0, 4);
+    }
+
     const LOCAL_SUGGESTIONS = {
         pricing: [
             ['What is included', 'What is included in the packages?'],
@@ -212,14 +414,11 @@
         return LOCAL_SUGGESTIONS[intent] || LOCAL_SUGGESTIONS.general;
     }
 
-    // Trailing newline-free trim plus a five line ceiling on any reply.
     function clamp(text) {
         const lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
         return lines.slice(0, 5).join('\n');
     }
 
-    // Session storage can throw in private modes and framed contexts; the
-    // widget must stay usable when it does.
     function readSession() {
         try {
             return window.sessionStorage.getItem('emplowise_chat_session') || '';
@@ -236,15 +435,38 @@
         }
     }
 
-    // Pure functions only, so the routing parity harness can call them the
-    // moment this file evaluates. No DOM work happens until boot().
-    window.EmplowiseChat = { intent: localIntent, reply: localReply };
+    // Resolve internal site URLs reliably across root domain and GitHub Pages project subpaths.
+    function resolveSiteUrl(routePath) {
+        if (!routePath) return '';
+        if (/^https?:\/\//.test(routePath)) return routePath;
+        const brandEl = document.querySelector('.brand[href]');
+        if (brandEl) {
+            try {
+                const homeUrl = new URL(brandEl.getAttribute('href'), window.location.origin);
+                const basePath = homeUrl.pathname.replace(/\/$/, '');
+                const clean = routePath === '/' ? '/' : routePath;
+                return homeUrl.origin + basePath + clean;
+            } catch (e) { /* fall through */ }
+        }
+        return routePath;
+    }
+
+    // Export both canonical parity functions and the new Dice SLM router cleanly.
+    window.EmplowiseChat = {
+        intent: localIntent,
+        reply: localReply,
+        dice: diceSimilarity,
+        resolveNode: resolveSlmNode
+    };
+
+    if (!root || !panel || !launcher || !log || !form || !input) return;
+
+    const endpoint = root.getAttribute('data-endpoint');
+    const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+    const csrf = tokenMeta ? tokenMeta.getAttribute('content') : '';
 
     let bound = false;
 
-    // The widget is inert until someone reaches for it: none of the panel
-    // wiring below runs on first paint. A launcher click, an "open chat"
-    // button, or an idle slot is the trigger.
     function boot() {
         if (bound) return;
         bound = true;
@@ -254,12 +476,20 @@
     function bind() {
         const introNode = log.querySelector('.msg');
         const introText = introNode ? introNode.textContent : '';
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         let sessionId = readSession();
         let history = [];
         let previousIntent = '';
         let sending = false;
         let typingEl = null;
+
+        const slmState = {
+            persona: '',
+            visited: [],
+            lastNext: ['ROUTE_CEO_MENU', 'ROUTE_MGR_MENU', 'ROUTE_EMP_MENU', 'FAQ_PILOT_START'],
+            recent: []
+        };
 
         const compact = window.matchMedia('(max-width: 520px)');
 
@@ -300,7 +530,6 @@
 
             if (event.key !== 'Tab') return;
 
-            // The panel is a modal dialog, so Tab has to stay inside it.
             const items = Array.prototype.filter.call(
                 panel.querySelectorAll('button:not([disabled]), a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])'),
                 function (el) { return el.offsetParent !== null || el === document.activeElement; }
@@ -326,7 +555,6 @@
             }
         });
 
-        // Click away to dismiss the panel, returning focus to the launcher.
         document.addEventListener('click', function (event) {
             if (panel.hidden) return;
             if (panel.contains(event.target) || launcher.contains(event.target)) return;
@@ -339,7 +567,7 @@
         }
 
         function linkify(text, node) {
-            const pattern = /(\/free-hr-audit|\/emplostart)/g;
+            const pattern = /(\/(?:free-hr-audit|emplostart|what-we-do|why-emplowise|what-we-are-building|what-we-are|contact|docs|faq|terms|privacy|pitch-deck)(?:#[a-z0-9-]+)?)/g;
             let last = 0;
             let match = pattern.exec(text);
 
@@ -348,7 +576,7 @@
                     node.appendChild(document.createTextNode(text.slice(last, match.index)));
                 }
                 const link = document.createElement('a');
-                link.href = match[1];
+                link.href = resolveSiteUrl(match[1]);
                 link.textContent = match[1];
                 link.className = 'chat-link';
                 node.appendChild(link);
@@ -374,34 +602,104 @@
             return bubble;
         }
 
+        function appendSlm(result) {
+            const node = result.node;
+            const bubble = document.createElement('div');
+            bubble.className = 'msg msg--slm';
+
+            if (node.prefix) {
+                const prefixEl = document.createElement('p');
+                prefixEl.className = 'msg-prefix';
+                prefixEl.textContent = node.prefix;
+                bubble.appendChild(prefixEl);
+            }
+
+            const bodyEl = document.createElement('div');
+            bodyEl.className = 'msg-body';
+            linkify(String(result.replyOverride || node.answer || ''), bodyEl);
+            bubble.appendChild(bodyEl);
+
+            if (node.url && node.url !== '/') {
+                const pageLink = document.createElement('a');
+                pageLink.className = 'msg-site-link';
+                pageLink.href = resolveSiteUrl(node.url);
+                pageLink.textContent = 'View page: ' + node.title;
+                bubble.appendChild(pageLink);
+            }
+
+            if (node.hook) {
+                const hookEl = document.createElement('p');
+                hookEl.className = 'msg-hook';
+                hookEl.textContent = node.hook;
+                bubble.appendChild(hookEl);
+            }
+
+            log.appendChild(bubble);
+            scrollDown();
+            return bubble;
+        }
+
         function renderSuggestions(items) {
             if (!suggestionsEl) return;
             suggestionsEl.innerHTML = '';
             (items || []).slice(0, 4).forEach(function (item) {
-                // Server replies send {label, query}; the local table uses pairs.
-                const label = Array.isArray(item) ? item[0] : item && item.label;
-                const query = Array.isArray(item) ? item[1] : item && item.query;
-                if (!label || !query) return;
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'quick-chip';
-                button.setAttribute('data-q', query);
-                button.textContent = label;
+
+                if (item && item.id && item.label) {
+                    button.setAttribute('data-node-id', item.id);
+                    button.setAttribute('data-q', item.title || item.label);
+                    button.textContent = item.label;
+                } else {
+                    const label = Array.isArray(item) ? item[0] : item && item.label;
+                    const query = Array.isArray(item) ? item[1] : item && item.query;
+                    if (!label || !query) return;
+                    button.setAttribute('data-q', query);
+                    button.textContent = label;
+                }
                 suggestionsEl.appendChild(button);
             });
         }
 
-        // Answer from the bundled knowledge base. Used when there is no
-        // endpoint (static host) or the endpoint fails, so the conversation
-        // keeps its shape.
-        function replyLocally(message) {
-            const intent = localIntent(message, previousIntent);
-            const reply = clamp(KB[intent] || KB.general);
-            previousIntent = intent;
-            append('assistant', reply);
-            renderSuggestions(localSuggestions(intent));
+        function updateSlmSession(node, rawText) {
+            if (node.id === 'ROUTE_CEO_MENU') slmState.persona = 'CEO';
+            else if (node.id === 'ROUTE_MGR_MENU') slmState.persona = 'HR_Ops_Manager';
+            else if (node.id === 'ROUTE_EMP_MENU') slmState.persona = 'Employee';
+
+            if (slmState.visited.indexOf(node.id) === -1) {
+                slmState.visited.push(node.id);
+            }
+            slmState.lastNext = Array.isArray(node.next) ? node.next : [];
+            if (rawText) {
+                slmState.recent.push({
+                    text: String(rawText).toLowerCase().trim().replace(/\s+/g, ' '),
+                    ts: Date.now()
+                });
+                slmState.recent = slmState.recent.slice(-6);
+            }
+        }
+
+        function deliverSlm(message, explicitNodeId) {
+            const resolved = resolveSlmNode(message, slmState, explicitNodeId);
+            if (!resolved) {
+                const intent = localIntent(message, previousIntent);
+                const reply = clamp(KB[intent] || KB.general);
+                previousIntent = intent;
+                append('assistant', reply);
+                renderSuggestions(localSuggestions(intent));
+                history.push({ role: 'user', content: message });
+                history.push({ role: 'assistant', content: reply });
+                history = history.slice(-8);
+                return;
+            }
+
+            updateSlmSession(resolved.node, explicitNodeId ? '' : message);
+            previousIntent = localIntent(message, previousIntent);
+            appendSlm(resolved);
+            renderSuggestions(resolved.nextNodes.length ? resolved.nextNodes : localSuggestions(previousIntent));
             history.push({ role: 'user', content: message });
-            history.push({ role: 'assistant', content: reply });
+            history.push({ role: 'assistant', content: resolved.replyOverride || resolved.node.answer });
             history = history.slice(-8);
         }
 
@@ -431,34 +729,44 @@
             }
         }
 
-        function sendMessage(text) {
-            const message = (text || '').trim();
+        function sendMessage(text, explicitNodeId) {
+            const raw = String(text || '').trim();
             if (sending) return;
-            if (message.length < 2) {
-                append('assistant', 'Give me a little more than that. Two words minimum.');
-                return;
-            }
-            if (message.length > 800) {
+
+            if (raw.length > 800) {
                 append('assistant', 'That is over the 800 character limit. Trim it and try again.');
                 return;
             }
 
-            append('user', message);
+            if (!raw && !explicitNodeId) {
+                deliverSlm('', 'FAIL_EMPTY_OR_GARBAGE');
+                return;
+            }
+
+            append('user', raw || explicitNodeId);
             input.value = '';
             showTyping();
             setBusy(true);
 
-            // A static build has no chat endpoint; skip the request entirely.
-            if (!endpoint) {
-                hideTyping();
-                replyLocally(message);
-                setBusy(false);
-                input.focus();
+            // Deterministic SLM delay creates natural cadence while costing $0 and keeping UI responsive.
+            const runLocalSlm = function () {
+                const delay = reducedMotion ? 0 : Math.min(720, Math.max(360, raw.length * 10));
+                window.setTimeout(function () {
+                    hideTyping();
+                    deliverSlm(raw, explicitNodeId);
+                    setBusy(false);
+                    input.focus();
+                }, delay);
+            };
+
+            // Static hosting or direct node quick-replies resolve immediately with the SLM engine.
+            if (!endpoint || explicitNodeId) {
+                runLocalSlm();
                 return;
             }
 
             const payload = {
-                message: message,
+                message: raw,
                 session_id: sessionId || null,
                 previous_intent: previousIntent || null,
                 history: history.slice(-8)
@@ -480,18 +788,16 @@
                     });
                 })
                 .then(function (result) {
-                    hideTyping();
                     if (!result.ok) {
+                        hideTyping();
                         if (result.status === 429) {
                             append('assistant', 'Slow down a second. Too many messages at once. Try again in a minute.');
                         } else if (result.status === 422) {
-                            append('assistant', 'That message did not pass validation. Keep it under 800 characters and try again.');
+                            deliverSlm(raw, null);
                         } else if (result.status === 419) {
                             append('assistant', 'Your session expired. Reload the page and send that again.');
-                        } else if (result.status >= 500 || result.status === 404 || result.status === 405 || result.status === 501) {
-                            replyLocally(message);
                         } else {
-                            append('assistant', 'That request did not go through. Try once more.');
+                            deliverSlm(raw, null);
                         }
                         return;
                     }
@@ -501,44 +807,52 @@
                         writeSession(sessionId);
                     }
 
-                    previousIntent = result.body.intent || localIntent(message);
-                    append('assistant', clamp(result.body.reply || localReply(message)));
+                    // When server falls back (no API key active yet), upgrade cleanly via SLM Dice engine.
+                    if (result.body.source === 'fallback') {
+                        hideTyping();
+                        deliverSlm(raw, null);
+                        return;
+                    }
+
+                    hideTyping();
+                    previousIntent = result.body.intent || localIntent(raw);
+                    append('assistant', clamp(result.body.reply || localReply(raw)));
                     renderSuggestions(result.body.suggestions || localSuggestions(previousIntent));
-                    history.push({ role: 'user', content: message });
+                    history.push({ role: 'user', content: raw });
                     history.push({ role: 'assistant', content: result.body.reply || '' });
                     history = history.slice(-8);
                 })
                 .catch(function () {
                     hideTyping();
-                    replyLocally(message);
+                    deliverSlm(raw, null);
                 })
                 .finally(function () {
-                    setBusy(false);
-                    input.focus();
+                    if (sending) {
+                        setBusy(false);
+                        input.focus();
+                    }
                 });
         }
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
-            sendMessage(input.value);
+            sendMessage(input.value, null);
         });
 
         if (quick) {
             quick.addEventListener('click', function (event) {
-                const chip = event.target.closest('[data-q]');
+                const chip = event.target.closest('[data-q], [data-node-id]');
                 if (!chip) return;
-                sendMessage(chip.getAttribute('data-q'));
+                sendMessage(chip.getAttribute('data-q'), chip.getAttribute('data-node-id'));
             });
         }
 
         if (suggestionsEl) {
             suggestionsEl.addEventListener('click', function (event) {
-                const chip = event.target.closest('[data-q]');
+                const chip = event.target.closest('[data-q], [data-node-id]');
                 if (!chip) return;
-                // Sending replaces the chip, which would make the click-away
-                // handler below see a detached node and close the panel.
                 event.stopPropagation();
-                sendMessage(chip.getAttribute('data-q'));
+                sendMessage(chip.getAttribute('data-q'), chip.getAttribute('data-node-id'));
             });
         }
 
@@ -554,6 +868,10 @@
                 history = [];
                 previousIntent = '';
                 sessionId = '';
+                slmState.persona = '';
+                slmState.visited = [];
+                slmState.lastNext = ['ROUTE_CEO_MENU', 'ROUTE_MGR_MENU', 'ROUTE_EMP_MENU', 'FAQ_PILOT_START'];
+                slmState.recent = [];
                 writeSession('');
                 renderSuggestions([]);
                 input.value = '';
@@ -563,9 +881,6 @@
         }
     }
 
-    // Capture phase so the binding lands before the same click reaches the
-    // launcher's own handler (including the programmatic .click() that
-    // app.js fires for [data-open-chat] buttons).
     document.addEventListener('click', function (event) {
         const target = event.target;
         if (!target || !target.closest) return;

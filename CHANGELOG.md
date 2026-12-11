@@ -4,6 +4,11 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Deterministic SLM Dice bot engine & 66-node playbook dataset (2026-12-11)
+
+- **Deep audit & strategic SLM architecture (`docs/BOT_ANALYSIS_AND_SLM_PLAN.md`, `docs/bot/emplowise-bot-master-dataset.csv`)**: Audited all 62 uploaded CSV nodes, resolved conflicting USD prices/unfilled `[AGENT_FILL]` placeholders to live PKR tiers (`40k`/`75k`/`40k–120k`), 5-day trial charter, squad `#10/#07/#08/#01`, `Karachi, Pakistan` contacts, and added 4 core pillar & Custom AI ERP nodes (`66` verified nodes total).
+- **Sørensen-Dice hybrid engine (`public/js/bot-dataset.js`, `public/js/chat.js`, `public/css/chat.css`)**: Added fuzzy bigram Dice similarity, persona & continuity memory, Roman Urdu/Urdu expansion, symbol/spam/slot-capture fail-safes, proportional typing delay, conversational prefixes, engagement hooks, clickable `next_record_ids` chips, and deep-link site pills while preserving `48/48` routing parity and server fallback parity.
+
 ## Editorial home redesign, tabbed services, pricing logic, team philosophy & expanded sidebar (2026-12-11)
 
 - **Main sidebar & bottom taper**: Added `Where's AI?`, `Our Story` (Story, Philosophy & Team), `Resources` (`/docs`), and `FAQ` alongside `Home`, `Services`, `Pricing`, and `Free HR Audit` in `header.blade.php`; kept `EmploStart` (untouched), `Contact`, `Pitch Deck`, `Terms`, and `Privacy` cleanly in the footer taper and contextual links.

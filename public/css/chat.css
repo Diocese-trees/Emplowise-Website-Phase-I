@@ -219,6 +219,55 @@
     overflow-wrap: anywhere;
 }
 
+.msg--slm {
+    display: grid;
+    gap: 0.45rem;
+    white-space: normal;
+}
+
+.msg-prefix {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--emerald-signal);
+    line-height: 1.4;
+}
+
+.msg-body {
+    white-space: pre-line;
+    line-height: 1.55;
+}
+
+.msg-site-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--sage-mist);
+    color: var(--emerald-forest);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.msg-site-link:hover {
+    background: var(--emerald-forest);
+    border-color: var(--emerald-forest);
+    color: var(--white);
+}
+
+.msg-hook {
+    margin: 0.1rem 0 0;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--slate-600);
+    line-height: 1.45;
+}
+
 .msg--user {    align-self: flex-end;
     background: linear-gradient(120deg, var(--navy), var(--teal-deep));
     border-color: transparent;

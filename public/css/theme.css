@@ -845,3 +845,23 @@ html[data-theme="dark"] .service-tab-num {
     background: var(--d-surface-3);
     color: var(--d-accent);
 }
+
+html[data-theme="dark"] .msg-prefix {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .msg-hook {
+    border-top-color: var(--d-line);
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .msg-site-link {
+    background: var(--d-surface-3);
+    border-color: var(--d-line-strong);
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .msg-site-link:hover {
+    background: var(--emerald-forest);
+    color: var(--white);
+}
