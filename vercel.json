@@ -8,8 +8,7 @@
     { "source": "/student-hub/", "destination": "/emplostart/", "permanent": true },
     { "source": "/ai-automation/", "destination": "/what-we-are-building/", "permanent": true },
     { "source": "/company-profile/", "destination": "/what-we-are/", "permanent": true },
-    { "source": "/portfolio/", "destination": "/what-we-do/", "permanent": true },
-    { "source": "/team/", "destination": "/what-we-are/#team", "permanent": true }
+    { "source": "/portfolio/", "destination": "/what-we-do/", "permanent": true }
   ],
   "headers": [
     {

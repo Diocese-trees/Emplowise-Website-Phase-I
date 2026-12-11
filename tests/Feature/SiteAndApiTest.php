@@ -346,7 +346,7 @@ final class SiteAndApiTest extends TestCase
         $html = (string) $this->get('/team')->assertOk()->getContent();
 
         // One founder bar, then a chart of direct reports with live player card selection.
-        $this->assertSame(1, substr_count($html, 'class="team-lead'));
+        $this->assertSame(1, substr_count($html, 'class="team-lead '));
         $this->assertStringContainsString('class="team-chart"', $html);
         $this->assertStringContainsString('aria-label="'.e(config('emplowise.copy.team.chart_aria')).'"', $html);
         $this->assertStringNotContainsString('role="tablist"', $html);
