@@ -785,3 +785,62 @@ html[data-theme="dark"] .value-card {
     background: var(--d-surface-2);
     border-color: var(--d-line);
 }
+
+html[data-theme="dark"] .hero--editorial {
+    background: var(--d-page);
+    border-bottom-color: var(--d-line);
+}
+
+html[data-theme="dark"] .hero--editorial h1,
+html[data-theme="dark"] .hero-tagline {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .hero--editorial h1 em {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .hero--editorial .kicker {
+    background: rgba(94, 234, 212, 0.1);
+    border-color: rgba(94, 234, 212, 0.24);
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .hero--editorial .hero-lead,
+html[data-theme="dark"] .home-entry-card p,
+html[data-theme="dark"] .pricing-logic-card p,
+html[data-theme="dark"] .etymology-card p:last-child {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .hero-proof--light > div,
+html[data-theme="dark"] .home-entry-card,
+html[data-theme="dark"] .pricing-logic-card,
+html[data-theme="dark"] .etymology-card,
+html[data-theme="dark"] .contact-tldr,
+html[data-theme="dark"] .service-tab {
+    background: var(--d-surface);
+    border-color: var(--d-line);
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .hero-proof--light dt,
+html[data-theme="dark"] .contact-tldr-details summary {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .hero-proof--light dd,
+html[data-theme="dark"] .etymology-word {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .service-tab.is-active {
+    background: var(--emerald-forest);
+    border-color: var(--d-accent);
+    color: var(--white);
+}
+
+html[data-theme="dark"] .service-tab-num {
+    background: var(--d-surface-3);
+    color: var(--d-accent);
+}
