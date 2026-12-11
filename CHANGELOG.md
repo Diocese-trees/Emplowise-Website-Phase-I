@@ -4,6 +4,10 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Simplified box-free Home landing page with USP, MVP, Research Finding & EmploStart build strip (2026-12-11)
+
+- **Simplified Home (`resources/views/pages/home.blade.php`, `config/emplowise.php`, `pages.css`, `theme.css`)**: Replaced nested hero proof boxes, panel sub-tiles, pillar grid cards, and 3-card entry boxes with a tight 3-band hairline editorial page showing strictly **USP**, **MVP** (`#hero-panel` open ledger), **Research Finding & Case Studies** (`+25%` output benchmark from 7+ tool consolidation & `50–70%` labor cost spread), **What Emplowise Does** (`#payroll`, `#performance`, `#policy` ruled rows), and **Emplowise is building EmploStart**.
+
 ## Compact Ask Emplowise button, navy-free Emerald design language, AMOLED theme & zero-data-collection line (2026-12-11)
 
 - **Compact `Ask Emplowise` launcher (`public/css/chat.css`, `resources/views/partials/chat.blade.php`)**: Reduced desktop launcher height from `38px` to a compact `30px` emerald pill (`34px` on mobile) with tighter corner spacing and forest-obsidian chat header contrast.
