@@ -41,13 +41,14 @@
 ## Website Features
 
 - **2026 Brand Identity & Dual Theme**: Warm Alabaster (`#FAF9F6`) light mode and Midnight Ink (`#050F26`) dark mode with instant toggle persistence, Authority Navy (`#081B3E`) headings, and high-contrast Forest Emerald (`#065F46`) calls to action.
-- **Collapsible Sidebar & Responsive Drawer**: Desktop left-rail navigation that expands (`236px`) or collapses (`72px` icon rail) on demand, switching to a touch-friendly drawer on tablet and mobile screens.
+- **Collapsible Sidebar & Responsive Drawer**: Streamlined desktop left-rail navigation (`Home`, `Services`, `Pricing`, `Where's AI?`, `Our Story`, `Team`, `EmploStart`, `Resources`, `FAQ`, `Contact`) with `236px` expanded / `72px` collapsed modes and generous whitespace.
 - **Three Core HR Pillars**: Clear service structure covering **Payroll & HR Operations**, **Performance & People Insight**, and **Policy, Compliance & Documentation**, backed by published PKR monthly retainers.
 - **Free HR Audit Wizard (`/free-hr-audit`)**: Guided multi-step intake with inline validation, draft saving, and instant booking confirmation or reference tracking.
-- **Grounded AI Assistant (`Ask Emplowise`)**: Built-in chat widget answering service, pricing, and EmploStart questions using verified business facts.
-- **EmploStart Career Launcher (`/emplostart`)**: Entry hub connecting early-career candidates and career pivoters to EmploStart's six free career-readiness modules.
+- **Grounded AI Assistant (`Emplobot`)**: Built-in chat widget answering service, pricing, and EmploStart questions using verified business facts.
+- **EmploStart Career Launcher (`/emplostart`)**: Entry hub connecting early-career candidates and career pivoters to EmploStart's career-readiness platform.
+- **Dedicated Our Story (`/what-we-are`) & Animated Team (`/team`) Pages**: Focused Story beat (`Why Emplowise`, `How We Started`, `What We Do Different`) separated from interactive live animated football player cards (`#10` Abdul Hadi, `#07` Muhammad Farooq, `#08` Umama Jamal, `#01` Muhammad Ali).
 - **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based 8-slide deck alongside downloadable Word (`.docx`) and PowerPoint (`.pptx`) brand documents.
-- **Fast Navigation & Motion**: Session-gated splash screen, top navigation progress bar, hover/focus page prefetching, and reduced-motion accessibility support.
+- **Fast Navigation & Motion**: Always-on Home splash reveal before entering the landing page, top navigation progress bar, hover/focus page prefetching, and reduced-motion accessibility support.
 
 ---
 
@@ -63,7 +64,8 @@ flowchart TD
     Core --> WhyUs["/why-emplowise — Pricing & Comparison"]
     Core --> Audit["/free-hr-audit — Free HR Audit Wizard"]
 
-    Company --> Story["/what-we-are — Our Story & Team (#team)"]
+    Company --> Story["/what-we-are — Our Story"]
+    Company --> Team["/team — Team Player Cards"]
     Company --> Profile["/company-profile — Company Profile"]
     Company --> Portfolio["/portfolio — Portfolio"]
     Company --> AI["/what-we-are-building — Where's AI"]
@@ -79,7 +81,7 @@ flowchart TD
 | Section | Live Routes | Legacy Redirects (`301`) |
 | :--- | :--- | :--- |
 | **Core Buyer Pages** | `/`, `/what-we-do`, `/why-emplowise`, `/free-hr-audit` | `/pricing` → `/why-emplowise` |
-| **Company & Proof** | `/what-we-are`, `/company-profile`, `/portfolio`, `/what-we-are-building`, `/pitch-deck` | `/team` → `/what-we-are#team`, `/ai-automation` → `/what-we-are-building` |
+| **Company & Proof** | `/what-we-are`, `/team`, `/what-we-are-building`, `/pitch-deck` | `/company-profile` → `/what-we-are`, `/portfolio` → `/what-we-do`, `/ai-automation` → `/what-we-are-building` |
 | **Toolkit & Support** | `/emplostart`, `/docs`, `/faq`, `/contact`, `/terms`, `/privacy` | `/career-hub` → `/emplostart`, `/student-hub` → `/emplostart` |
 
 ---
@@ -118,6 +120,7 @@ flowchart TD
 | [`docs/brand-kit/WEBSITE_BREAKDOWN.md`](docs/brand-kit/WEBSITE_BREAKDOWN.md) | Route inventory, interactive modules, and URL structure |
 | [`docs/brand-kit/TOOL_STACK.md`](docs/brand-kit/TOOL_STACK.md) | Platform versions, quality gates, and Phase II upgrade ledger |
 | [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md) | Code quality, repo cleanup, and Vercel custom-domain rollout ([PDF](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf)) |
+| [`docs/HOME_TEAM_STORY_STRATEGIC_PLAN.md`](docs/HOME_TEAM_STORY_STRATEGIC_PLAN.md) | Home hero/splash/curiosity CTA, Emplobot, sidebar cleanup & Story/Team split plan |
 | [`docs/AUDIT_AND_STRATEGIC_PLAN.md`](docs/AUDIT_AND_STRATEGIC_PLAN.md) | UX, UI, cybersecurity, and structural audit report |
 | [`CHANGELOG.md`](CHANGELOG.md) | Chronological record of shipped website releases |
 

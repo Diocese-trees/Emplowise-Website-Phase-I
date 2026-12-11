@@ -811,7 +811,30 @@ html[data-theme="dark"] .value-card {
 
 html[data-theme="dark"] .hero--editorial {
     background: var(--d-page);
-    border-bottom-color: var(--d-line);
+    border-bottom: 0;
+}
+
+html[data-theme="dark"] .hero-brand-logo--light { display: none; }
+html[data-theme="dark"] .hero-brand-logo--dark { display: block; }
+
+html[data-theme="dark"] .home-finding-callout,
+html[data-theme="dark"] .home-case-row,
+html[data-theme="dark"] .home-scope-row {
+    background: var(--d-surface-1);
+}
+
+html[data-theme="dark"] .home-scope-row:hover {
+    background: var(--d-surface-2);
+}
+
+html[data-theme="dark"] .btn--curiosity {
+    background: var(--d-accent);
+    color: #02120c;
+}
+
+html[data-theme="dark"] .btn--curiosity:hover {
+    background: #6ee7b7;
+    color: #02120c;
 }
 
 html[data-theme="dark"] .hero--editorial h1,
@@ -1035,9 +1058,8 @@ html[data-theme="dark"] .home-build-kicker {
     color: var(--d-accent);
 }
 
-html[data-theme="dark"] .hero-mvp,
-html[data-theme="dark"] .home-build-strip {
-    border-top-color: var(--d-accent);
+html[data-theme="dark"] .hero-mvp {
+    border-top-color: rgba(52, 211, 153, 0.28);
 }
 
 html[data-theme="dark"] .hero-mvp-row,
@@ -1047,7 +1069,70 @@ html[data-theme="dark"] .home-case-row,
 html[data-theme="dark"] .home-scope-list,
 html[data-theme="dark"] .home-scope-row,
 html[data-theme="dark"] .contact-anchor-bar {
-    border-color: var(--d-line);
+    border-color: rgba(16, 185, 129, 0.08);
+}
+
+html[data-theme="dark"] .home-build-strip {
+    background: var(--d-surface-1);
+    border-color: rgba(16, 185, 129, 0.14);
+}
+
+html[data-theme="dark"][data-amoled="1"] .home-finding-callout,
+html[data-theme="dark"][data-amoled="1"] .home-case-row,
+html[data-theme="dark"][data-amoled="1"] .home-scope-row,
+html[data-theme="dark"][data-amoled="1"] .home-build-strip {
+    background: #040907;
+}
+
+html[data-theme="dark"] .team-player-card,
+html[data-theme="dark"] .team-player-stage,
+html[data-theme="dark"] .story-origin-card,
+html[data-theme="dark"] .story-team-link {
+    background: var(--d-surface-1);
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"] .team-player-crest {
+    background: var(--d-surface-2);
+}
+
+html[data-theme="dark"] .team-player-badge {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .team-player-num,
+html[data-theme="dark"] .team-player-focus strong {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .team-player-name,
+html[data-theme="dark"] .story-origin-body,
+html[data-theme="dark"] .story-team-link h3 {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .team-player-bio,
+html[data-theme="dark"] .team-player-counter,
+html[data-theme="dark"] .team-player-focus span {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .team-player-tile.is-active-player {
+    border-color: var(--d-accent);
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+}
+
+html[data-theme="dark"][data-amoled="1"] .team-player-card,
+html[data-theme="dark"][data-amoled="1"] .team-player-stage,
+html[data-theme="dark"][data-amoled="1"] .story-origin-card,
+html[data-theme="dark"][data-amoled="1"] .story-team-link {
+    background: #040907;
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"][data-amoled="1"] .team-player-crest {
+    background: #08120e;
 }
 
 html[data-theme="dark"] .service-stack-grid > :nth-child(even),

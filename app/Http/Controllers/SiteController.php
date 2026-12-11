@@ -31,8 +31,14 @@ final class SiteController extends Controller
             'values' => config('emplowise.values'),
             'positioning' => config('emplowise.positioning'),
             'pending' => config('emplowise.pending_inputs'),
+        ]);
+    }
+
+    public function team(): View
+    {
+        return view('pages.team', [
+            'seo' => config('emplowise.seo.team'),
             'team' => config('emplowise.copy.team'),
-            'teamSeo' => config('emplowise.seo.team'),
         ]);
     }
 

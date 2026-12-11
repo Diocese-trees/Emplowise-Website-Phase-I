@@ -16,6 +16,7 @@ final class EmplowiseSeoAudit extends Command
     private const ROUTES = [
         'home',
         'what-we-are',
+        'team',
         'what-we-do',
         'what-we-are-building',
         'why-emplowise',

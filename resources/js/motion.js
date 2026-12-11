@@ -9,15 +9,16 @@ gsap.registerPlugin(ScrollTrigger);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // -----------------------------------------------------------------
-    // 1. Session-gated Splash Screen
+    // 1. Splash Screen (Always active on Home; session-gated elsewhere)
     // -----------------------------------------------------------------
     const splash = document.getElementById('app-splash');
     const SPLASH_KEY = 'emplowise:splashed';
+    const isHomePage = document.body.classList.contains('page-home');
 
     if (splash) {
         let alreadySeen = false;
         try {
-            alreadySeen = window.sessionStorage.getItem(SPLASH_KEY) === '1';
+            alreadySeen = !isHomePage && window.sessionStorage.getItem(SPLASH_KEY) === '1';
         } catch (e) { /* ignore */ }
 
         if (reducedMotion || alreadySeen) {
@@ -31,17 +32,18 @@ gsap.registerPlugin(ScrollTrigger);
                 gsap.to(splash, {
                     opacity: 0,
                     y: -12,
-                    duration: 0.36,
+                    duration: 0.4,
                     ease: 'power2.out',
                     onComplete: () => splash.remove(),
                 });
             };
 
+            const holdMs = isHomePage ? 520 : 280;
             if (document.readyState === 'complete') {
-                window.setTimeout(finishSplash, 320);
+                window.setTimeout(finishSplash, holdMs);
             } else {
-                window.addEventListener('load', () => window.setTimeout(finishSplash, 260), { once: true });
-                window.setTimeout(finishSplash, 1400);
+                window.addEventListener('load', () => window.setTimeout(finishSplash, holdMs), { once: true });
+                window.setTimeout(finishSplash, 1450);
             }
         }
     }

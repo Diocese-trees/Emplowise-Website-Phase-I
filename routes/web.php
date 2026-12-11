@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/what-we-are', [SiteController::class, 'whatWeAre'])->name('what-we-are');
+Route::get('/team', [SiteController::class, 'team'])->name('team');
 Route::get('/what-we-do', [SiteController::class, 'whatWeDo'])->name('what-we-do');
 Route::get('/why-emplowise', [SiteController::class, 'whyEmplowise'])->name('why-emplowise');
 Route::get('/emplostart', [SiteController::class, 'emploStart'])->name('emplostart');
@@ -33,10 +34,9 @@ Route::redirect('/student-hub', '/emplostart', 301);
 Route::redirect('/ai-automation', '/what-we-are-building', 301);
 Route::redirect('/company-profile', '/what-we-are', 301);
 Route::redirect('/portfolio', '/what-we-do', 301);
-Route::get('/team', fn () => redirect('/what-we-are#team', 301));
 
 Route::get('/sitemap.xml', function () {
-    $pages = ['home', 'what-we-are', 'what-we-do', 'why-emplowise', 'emplostart', 'faq', 'contact', 'what-we-are-building', 'free-hr-audit', 'terms', 'privacy', 'docs'];
+    $pages = ['home', 'what-we-are', 'team', 'what-we-do', 'why-emplowise', 'emplostart', 'faq', 'contact', 'what-we-are-building', 'free-hr-audit', 'terms', 'privacy', 'docs'];
     $urls = '';
     foreach ($pages as $name) {
         $priority = $name === 'home' ? '1.0' : '0.8';

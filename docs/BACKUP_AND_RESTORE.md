@@ -47,6 +47,7 @@ Generated CSS is not part of history; after any restore run
 | 2026-12-02 | `snapshot-both` | `ee586f9` / app `dcdb091` | Cold snapshot of both repos with clean trees, taken as a reference point rather than before a change. No pass followed it |
 | 2026-12-05 | `team-hierarchy` | `112bfbb` | Team section rebuilt as a founder bar plus a three-report hierarchy; Samarah Nabil removed, Umama Jamal and Farooq added. Site repo only |
 | 2026-12-05 | `logo-refresh` | `4f38c05` / app `dcdb091` | Brand icon replaced with the interlocking E monogram and green wedge across site rasters, favicons and the app lockup/icons; PR #10 site, PR #3 app |
+| 2026-12-12 | `home-team-split` | `06337e3` | Home hero burning question/logo/always-splash/subtle-border polish, curiosity EmploStart spotlight, Emplobot launcher rename, sidebar cleanup, and dedicated `/team` animated player cards separated from `/what-we-are` story |
 
 ## Undoing a pass
 

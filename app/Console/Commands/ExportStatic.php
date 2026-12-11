@@ -30,6 +30,7 @@ final class ExportStatic extends Command
     private array $pages = [
         '/' => 'index.html',
         '/what-we-are' => 'what-we-are/index.html',
+        '/team' => 'team/index.html',
         '/what-we-do' => 'what-we-do/index.html',
         '/what-we-are-building' => 'what-we-are-building/index.html',
         '/why-emplowise' => 'why-emplowise/index.html',
@@ -63,7 +64,6 @@ final class ExportStatic extends Command
         '/ai-automation' => '/what-we-are-building',
         '/company-profile' => '/what-we-are',
         '/portfolio' => '/what-we-do',
-        '/team' => '/what-we-are#team',
     ];
 
     public function handle(): int

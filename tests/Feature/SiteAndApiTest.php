@@ -20,6 +20,7 @@ final class SiteAndApiTest extends TestCase
         $pages = [
             '/' => 'Remote HR services in Pakistan',
             '/what-we-are' => 'HR outsourcing company in Pakistan',
+            '/team' => 'Emplowise team',
             '/what-we-do' => 'HR operations outsourcing',
             '/why-emplowise' => 'PKR 40,000',
             '/emplostart' => 'Free ATS resume checker',
@@ -50,8 +51,6 @@ final class SiteAndApiTest extends TestCase
         ] as $from => $to) {
             $this->get($from)->assertStatus(301)->assertRedirect($to);
         }
-
-        $this->get('/team')->assertStatus(301)->assertRedirect('/what-we-are#team');
     }
 
     public function test_why_page_marks_unresolved_inclusions_as_pending(): void
@@ -292,10 +291,10 @@ final class SiteAndApiTest extends TestCase
         $this->assertNotFalse($xml);
 
         $locations = array_map(fn ($url): string => (string) $url->loc, iterator_to_array($xml->url, false));
-        $this->assertCount(12, $locations);
+        $this->assertCount(13, $locations);
 
         foreach ([
-            '/', '/what-we-are', '/what-we-do', '/why-emplowise', '/emplostart', '/faq',
+            '/', '/what-we-are', '/team', '/what-we-do', '/why-emplowise', '/emplostart', '/faq',
             '/contact', '/what-we-are-building', '/free-hr-audit', '/terms', '/privacy',
             '/docs',
         ] as $path) {
@@ -339,10 +338,15 @@ final class SiteAndApiTest extends TestCase
 
     public function test_what_we_are_page_includes_the_team_hierarchy(): void
     {
-        $html = (string) $this->get('/what-we-are')->assertOk()->getContent();
+        $storyHtml = (string) $this->get('/what-we-are')->assertOk()->getContent();
+        $this->assertStringContainsString('How we started', $storyHtml);
+        $this->assertStringContainsString('What we do different', $storyHtml);
+        $this->assertStringNotContainsString('class="team-chart"', $storyHtml);
 
-        // One founder bar, then a chart of direct reports. No tabs any more.
-        $this->assertSame(1, substr_count($html, 'class="team-lead"'));
+        $html = (string) $this->get('/team')->assertOk()->getContent();
+
+        // One founder bar, then a chart of direct reports with live player card selection.
+        $this->assertSame(1, substr_count($html, 'class="team-lead'));
         $this->assertStringContainsString('class="team-chart"', $html);
         $this->assertStringContainsString('aria-label="'.e(config('emplowise.copy.team.chart_aria')).'"', $html);
         $this->assertStringNotContainsString('role="tablist"', $html);

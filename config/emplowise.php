@@ -40,10 +40,10 @@ return [
             'secondary_keywords' => ['HR outsourcing in Pakistan', 'managed HR services'],
             'title' => 'Remote HR Services in Pakistan, One Team | Emplowise',
             'description' => 'Remote HR services in Pakistan for startups and SMEs. Payroll, performance and policy on one monthly retainer from PKR 40,000. Book a free audit.',
-            'h1' => 'Remote HR services in Pakistan, run by one accountable team.',
-            'h1_accent' => 'one accountable team',
+            'h1' => 'Growing fast while remote HR services in Pakistan lag?',
+            'h1_accent' => 'lag?',
             'h2' => 'What our remote HR services in Pakistan cover.',
-            'intro' => 'Emplowise runs remote HR services in Pakistan for startups and SMEs: payroll, performance and policy on one monthly retainer from PKR 40,000.',
+            'intro' => 'Helping SMEs & Startups manage their resources, talent, and prospects strategically with remote HR services in Pakistan.',
         ],
 
         // === PAGE: WHAT WE ARE ===
@@ -1016,11 +1016,12 @@ return [
         'team' => [
             'breadcrumb' => 'Meet The Team',
             'kicker' => 'Starting lineup',
-            'showcase_lede' => 'Led by Founder Abdul Hadi (#10), with Co-Founders Muhammad Farooq (#07) and Umama Jamal (#08) alongside Coach & Advisor Muhammad Ali (#01).',
+            'showcase_lede' => 'Click any jersey below to open their live player card. Led by Founder Abdul Hadi (#10), with Co-Founders Muhammad Farooq (#07) and Umama Jamal (#08) alongside Coach & Advisor Muhammad Ali (#01).',
+            'live_badge' => 'Live Player Card',
             'focus_label' => 'Position',
             'chart_label' => 'Leadership & coaching squad',
             'chart_aria' => 'Team structure: co-founders and coach & advisor alongside the founder',
-            'panel_note' => 'Squad jerseys represent core leadership roles; official matchday portraits follow after shoot.',
+            'panel_note' => 'Squad jerseys represent core leadership roles; click any card to inspect full matchday profile.',
             'photo_todo' => 'TODO: replace this placeholder portrait with the confirmed team photo at the same 4:5 ratio.',
             'profiles' => [
                 [
@@ -1133,12 +1134,12 @@ return [
         ],
 
         'chat' => [
-            'aria_label' => 'EmploBot assistant',
-            'title' => 'EmploBot',
+            'aria_label' => 'Emplobot assistant',
+            'title' => 'Emplobot',
             'sub' => 'Query processor · English & Roman Urdu',
             'close' => 'Close chat',
             'reset' => 'Clear',
-            'intro' => 'Ask EmploBot about Payroll, Performance Management, Policy, Recruitment, PKR tiers, or EmploStart.',
+            'intro' => 'Ask Emplobot about Payroll, Performance Management, Policy, Recruitment, PKR tiers, or EmploStart.',
             'quick' => [
                 ['label' => 'Pricing', 'query' => 'What do the packages cost?'],
                 ['label' => '4 HR Pillars', 'query' => 'What are your four HR pillars?'],
@@ -1147,16 +1148,16 @@ return [
             'input_label' => 'Your question',
             'send' => 'Ask',
             'note' => 'Verified facts only · Emplowise does not collect data.',
-            'launcher' => 'Ask Emplowise',
+            'launcher' => 'Emplobot',
         ],
 
         // === PAGE: HOME ===
         'home' => [
-            'kicker' => 'USP · Remote HR for SMEs of 5 to 100',
-            'hero_sub' => 'One accountable team runs hiring, payroll, performance, and policy without in-house overhead.',
+            'kicker' => 'USP · Remote HR for SMEs & Startups',
+            'hero_sub' => 'Payroll, performance, policy, and hiring run on fixed PKR monthly retainers — built for lean growing teams.',
             'hero_more' => 'Why teams switch',
             'rotator_prefix' => 'Built for SMEs & Startups',
-            'tagline' => 'Senior-led remote HR from PKR 40,000/month — hires included.',
+            'tagline' => 'Helping SMEs & Startups manage their resources, talent, and prospects strategically.',
             'cta_primary' => 'Start with a cost calculation',
             'cta_secondary' => 'Book a call',
             'mvp' => [
@@ -1197,8 +1198,8 @@ return [
             'emplostart_build' => [
                 'kicker' => 'What Emplowise Is Building',
                 'heading' => 'Emplowise is building EmploStart.',
-                'body' => 'Alongside running SME HR departments, we are actively building EmploStart — 6 free, no-account career readiness tools helping Pakistani graduates and pivoters sharpen CVs, ATS alignment, and applications.',
-                'cta' => 'Open EmploStart tools',
+                'body' => 'Same strategy into career readiness serving as an enabler of fair wages or jobs.',
+                'cta' => 'See what EmploStart unlocks',
             ],
             'pricing' => [
                 'kicker' => 'Monthly retainers',
@@ -1226,8 +1227,20 @@ return [
         // === PAGE: WHAT WE ARE ===
         'what-we-are' => [
             'breadcrumb' => 'Our Story',
-            'why_kicker' => 'Word architecture & philosophy',
-            'category_line' => 'Category: :category. Base: Karachi, :market (remote delivery). :expansion.',
+            'why_kicker' => 'Why Emplowise',
+            'started_kicker' => 'How we started',
+            'started_heading' => 'Built between two broken extremes.',
+            'different_kicker' => 'What we do different',
+            'different_heading' => 'Accountable remote HR, without enterprise bloat.',
+            'different_points' => [
+                ['label' => 'Vs. Informal HR', 'detail' => 'Written contracts, fixed attendance cut-offs, and SOPs replacing founder guesswork.'],
+                ['label' => 'Vs. Enterprise Consultancies', 'detail' => 'Published monthly PKR retainers and a named HR rep instead of billable advice-only decks.'],
+                ['label' => 'Direct Access', 'detail' => 'Founder and CEO direct alignment backed by specialist HR, legal, and brand coaching.'],
+            ],
+            'team_banner_kicker' => 'The Squad',
+            'team_banner_heading' => 'Meet the four leaders running Emplowise.',
+            'team_banner_cta' => 'Open Team Player Cards',
+            'category_line' => 'Category: :category · Base: Karachi, :market (remote delivery).',
             'quote_cite' => 'Emplowise Operating Playbook, 2026',
             'etymology' => [
                 'kicker' => 'Two words. One standard.',
@@ -1773,7 +1786,7 @@ return [
     'nav' => [
         ['label' => 'Home', 'route' => 'home'],
         ['label' => 'Our Story', 'route' => 'what-we-are'],
-        ['label' => 'Meet The Team', 'route' => 'what-we-are', 'hash' => 'team'],
+        ['label' => 'Meet The Team', 'route' => 'team'],
         ['label' => 'Why Us', 'route' => 'why-emplowise'],
         ['label' => 'EmploStart', 'route' => 'emplostart'],
         ['label' => 'Where\'s AI', 'route' => 'what-we-are-building'],
@@ -1785,7 +1798,8 @@ return [
         ['label' => 'Home', 'route' => 'home'],
         ['label' => 'Services', 'route' => 'what-we-do'],
         ['label' => 'Pricing', 'route' => 'why-emplowise'],
-        ['label' => 'Our Story & Team', 'route' => 'what-we-are'],
+        ['label' => 'Our Story', 'route' => 'what-we-are'],
+        ['label' => 'Team', 'route' => 'team'],
     ],
 
     'footer_resources' => [

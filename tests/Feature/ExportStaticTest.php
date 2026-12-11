@@ -36,6 +36,7 @@ final class ExportStaticTest extends TestCase
         $pages = [
             'index.html',
             'what-we-are/index.html',
+            'team/index.html',
             'what-we-do/index.html',
             'why-emplowise/index.html',
             'emplostart/index.html',
@@ -58,7 +59,7 @@ final class ExportStaticTest extends TestCase
             $this->assertFileExists($this->target.'/'.$asset);
         }
 
-        foreach (['pricing', 'career-hub', 'student-hub', 'ai-automation', 'company-profile', 'portfolio', 'team'] as $legacy) {
+        foreach (['pricing', 'career-hub', 'student-hub', 'ai-automation', 'company-profile', 'portfolio'] as $legacy) {
             $redirect = (string) File::get($this->target.'/'.$legacy.'/index.html');
             $this->assertStringContainsString('http-equiv="refresh"', $redirect, $legacy.' must redirect');
             $this->assertStringContainsString('name="robots" content="noindex, follow"', $redirect);
@@ -90,7 +91,7 @@ final class ExportStaticTest extends TestCase
         $this->assertStringNotContainsString('srcset="/img/', $home);
         $this->assertStringNotContainsString(', /img/', $home);
 
-        $team = (string) File::get($this->target.'/what-we-are/index.html');
+        $team = (string) File::get($this->target.'/team/index.html');
         $this->assertSame(count(config('emplowise.copy.team.profiles')), substr_count($team, 'class="team-avatar '));
         $this->assertStringNotContainsString('img/team/placeholder-', $team);
 
@@ -287,7 +288,7 @@ final class ExportStaticTest extends TestCase
             '--audit-key' => 'test-key',
         ])->assertSuccessful();
 
-        foreach (['index.html', 'emplostart/index.html', 'what-we-are/index.html', 'what-we-are-building/index.html', 'free-hr-audit/index.html', '404.html'] as $page) {
+        foreach (['index.html', 'emplostart/index.html', 'what-we-are/index.html', 'team/index.html', 'what-we-are-building/index.html', 'free-hr-audit/index.html', '404.html'] as $page) {
             $html = (string) File::get($this->target.'/'.$page);
 
             $this->assertStringNotContainsString('style="', $html, $page.' has an inline style');

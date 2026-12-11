@@ -6,9 +6,12 @@
         ['label' => 'Services', 'route' => 'what-we-do', 'hash' => null, 'icon' => 'briefcase'],
         ['label' => 'Pricing', 'route' => 'why-emplowise', 'hash' => null, 'icon' => 'card'],
         ['label' => 'Where\'s AI?', 'route' => 'what-we-are-building', 'hash' => null, 'icon' => 'chip'],
-        ['label' => 'Our Story', 'route' => 'what-we-are', 'hash' => null, 'icon' => 'users'],
-        ['label' => 'Resources', 'route' => 'docs', 'hash' => null, 'icon' => 'book'],
+        ['label' => 'Our Story', 'route' => 'what-we-are', 'hash' => null, 'icon' => 'book'],
+        ['label' => 'Team', 'route' => 'team', 'hash' => null, 'icon' => 'users'],
+        ['label' => 'EmploStart', 'route' => 'emplostart', 'hash' => null, 'icon' => 'sparkles'],
+        ['label' => 'Resources', 'route' => 'docs', 'hash' => null, 'icon' => 'file-check'],
         ['label' => 'FAQ', 'route' => 'faq', 'hash' => null, 'icon' => 'help-circle'],
+        ['label' => 'Contact', 'route' => 'contact', 'hash' => null, 'icon' => 'mail'],
     ];
 @endphp
 <header class="site-header" id="site-header">
@@ -49,14 +52,6 @@
                 </a>
             @endforeach
 
-            <a href="{{ route('contact') }}"
-               title="{{ $ui['nav_cta_label'] }}"
-               class="nav-link nav-link--cta {{ request()->routeIs('contact') ? 'is-current' : '' }}"
-               @if (request()->routeIs('contact')) aria-current="page" @endif>
-                <x-icon name="calendar" class="nav-icon" :size="17" />
-                <span class="nav-label">{{ $ui['nav_cta_label'] }}</span>
-            </a>
-
             <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false"
                     data-label-amoled="{{ $ui['theme_toggle_amoled'] ?? 'Switch to AMOLED black theme' }}"
                     data-label-dark="{{ $ui['theme_toggle_dark'] }}"
@@ -78,10 +73,6 @@
                 <span class="theme-glyph icon-moon"><x-icon name="moon" :size="18" /></span>
                 <span class="theme-glyph icon-sun"><x-icon name="sun" :size="18" /></span>
             </button>
-            <a href="{{ route('contact') }}" class="btn btn--teal btn--sm" title="{{ $ui['nav_cta_label'] }}">
-                <x-icon name="calendar" class="nav-icon nav-icon--cta" :size="16" />
-                <span class="nav-label">{{ $ui['nav_cta_label'] }}</span>
-            </a>
             <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="{{ $ui['menu_open'] }}">
                 <span></span>
             </button>

@@ -30,6 +30,7 @@
         $breadcrumbLabels = [
             'home' => 'Home',
             'what-we-are' => 'Our Story',
+            'team' => 'Meet The Team',
             'what-we-do' => 'What We Do',
             'why-emplowise' => 'Why Us',
             'what-we-are-building' => 'Custom AI ERPs',

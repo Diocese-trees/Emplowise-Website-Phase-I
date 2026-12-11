@@ -7,6 +7,10 @@
     <section class="hero hero--editorial">
         <div class="shell hero-grid hero-grid--clean">
             <div class="hero-copy">
+                <div class="hero-brand-mark">
+                    <img class="hero-brand-logo hero-brand-logo--light" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="184" height="40" decoding="async">
+                    <img class="hero-brand-logo hero-brand-logo--dark" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="184" height="40" decoding="async">
+                </div>
                 <p class="kicker">{{ $copy['kicker'] }}</p>
                 @php($h1Text = $seo['h1'] ?? '')
                 @php($h1Accent = $seo['h1_accent'] ?? null)
@@ -102,10 +106,11 @@
                 <div class="home-build-copy">
                     <span class="home-build-kicker">{{ $copy['emplostart_build']['kicker'] }}</span>
                     <h3>{{ $copy['emplostart_build']['heading'] }}</h3>
-                    <p>{{ $copy['emplostart_build']['body'] }}</p>
+                    <p class="home-build-punchline">{{ $copy['emplostart_build']['body'] }}</p>
                 </div>
-                <a href="{{ route('emplostart') }}" class="btn btn--teal btn--sm">
-                    {{ $copy['emplostart_build']['cta'] }}
+                <a href="{{ route('emplostart') }}" class="btn btn--curiosity btn--sm">
+                    <x-icon name="sparkles" :size="15" />
+                    <span>{{ $copy['emplostart_build']['cta'] }}</span>
                     <x-icon name="arrow-right" :size="15" />
                 </a>
             </div>
