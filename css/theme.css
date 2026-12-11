@@ -1135,6 +1135,26 @@ html[data-theme="dark"][data-amoled="1"] .team-player-crest {
     background: #08120e;
 }
 
+html[data-theme="dark"] .contact-looking-band,
+html[data-theme="dark"] .contact-form-card {
+    background: var(--d-surface-1);
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"] .contact-success {
+    background: var(--d-surface-2);
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"] .contact-char-count {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"][data-amoled="1"] .contact-looking-band,
+html[data-theme="dark"][data-amoled="1"] .contact-form-card {
+    background: #040907;
+}
+
 html[data-theme="dark"] .service-stack-grid > :nth-child(even),
 html[data-theme="dark"] .case-study-grid > :nth-child(even),
 html[data-theme="dark"] .method-grid > :nth-child(even),
