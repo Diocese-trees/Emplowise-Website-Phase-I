@@ -6,7 +6,7 @@
 @endphp
 
 <div class="team-avatar {{ $sizeClass }} team-jersey {{ $isLead ? 'team-jersey--captain' : '' }}" role="img" aria-label="{{ $profile['name'] }}">
-    <svg class="jersey-svg" viewBox="0 0 120 132" fill="none" aria-hidden="true" focusable="false">
+    <svg class="jersey-svg" viewBox="-4 -4 128 140" fill="none" aria-hidden="true" focusable="false">
         {{-- Football jersey silhouette --}}
         <path d="M36 12 L48 16 C54 22 66 22 72 16 L84 12 L110 26 L100 54 L88 49 L88 120 L32 120 L32 49 L20 54 L10 26 Z"
               class="jersey-body" />

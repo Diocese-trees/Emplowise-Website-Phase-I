@@ -52,6 +52,7 @@ gsap.registerPlugin(ScrollTrigger);
     const loader = document.getElementById('page-loader');
     if (loader) {
         document.addEventListener('click', (event) => {
+            if (!(event.target instanceof Element)) return;
             const link = event.target.closest('a[href]');
             if (!link) return;
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -103,6 +104,7 @@ gsap.registerPlugin(ScrollTrigger);
 
     if (canPrefetch) {
         const onPointerIntent = (event) => {
+            if (!(event.target instanceof Element)) return;
             const a = event.target.closest('a[href]');
             if (a && !a.hasAttribute('download')) prefetchUrl(a.href);
         };

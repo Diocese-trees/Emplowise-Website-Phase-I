@@ -1141,10 +1141,10 @@ return [
                 'float_a' => 'Remote delivery',
                 'float_b' => 'Free career tools',
                 'title' => 'Why a coordinated team outperforms one 9-to-5 hire',
-                'live' => 'Cost saving, not cutting',
+                'live' => 'Cost saving',
                 'rows' => [
                     ['label' => 'Outperforms ten-tool 9-to-5 HR overhead', 'state' => 'Day-1 ready'],
-                    ['label' => 'Hiring, payroll & rules on one shared calendar', 'state' => '14 services'],
+                    ['label' => 'Hiring, payroll & rules on one shared calendar', 'state' => 'Shared rhythm'],
                     ['label' => 'Rough-weather backup plans & written contracts', 'state' => 'In writing'],
                 ],
                 'services_suffix' => 'services',

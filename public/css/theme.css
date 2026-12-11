@@ -238,7 +238,8 @@ html[data-theme="dark"] .acc-item.is-open {
 html[data-theme="dark"] .pillar-arrow,
 html[data-theme="dark"] .method-step::before {
     background: var(--d-surface-2);
-    border-color: var(--d-line);
+    border-color: var(--d-line-strong);
+    color: var(--d-ink);
 }
 
 html[data-theme="dark"] .price-card--featured {
