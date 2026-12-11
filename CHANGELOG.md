@@ -4,6 +4,12 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## EmploBot v2: Query-first processor, tiny buttons, inline prose links & QA suite (2026-12-11)
+
+- **Query-first UI & tiny controls (`resources/views/partials/chat.blade.php`, `public/css/chat.css`, `public/css/theme.css`, `config/emplowise.php`)**: Removed dual `.chat-quick` chip bars, condensed opening copy, shrank controls and prompt chips to `21–22px` height, eliminated `.msg-site-link` bordered pills, and styled plain underlined inline links (`.chat-inline-link`) + live `"Processing query…"` state.
+- **Query processor & 72-node dataset (`public/js/chat.js`, `public/js/bot-dataset.js`, `docs/BOT_ANALYSIS_AND_SLM_PLAN.md`)**: Added dynamic headcount/hires pricing calculation, 4-pillar summary routing (`Payroll`, `Performance Management`, `Policy & Documentation`, `Recruitment`), new nodes (`PILLAR_04_RECRUITMENT`, `COST_CALCULATOR`, `CASE_STUDIES_BENCHMARK`, `PITCH_DECK`, `PRIVACY_NO_DATA`, `EMPLOSTART_OVERVIEW`), concise `<= 2`-sentence compression, and embedded `[Label](/route)` inline hyperlinks while keeping PHP fallback KB parity intact.
+- **Automated JS QA (`tests/js/emplobot_qa.mjs`)**: Added and verified 20-scenario Node QA suite (`20/20 passed`) testing dynamic pricing math, typo/Dice queries, 4 pillars, privacy, Roman Urdu, inline links, concise lengths, and guardrails.
+
 ## Upgraded 7-slide Pitch Deck & regenerated PPTX download (2026-12-11)
 
 - **Upgraded interactive deck (`resources/views/pages/pitch-deck.blade.php`, `public/css/showcase.css`, `config/emplowise.php`)**: Rebuilt `/pitch-deck` into 7 focused corporate slides (**What is Emplowise?**, **One-Line Solution + 3 Examples**, **Case Study**, **What's EmploStart?**, **GTM**, **What Emplowise Does Different**, **Contact**) with Obsidian Charcoal, White, Sage Mist, and Forest Emerald alternating slides (zero cobalt navy).

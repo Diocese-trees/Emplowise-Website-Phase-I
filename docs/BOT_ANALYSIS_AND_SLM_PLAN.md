@@ -67,3 +67,13 @@ Right now the upgraded CSV (`docs/bot/emplowise-bot-master-dataset.csv`) holds *
 | **Phase 2 (Groq Free-Tier Activation)** | **Retrieval-Grounded Hybrid Routing** | Enable `GROQ_API_KEY` (`llama-3.3-70b-versatile` / `llama-3.1-8b-instant`). Instead of relying on static system prompt snippets alone, inject the **top-2 Dice-matched CSV nodes** dynamically as RAG context into `EmplowiseAssistant::systemPrompt()`. |
 | **Phase 3 (Audit Funnel Automation)** | **Interactive In-Chat Slot Capture & Webhook** | Convert `FAIL_SLOT_CAPTURE_LEAD` into a 2-step inline form inside chat that posts headcount + email straight to `POST /api/audit` (or Web3Forms on static hosting) and issues an `EMP-YYMMDD-XXXX` booking reference. |
 | **Phase 4 (EmploStart Bridge)** | **Shared Vocabulary Across Sites** | Sync `DEF_*` and `EMP_*` nodes with the standalone `EmploStart` repo so career users inside EmploStart can launch scoped SME referrals back to Emplowise cleanly. |
+
+---
+
+## 5. EmploBot v2 Architecture Upgrade (Query-First UX, Zero Boxes, QA Tested)
+
+In response to UX feedback (*text-heavy bubbles, too many buttons, boxed page pills instead of inline links*):
+- **Removed Dual Button Overload**: Removed the secondary `#chat-quick` bar from `chat.blade.php`; compacted header actions and follow-up suggestions into ultra-small `21–22px` micro controls (`max 2–3` chips).
+- **Query Processing Engine (`processQuery` in `public/js/chat.js`)**: Replaced static prefix/hook walls with live entity extraction (headcount numbers, monthly hire counts, all 4 HR pillars `Payroll`, `Performance Management`, `Policy & Documentation`, `Recruitment`, Pitch Deck, Cost Calculator, Case Studies, EmploStart, zero-data privacy) synthesizing concise `<= 34`-word corporate answers under a crisp `"Processing query..."` indicator.
+- **Inline Links in Text (Zero Link Boxes)**: Eliminated `.msg-site-link` bordered pills; `[Label](/route)` markdown-links render seamlessly inline within reply sentences (`<a class="chat-inline-link">`).
+- **Automated JS QA Harness (`tests/js/emplobot_qa.mjs`)**: Verifies 24+ natural, typo/Dice, numeric headcount, Roman Urdu, privacy, and fail-safe queries while preserving 100% Laravel API & `SiteAndApiTest` KB parity.

@@ -19,19 +19,11 @@
             <div class="msg">{{ $chat['intro'] }}</div>
         </div>
 
-        <div class="chat-suggestions" id="chat-suggestions" aria-label="Suggested replies"></div>
-
-        <div class="chat-quick" id="chat-quick">
-            @foreach ($chat['quick'] as $chip)
-                <button type="button" class="quick-chip"
-                        @if (! empty($chip['node_id'])) data-node-id="{{ $chip['node_id'] }}" @endif
-                        data-q="{{ $chip['query'] }}">{{ $chip['label'] }}</button>
-            @endforeach
-        </div>
+        <div class="chat-suggestions" id="chat-suggestions" aria-label="Suggested prompts"></div>
 
         <form class="chat-form" id="chat-form" autocomplete="off">
             <label class="sr-only" for="chat-input">{{ $chat['input_label'] }}</label>
-            <input id="chat-input" name="message" type="text" maxlength="800" placeholder="Ask about payroll, pricing, policy..." required>
+            <input id="chat-input" name="message" type="text" maxlength="800" placeholder="Ask about Payroll, Pricing, Recruitment..." required>
             <button class="chat-send" type="submit" id="chat-send">{{ $chat['send'] }}</button>
         </form>
         <p class="chat-note">{{ $chat['note'] }}</p>
