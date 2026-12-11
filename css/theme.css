@@ -865,3 +865,49 @@ html[data-theme="dark"] .msg-site-link:hover {
     background: var(--emerald-forest);
     color: var(--white);
 }
+
+html[data-theme="dark"] .service-stack-card,
+html[data-theme="dark"] .calc-metric,
+html[data-theme="dark"] .case-study-card {
+    background: var(--d-surface);
+    border-color: var(--d-line);
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .service-stack-card h3,
+html[data-theme="dark"] .calc-field-head,
+html[data-theme="dark"] .calc-select-label,
+html[data-theme="dark"] .calc-metric strong,
+html[data-theme="dark"] .case-metric {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .service-stack-card p,
+html[data-theme="dark"] .calc-savings,
+html[data-theme="dark"] .calc-metric span,
+html[data-theme="dark"] .case-dl dd {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .calc-select {
+    background: var(--d-surface-3);
+    border-color: var(--d-line-strong);
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .calc-metric--accent {
+    background: rgba(11, 79, 58, 0.28);
+    border-color: var(--d-accent);
+}
+
+html[data-theme="dark"] .calc-field-head strong,
+html[data-theme="dark"] .calc-metric--accent strong,
+html[data-theme="dark"] .case-tag,
+html[data-theme="dark"] .case-dl dt,
+html[data-theme="dark"] .price-quota-live {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .case-dl div {
+    border-top-color: var(--d-line);
+}

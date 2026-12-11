@@ -60,4 +60,81 @@
     if (matchingTab && initialHash) {
         activate(initialHash, false);
     }
+
+    document.querySelectorAll('[data-stack-jump]').forEach((card) => {
+        card.addEventListener('click', () => {
+            const target = card.getAttribute('data-stack-jump');
+            if (target) {
+                activate(target, false);
+            }
+        });
+    });
+})();
+
+(() => {
+    const headcountEl = document.getElementById('calc-headcount');
+    const hiresEl = document.getElementById('calc-hires');
+    const setupEl = document.getElementById('calc-setup');
+    if (!headcountEl || !hiresEl || !setupEl) {
+        return;
+    }
+
+    const headcountVal = document.getElementById('calc-headcount-val');
+    const hiresVal = document.getElementById('calc-hires-val');
+    const currentCostEl = document.getElementById('calc-current-cost');
+    const planLabelEl = document.getElementById('calc-plan-label');
+    const emplowiseCostEl = document.getElementById('calc-emplowise-cost');
+    const savingsEl = document.getElementById('calc-savings-note');
+
+    const fmt = (n) => 'PKR ' + Math.round(n).toLocaleString('en-US');
+
+    const updateCalc = () => {
+        const staff = parseInt(headcountEl.value, 10) || 20;
+        const hires = parseInt(hiresEl.value, 10) || 3;
+        const setup = setupEl.value || 'inhouse';
+
+        if (headcountVal) headcountVal.textContent = staff + ' staff';
+        if (hiresVal) hiresVal.textContent = hires + (hires === 1 ? ' hire / mo' : ' hires / mo');
+
+        let currentCost = 0;
+        if (setup === 'inhouse') {
+            currentCost = 90000 + staff * 900 + hires * 15000;
+        } else if (setup === 'founder') {
+            currentCost = 22000 + staff * 1200 + hires * 25000;
+        } else {
+            currentCost = 25000 + staff * 1100 + hires * 35000;
+        }
+
+        let planName = 'Starter (3 hires incl.)';
+        let retainer = 40000;
+        if (staff <= 20 && hires <= 3) {
+            planName = 'Starter (3 hires incl.)';
+            retainer = 40000;
+        } else if (staff <= 50 && hires <= 7) {
+            planName = 'Business (5–7 hires incl.)';
+            retainer = 75000;
+        } else {
+            const raw = 40000 + Math.max(0, staff - 20) * 600 + Math.max(0, hires - 3) * 7500;
+            retainer = Math.min(120000, Math.max(40000, Math.round(raw / 5000) * 5000));
+            planName = 'Custom Retainer (' + hires + ' hires scoped)';
+        }
+
+        const diff = currentCost - retainer;
+
+        if (currentCostEl) currentCostEl.textContent = fmt(currentCost);
+        if (planLabelEl) planLabelEl.textContent = 'Recommended: ' + planName;
+        if (emplowiseCostEl) emplowiseCostEl.textContent = fmt(retainer) + ' / mo';
+        if (savingsEl) {
+            if (diff > 0) {
+                savingsEl.innerHTML = 'Estimated monthly saving: <strong>' + fmt(diff) + ' / mo</strong> while moving hiring, payroll, and policies under one accountable team.';
+            } else {
+                savingsEl.innerHTML = 'Predictable fixed scope covering <strong>' + hires + ' monthly hires</strong>, payroll cycles, and policy governance with no hidden fees.';
+            }
+        }
+    };
+
+    headcountEl.addEventListener('input', updateCalc);
+    hiresEl.addEventListener('input', updateCalc);
+    setupEl.addEventListener('change', updateCalc);
+    updateCalc();
 })();

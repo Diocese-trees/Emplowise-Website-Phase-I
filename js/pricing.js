@@ -47,7 +47,7 @@
         if (recruitEl) recruitEl.textContent = scope.hires;
         if (capEl) capEl.textContent = scope.capacity;
         if (ctaEl) {
-            var baseHref = ctaEl.getAttribute('data-base-href') || '/free-hr-audit';
+            var baseHref = ctaEl.getAttribute('data-base-href') || '/contact';
             ctaEl.setAttribute('href', baseHref + '?budget=' + val);
         }
     }
