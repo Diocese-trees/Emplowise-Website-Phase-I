@@ -4140,9 +4140,9 @@ body.page-ai { background: var(--surface-canvas); }
 }
 
 .hero-brand-mark {
+    display: block;
+    width: 100%;
     margin-bottom: var(--s-4);
-    display: inline-flex;
-    align-items: center;
 }
 
 .hero-brand-logo {

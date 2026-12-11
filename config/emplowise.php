@@ -43,7 +43,7 @@ return [
             'h1' => 'Growing fast while remote HR services in Pakistan lag?',
             'h1_accent' => 'lag?',
             'h2' => 'What our remote HR services in Pakistan cover.',
-            'intro' => 'Helping SMEs & Startups manage their resources, talent, and prospects strategically with remote HR services in Pakistan.',
+            'intro' => 'Dedicated remote HR services in Pakistan handling payroll, performance reviews, policies, and hiring on transparent monthly PKR retainers.',
         ],
 
         // === PAGE: WHAT WE ARE ===

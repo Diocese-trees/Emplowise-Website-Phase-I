@@ -38,7 +38,7 @@ gsap.registerPlugin(ScrollTrigger);
                 });
             };
 
-            const holdMs = isHomePage ? 520 : 280;
+            const holdMs = isHomePage ? 720 : 280;
             if (document.readyState === 'complete') {
                 window.setTimeout(finishSplash, holdMs);
             } else {
