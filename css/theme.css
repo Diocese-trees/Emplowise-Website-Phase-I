@@ -444,8 +444,25 @@ html[data-theme="dark"] .msg {
     color: var(--d-ink);
 }
 
+html[data-theme="dark"] .msg--processing {
+    background: var(--d-surface-2);
+    border-color: var(--d-line-strong);
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .msg--user {
+    background: var(--emerald-forest);
+    border-color: transparent;
+    color: var(--white);
+}
+
+html[data-theme="dark"] .chat-inline-link,
+html[data-theme="dark"] .chat-link {
+    color: var(--d-accent);
+}
+
 html[data-theme="dark"] .chat-form {
-    background: rgba(6, 6, 7, 0.95);
+    background: rgba(9, 14, 12, 0.98);
     border-top-color: var(--d-line);
 }
 
@@ -455,15 +472,19 @@ html[data-theme="dark"] .chat-form input {
     color: var(--d-ink);
 }
 
-html[data-theme="dark"] .chat-note { background: rgba(6, 6, 7, 0.95); color: var(--d-ink-dim); }
+html[data-theme="dark"] .chat-note { background: rgba(9, 14, 12, 0.98); color: var(--d-ink-dim); }
 
-html[data-theme="dark"] .chat-suggestions,
-html[data-theme="dark"] .chat-quick { background: var(--d-surface-2); }
+html[data-theme="dark"] .chat-suggestions { background: var(--d-surface); border-top-color: var(--d-line); }
 
 html[data-theme="dark"] .quick-chip {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(52, 211, 153, 0.08);
     border-color: var(--d-line-strong);
     color: var(--d-accent);
+}
+
+html[data-theme="dark"] .quick-chip:hover {
+    background: var(--emerald-forest);
+    color: var(--white);
 }
 
 html[data-theme="dark"] .consent {
