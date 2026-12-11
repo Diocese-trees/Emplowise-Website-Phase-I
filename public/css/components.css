@@ -694,20 +694,13 @@ textarea.input,
 ------------------------------------------------------------------- */
 
 .reveal {
-    transition: transform 0.95s var(--ease-out);
+    transition: opacity 0.25s var(--ease-out);
 }
 
-/* Reveal on motion only, never on opacity. A faded-in paragraph sits at
-   reduced opacity until it is scrolled to, and contrast checkers read that
-   blended colour as low contrast even though a sighted reader sees it fine.
-   Sliding the element into place keeps the entrance without hiding the text
-   from assistive tech or automated audits. */
-html.js-anim .reveal {
-    transform: translateY(22px);
-}
-
+html.js-anim .reveal,
 html.js-anim .reveal.is-visible {
     transform: none;
+    opacity: 1;
 }
 
 .reveal[data-delay="1"] { transition-delay: 0.12s; }

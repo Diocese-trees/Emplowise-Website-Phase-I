@@ -21,9 +21,17 @@
 
     <section class="section section--tight contact-section">
         <div class="shell">
+            <nav class="contact-anchor-bar" aria-label="Contact page sections">
+                <a class="chip" href="#book-call">Schedule a Call</a>
+                <a class="chip" href="#terms-summary">Engagement Rules</a>
+                <a class="chip" href="#direct-email">Direct Email</a>
+                <a class="chip" href="#resources">Resources</a>
+                <a class="chip" href="#ask-ai">Ask AI</a>
+            </nav>
+
             {{-- Direct channel first: one panel, two actions, and the answers
                  people look for before writing (hours, reply time, base). --}}
-            <section class="contact-panel" aria-labelledby="contact-panel-title">
+            <section class="contact-panel" id="book-call" aria-labelledby="contact-panel-title">
                 <div class="contact-panel-copy">
                     <p class="contact-panel-kicker">{{ $copy['panel_kicker'] }}</p>
                     <h2 id="contact-panel-title">{{ $copy['panel_heading'] }}</h2>
@@ -56,7 +64,7 @@
                 </dl>
             </section>
 
-            <section class="card contact-tldr" aria-labelledby="contact-tldr-title">
+            <section class="card contact-tldr" id="terms-summary" aria-labelledby="contact-tldr-title">
                 <p class="kicker">{{ $copy['tldr_kicker'] }}</p>
                 <h2 id="contact-tldr-title">{{ $copy['tldr_heading'] }}</h2>
                 <ul class="notes-list">
@@ -79,7 +87,7 @@
             </section>
 
             <div class="contact-grid">
-                <section class="contact-card" aria-labelledby="contact-email-title">
+                <section class="contact-card" id="direct-email" aria-labelledby="contact-email-title">
                     <h2 id="contact-email-title">{{ $copy['email_heading'] }}</h2>
                     <p>{{ $copy['email_body'] }}</p>
                     {{-- TODO: replace hello@emplowise.com with the live inbox before launch. --}}
@@ -100,7 +108,7 @@
                     <p class="contact-copy-status" id="copy-feedback" role="status" aria-live="polite"></p>
                 </section>
 
-                <section class="contact-card contact-card--resources" aria-labelledby="contact-resources-title">
+                <section class="contact-card contact-card--resources" id="resources" aria-labelledby="contact-resources-title">
                     <h2 id="contact-resources-title">{{ $copy['resources_heading'] }}</h2>
                     <div class="chip-row contact-pills">
                         @foreach ($copy['resources'] as $resource)
@@ -110,7 +118,7 @@
                     <p class="contact-card-foot">{{ $copy['resources_note'] }}</p>
                 </section>
 
-                <section class="contact-card contact-card--ai contact-card--wide" aria-labelledby="contact-ai-title">
+                <section class="contact-card contact-card--ai contact-card--wide" id="ask-ai" aria-labelledby="contact-ai-title">
                     <div class="contact-card--ai-copy">
                         <h2 id="contact-ai-title">{{ $copy['ai_heading'] }}</h2>
                         <p>{{ $copy['ai_body'] }}</p>

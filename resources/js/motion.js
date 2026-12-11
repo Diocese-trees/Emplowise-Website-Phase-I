@@ -142,25 +142,6 @@ gsap.registerPlugin(ScrollTrigger);
         });
     }
 
-    const revealTargets = gsap.utils.toArray('.pillar, .method-step, .pricing-card, .doc-card');
-    if (revealTargets.length) {
-        ScrollTrigger.batch(revealTargets, {
-            start: 'top 88%',
-            once: true,
-            onEnter: (batch) => {
-                gsap.fromTo(
-                    batch,
-                    { opacity: 0, y: 16 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.38,
-                        stagger: 0.06,
-                        ease: 'power2.out',
-                        clearProps: 'transform,opacity',
-                    }
-                );
-            },
-        });
-    }
+    // Scroll-triggered opacity/y hides are intentionally disabled so rapid scrolling
+    // and direct hash navigation never leave content looking half-rendered.
 })();

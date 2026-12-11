@@ -4,6 +4,13 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Four clear HR pillars, corporate copy, alternating box contrast, anchored Contact & clean scrolling (2026-12-11)
+
+- **Four clearly named HR pillars (`config/emplowise.php`)**: Organized all 14 confirmed services cleanly under **Payroll** (`#payroll`), **Performance Management** (`#performance`), **Policy & Documentation** (`#policy`), and **Recruitment** (`#recruitment`) in concise corporate English across Home, Services, and Pricing.
+- **Reduced taper (`footer_company`, `footer_resources`, `layout.css`, `pages.css`)**: Streamlined footer column links and vertical spacing (`.site-footer`, `.cta-band`) while keeping required resource, audit, pitch deck, and legal links.
+- **Alternating content box colors (`pages.css`, `theme.css`, `what-we-do.blade.php`)**: Applied alternating `:nth-child(even)` card surfaces (White/Sage Mist in Light mode; Obsidian Charcoal variants in Dark mode; `#040806`/`#09120e` in AMOLED) and strictly alternating `section` / `section--alt` bands.
+- **Anchored Contact page & clean scrolling (`contact.blade.php`, `base.css`, `components.css`, `resources/js/motion.js`)**: Added explicit section anchors (`#book-call`, `#terms-summary`, `#direct-email`, `#resources`, `#ask-ai`) with top anchor pills, uniform `[id]` `scroll-margin-top` clearance, `scroll-behavior: auto`, and removed scroll-triggered `translateY` / `opacity: 0` screen-shifting animations.
+
 ## Simplified box-free Home landing page with USP, MVP, Research Finding & EmploStart build strip (2026-12-11)
 
 - **Simplified Home (`resources/views/pages/home.blade.php`, `config/emplowise.php`, `pages.css`, `theme.css`)**: Replaced nested hero proof boxes, panel sub-tiles, pillar grid cards, and 3-card entry boxes with a tight 3-band hairline editorial page showing strictly **USP**, **MVP** (`#hero-panel` open ledger), **Research Finding & Case Studies** (`+25%` output benchmark from 7+ tool consolidation & `50–70%` labor cost spread), **What Emplowise Does** (`#payroll`, `#performance`, `#policy` ruled rows), and **Emplowise is building EmploStart**.

@@ -50,7 +50,7 @@
         </div>
     </section>
 
-    <section class="section section--tight" id="services-tabs" data-service-tabs>
+    <section class="section section--alt section--tight" id="services-tabs" data-service-tabs>
         <div class="shell">
             <div class="section-head">
                 <p class="kicker">{{ $copy['catalogue']['kicker'] }}</p>
@@ -164,7 +164,7 @@
         </div>
     </section>
 
-    <section class="section section--alt" id="cost-calculation">
+    <section class="section" id="cost-calculation">
         <div class="shell">
             <div class="section-head">
                 <p class="kicker">{{ $copy['cost_calc']['kicker'] }}</p>
@@ -193,9 +193,9 @@
                     <div class="calc-field">
                         <label class="calc-select-label" for="calc-setup">Current HR setup</label>
                         <select id="calc-setup" class="calc-select">
-                            <option value="inhouse">One 9-to-5 HR hire + disconnected tools</option>
-                            <option value="founder">Founder handling HR + ad-hoc hiring</option>
-                            <option value="agency">Per-hire recruiting agencies + freelancers</option>
+                            <option value="inhouse">Full-time internal HR coordinator + software tools</option>
+                            <option value="founder">Management handling HR informally + ad-hoc hiring</option>
+                            <option value="agency">External per-hire recruiting agencies + freelancers</option>
                         </select>
                     </div>
                 </form>
@@ -227,7 +227,7 @@
         </div>
     </section>
 
-    <section class="section" id="case-studies">
+    <section class="section section--alt" id="case-studies">
         <div class="shell">
             <div class="section-head">
                 <p class="kicker">{{ $copy['case_studies']['kicker'] }}</p>
@@ -275,7 +275,7 @@
         </div>
     </section>
 
-    <section class="section section--alt">
+    <section class="section" id="methodology">
         <div class="shell">
             <div class="section-head">
                 <p class="kicker">{{ $copy['method']['kicker'] }}</p>
