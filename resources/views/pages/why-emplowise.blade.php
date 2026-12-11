@@ -53,13 +53,16 @@
                                 </div>
                             </div>
 
+                            <p class="price-quota-live" id="custom-recruitments-display">{{ $package['recruitments'] }}</p>
+
                             <ul class="price-list">
-                                <li id="custom-recruitments-display"><strong>{{ $package['recruitments'] }}</strong></li>
-                                <li>{{ $package['summary'] }}</li>
+                                @foreach ($package['features'] as $feature)
+                                    <li>{{ $feature }}</li>
+                                @endforeach
                             </ul>
                             <a id="custom-audit-link"
-                               href="{{ route('free-hr-audit') }}?budget=80000"
-                               data-base-href="{{ route('free-hr-audit') }}"
+                               href="{{ route('contact') }}?budget=80000"
+                               data-base-href="{{ route('contact') }}"
                                class="btn btn--teal btn--sm s8">
                                 {{ $copy['button_quote'] }}
                             </a>
@@ -68,10 +71,11 @@
                             <p class="price-period">{{ $package['period'] }}</p>
                             <span class="price-capacity">{{ $package['capacity'] }}</span>
                             <ul class="price-list">
-                                <li><strong>{{ $package['recruitments'] }}</strong></li>
-                                <li>{{ $package['summary'] }}</li>
+                                @foreach ($package['features'] as $feature)
+                                    <li>{{ $feature }}</li>
+                                @endforeach
                             </ul>
-                            <a href="{{ route('free-hr-audit') }}" class="btn {{ $package['featured'] ? 'btn--light' : 'btn--ghost' }} btn--sm s8">
+                            <a href="{{ route('contact') }}?plan={{ $package['slug'] }}" class="btn {{ $package['featured'] ? 'btn--light' : 'btn--ghost' }} btn--sm s8">
                                 {{ $copy['button_audit'] }}
                             </a>
                         @endif
@@ -113,7 +117,7 @@
                     <p class="kicker s11">{{ $copy['guardrail']['kicker'] }}</p>
                     <h3 class="s12">{{ $copy['guardrail']['heading'] }}</h3>
                     <p class="small s13">{{ $copy['guardrail']['body'] }}</p>
-                    <a href="{{ route('free-hr-audit') }}" class="link-arrow">{{ $copy['guardrail']['link'] }}</a>
+                    <a href="{{ route('what-we-do') }}#cost-calculation" class="link-arrow">{{ $copy['guardrail']['link'] }}</a>
                 </div>
             </div>
         </div>
@@ -123,8 +127,8 @@
         <div class="shell cta-inner">
             <h2>{{ $copy['cta_band']['heading'] }}</h2>
             <div class="cta-actions">
-                <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('faq') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
+                <a href="{{ route('contact') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
+                <a href="{{ route('what-we-do') }}#cost-calculation" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
             </div>
         </div>
     </section>

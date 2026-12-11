@@ -19,11 +19,11 @@
                 <p class="hero-lead">{{ $seo['intro'] }}</p>
 
                 <div class="hero-actions">
-                    <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">
+                    <a href="{{ route('what-we-do') }}#cost-calculation" class="btn btn--teal">
                         {{ $copy['cta_primary'] }}
                         <x-icon name="arrow-right" :size="16" />
                     </a>
-                    <a href="{{ route('what-we-do') }}" class="btn btn--ghost">{{ $copy['cta_secondary'] }}</a>
+                    <a href="{{ route('contact') }}" class="btn btn--ghost">{{ $copy['cta_secondary'] }}</a>
                     <a href="{{ route('what-we-are-building') }}" class="btn btn--ghost">{{ $copy['cta_ai'] }}</a>
                 </div>
 

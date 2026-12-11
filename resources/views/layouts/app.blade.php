@@ -224,13 +224,13 @@
 @include('partials.chat')
 @include('partials.consent')
 
-@unless (request()->routeIs('free-hr-audit'))
+@unless (request()->routeIs('contact'))
     {{-- Thumb-reach action bar. Appears after the hero has been scrolled
-         past, never on the audit page itself, and hides while the consent
+         past, never on the contact page itself, and hides while the consent
          card or the chat panel is open so nothing stacks on nothing. --}}
-    <div class="dock" id="dock" role="group" aria-label="{{ $ui['nav_audit_label'] }}">
-        <a class="dock-action" href="{{ route('free-hr-audit') }}" data-dock-primary>
-            {{ $ui['nav_audit_label'] }}
+    <div class="dock" id="dock" role="group" aria-label="{{ $ui['nav_cta_label'] }}">
+        <a class="dock-action" href="{{ route('contact') }}" data-dock-primary>
+            {{ $ui['nav_cta_label'] }}
         </a>
     </div>
 @endunless

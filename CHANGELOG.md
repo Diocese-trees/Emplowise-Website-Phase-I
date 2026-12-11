@@ -4,6 +4,12 @@ Notable changes, newest first. Short hashes refer to commits in
 [the original repository](https://github.com/Diocese-trees/Emplowise-Website-Phase-I);
 each commit body carries the detail. Dates are the commit dates.
 
+## Service stack clarity, interactive cost calculator, case studies & pricing feature lists (2026-12-11)
+
+- **Clear 4-layer Service Stack + Cost Calculation -> Case Studies -> Book a Call flow (`what-we-do.blade.php`, `public/js/services.js`, `config/emplowise.php`)**: Added a 4-layer Service Stack overview at the top of `/what-we-do` leading into an interactive `#cost-calculation` PKR estimator, verified `#case-studies` benchmarks, and a prominent `Book a call` CTA (`route('contact')`).
+- **De-duplicated Free HR Audit CTAs (`header.blade.php`, `footer.blade.php`, `layouts/app.blade.php`, `home.blade.php`, `what-we-are.blade.php`, `why-emplowise.blade.php`)**: Updated primary navigation/dock/hero/band CTAs to `Start with a cost calculation` and `Book a call` while keeping `Free HR Audit` cleanly accessible once as a general feature in Footer Resources and its dedicated `/free-hr-audit` route.
+- **4–6 included features per pricing tier (`why-emplowise.blade.php`, `config/emplowise.php`, `public/js/pricing.js`)**: Expanded Starter (`5` features), Business (`6` features), and Custom Retainer (`5` features + live slider quota) to itemize exactly what each retainer covers upfront.
+
 ## Replace Brand Kit 2026 and Branding Guidelines 2026 with updated editions (2026-12-11)
 
 - **Brand Kit 2026 (`public/downloads/Emplowise-Brand-Kit-2026.docx`, `docs/brand-kit/BRAND_KIT.md`)**: Installed the updated 9-page Brand Kit featuring all 11 visual Emplowise/EmploStart lockup swatches (with and without icon), 12 editorial swatches with exact CMYK/RGB/WCAG 2.1 values, `--bg-surface`/`--emerald-forest` CSS token reconciliation, `Outfit` + `Plus Jakarta Sans` type hierarchy, and Heading 1 OOXML structure verified by `verify-office.py`.

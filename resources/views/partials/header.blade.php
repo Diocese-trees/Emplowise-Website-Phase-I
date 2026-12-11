@@ -49,12 +49,12 @@
                 </a>
             @endforeach
 
-            <a href="{{ route('free-hr-audit') }}"
-               title="{{ $ui['nav_audit_label'] }}"
-               class="nav-link nav-link--cta {{ request()->routeIs('free-hr-audit') ? 'is-current' : '' }}"
-               @if (request()->routeIs('free-hr-audit')) aria-current="page" @endif>
-                <x-icon name="shield-check" class="nav-icon" :size="17" />
-                <span class="nav-label">{{ $ui['nav_audit_label'] }}</span>
+            <a href="{{ route('contact') }}"
+               title="{{ $ui['nav_cta_label'] }}"
+               class="nav-link nav-link--cta {{ request()->routeIs('contact') ? 'is-current' : '' }}"
+               @if (request()->routeIs('contact')) aria-current="page" @endif>
+                <x-icon name="calendar" class="nav-icon" :size="17" />
+                <span class="nav-label">{{ $ui['nav_cta_label'] }}</span>
             </a>
 
             <button class="nav-theme" type="button" data-theme-toggle aria-pressed="false"
@@ -75,9 +75,9 @@
                 <span class="theme-glyph icon-moon"><x-icon name="moon" :size="18" /></span>
                 <span class="theme-glyph icon-sun"><x-icon name="sun" :size="18" /></span>
             </button>
-            <a href="{{ route('free-hr-audit') }}" class="btn btn--teal btn--sm" title="{{ $ui['nav_audit_label'] }}">
-                <x-icon name="shield-check" class="nav-icon nav-icon--cta" :size="16" />
-                <span class="nav-label">{{ $ui['nav_audit_label'] }}</span>
+            <a href="{{ route('contact') }}" class="btn btn--teal btn--sm" title="{{ $ui['nav_cta_label'] }}">
+                <x-icon name="calendar" class="nav-icon nav-icon--cta" :size="16" />
+                <span class="nav-label">{{ $ui['nav_cta_label'] }}</span>
             </a>
             <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="{{ $ui['menu_open'] }}">
                 <span></span>

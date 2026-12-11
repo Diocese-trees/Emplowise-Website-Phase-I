@@ -19,6 +19,37 @@
         </div>
     </section>
 
+    <section class="section section--tight" id="service-stack">
+        <div class="shell">
+            <div class="section-head section-head--split">
+                <div>
+                    <p class="kicker">{{ $copy['stack']['kicker'] }}</p>
+                    <h2>{{ $copy['stack']['heading'] }}</h2>
+                </div>
+                <div>
+                    <p class="lede">{{ $copy['stack']['lede'] }}</p>
+                    <div class="hero-actions stack-actions">
+                        <a href="#cost-calculation" class="btn btn--teal btn--sm">
+                            {{ $copy['stack']['cta_calc'] }}
+                            <x-icon name="arrow-right" :size="15" />
+                        </a>
+                        <a href="#services-tabs" class="btn btn--ghost btn--sm">{{ $copy['stack']['cta_tabs'] }}</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-stack-grid">
+                @foreach ($copy['stack']['layers'] as $layer)
+                    <a href="#services-tabs" class="service-stack-card" data-stack-jump="{{ ltrim($layer['target'], '#') }}">
+                        <span class="pillar-num">{{ $layer['num'] }}</span>
+                        <h3>{{ $layer['title'] }}</h3>
+                        <p>{{ $layer['desc'] }}</p>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <section class="section section--tight" id="services-tabs" data-service-tabs>
         <div class="shell">
             <div class="section-head">
@@ -71,7 +102,7 @@
                                     <div class="auto-item"><span>{{ $item }}</span></div>
                                 @endforeach
                             </div>
-                            <a href="{{ route('free-hr-audit') }}" class="btn btn--teal btn--sm s1">{{ $copy['pillar_link'] }}</a>
+                            <a href="#cost-calculation" class="btn btn--teal btn--sm s1">{{ $copy['pillar_link'] }}</a>
                         </div>
 
                         <div class="service-tab-table">
@@ -133,6 +164,117 @@
         </div>
     </section>
 
+    <section class="section section--alt" id="cost-calculation">
+        <div class="shell">
+            <div class="section-head">
+                <p class="kicker">{{ $copy['cost_calc']['kicker'] }}</p>
+                <h2>{{ $copy['cost_calc']['heading'] }}</h2>
+                <p class="lede">{{ $copy['cost_calc']['lede'] }}</p>
+            </div>
+
+            <div class="calc-grid">
+                <form class="calc-inputs card" onsubmit="return false;" aria-label="HR cost calculator">
+                    <div class="calc-field">
+                        <div class="calc-field-head">
+                            <label for="calc-headcount">Active employees</label>
+                            <strong id="calc-headcount-val">20 staff</strong>
+                        </div>
+                        <input id="calc-headcount" class="custom-slider-input" type="range" min="5" max="100" step="5" value="20">
+                    </div>
+
+                    <div class="calc-field">
+                        <div class="calc-field-head">
+                            <label for="calc-hires">Monthly hires needed</label>
+                            <strong id="calc-hires-val">3 hires / mo</strong>
+                        </div>
+                        <input id="calc-hires" class="custom-slider-input" type="range" min="1" max="10" step="1" value="3">
+                    </div>
+
+                    <div class="calc-field">
+                        <label class="calc-select-label" for="calc-setup">Current HR setup</label>
+                        <select id="calc-setup" class="calc-select">
+                            <option value="inhouse">One 9-to-5 HR hire + disconnected tools</option>
+                            <option value="founder">Founder handling HR + ad-hoc hiring</option>
+                            <option value="agency">Per-hire recruiting agencies + freelancers</option>
+                        </select>
+                    </div>
+                </form>
+
+                <div class="calc-output card">
+                    <p class="kicker">Live PKR estimate</p>
+                    <div class="calc-metrics">
+                        <div class="calc-metric">
+                            <span>Est. current monthly HR cost</span>
+                            <strong id="calc-current-cost">PKR 153,000</strong>
+                        </div>
+                        <div class="calc-metric calc-metric--accent">
+                            <span id="calc-plan-label">Recommended: Starter (3 hires incl.)</span>
+                            <strong id="calc-emplowise-cost">PKR 40,000 / mo</strong>
+                        </div>
+                    </div>
+                    <p class="calc-savings" id="calc-savings-note">
+                        Estimated monthly saving: <strong>PKR 113,000 / mo</strong> while moving hiring, payroll, and policies under one accountable team.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#case-studies" class="btn btn--teal btn--sm" id="calc-to-cases">
+                            {{ $copy['cost_calc']['cta_cases'] }}
+                            <x-icon name="arrow-right" :size="15" />
+                        </a>
+                        <a href="{{ route('why-emplowise') }}" class="btn btn--ghost btn--sm">{{ $copy['cost_calc']['cta_pricing'] }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="case-studies">
+        <div class="shell">
+            <div class="section-head">
+                <p class="kicker">{{ $copy['case_studies']['kicker'] }}</p>
+                <h2>{{ $copy['case_studies']['heading'] }}</h2>
+                <p class="lede">{{ $copy['case_studies']['lede'] }}</p>
+            </div>
+
+            <div class="grid-3 case-study-grid">
+                @foreach ($copy['case_studies']['cards'] as $card)
+                    <article class="card case-study-card">
+                        <span class="case-tag">{{ $card['tag'] }}</span>
+                        <p class="case-metric">{{ $card['metric'] }}</p>
+                        <h3>{{ $card['title'] }}</h3>
+                        <dl class="case-dl">
+                            <div>
+                                <dt>Gap</dt>
+                                <dd>{{ $card['problem'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Action</dt>
+                                <dd>{{ $card['action'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Outcome</dt>
+                                <dd>{{ $card['result'] }}</dd>
+                            </div>
+                        </dl>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="case-cta-bar">
+                <div>
+                    <h3>{{ $copy['case_studies']['cta_heading'] }}</h3>
+                    <p>{{ $copy['case_studies']['cta_sub'] }}</p>
+                    <p class="case-audit-subtle">
+                        <a href="{{ route('free-hr-audit') }}">{{ $copy['case_studies']['cta_audit_note'] }}</a>
+                    </p>
+                </div>
+                <a href="{{ route('contact') }}" class="btn btn--teal" id="case-book-call">
+                    {{ $copy['case_studies']['cta_book'] }}
+                    <x-icon name="arrow-right" :size="16" />
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section class="section section--alt">
         <div class="shell">
             <div class="section-head">
@@ -160,8 +302,8 @@
                 <h2>{{ $copy['outcomes']['heading'] }}</h2>
                 <p class="lede">{{ $copy['outcomes']['lede'] }}</p>
                 <div class="hero-actions">
-                    <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['outcomes']['cta'] }}</a>
-                    <a href="{{ route('why-emplowise') }}" class="btn btn--outline-light">See pricing &amp; tiers</a>
+                    <a href="#cost-calculation" class="btn btn--teal">{{ $copy['outcomes']['cta'] }}</a>
+                    <a href="{{ route('contact') }}" class="btn btn--outline-light">Book a call</a>
                 </div>
             </div>
             <div>
