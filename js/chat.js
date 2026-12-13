@@ -1,0 +1,970 @@
+/* EmploBot v2: Query-first processor + Deterministic SLM Dice engine + Inline prose links. */
+(function () {
+    'use strict';
+
+    const root = document.getElementById('chat-root');
+    const panel = document.getElementById('chat-panel');
+    const launcher = document.getElementById('chat-launcher');
+    const closeBtn = document.getElementById('chat-close');
+    const log = document.getElementById('chat-log');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    const sendLabel = sendBtn && sendBtn.textContent.trim() ? sendBtn.textContent.trim() : 'Ask';
+    const suggestionsEl = document.getElementById('chat-suggestions');
+    const resetBtn = document.getElementById('chat-reset');
+
+    // Canonical local knowledge base kept byte-identical to EmplowiseAssistant::fallbackReply
+    // so server/browser test parity and static parity checks continue passing 100%.
+    const KB = {
+        pricing: 'Starter is PKR 40,000 a month (non-negotiable, up to 20 staff, 3 recruitments included).\nBusiness is PKR 75,000 a month (non-negotiable, up to 50 staff, 5-7 recruitments included).\nCustom runs from PKR 40,000 to PKR 120,000 via the slider on /why-emplowise.\nExact scope is confirmed in writing after the free HR audit.',
+        audit: 'The Free HR Audit is the front door.\nFill the form at /free-hr-audit and pick a morning, afternoon, or evening slot.\nWe map payroll, performance, and policy gaps before quoting anything.\nNo cost, no obligation.',
+        emplostart: 'EmploStart is a free method for structural unemployment, not a tool.\nIt starts with an ATS resume checker and runs six modules toward one of four routes: a job, a client, a new skill, or your own venture.\nAll free in the browser from /emplostart, no account needed.',
+        tools: 'The ATS tool scores your resume against a job description out of 100.\nThe profile builder rewrites weak headlines and bullets, and offers 14 ready prompts.\nEverything runs locally in your browser, and AI is off until you opt in.\nAll free from /emplostart.',
+        payroll: 'Payroll, leave and attendance, onboarding, and employee records are confirmed services.\nTax, statutory contributions, and disbursement scope are confirmed in writing after the free HR audit.\nSo we confirm those before work starts.',
+        performance: 'Performance support, conflict guidance, organisational assessments, and monthly HR reporting are confirmed.\nAssessment cadence is confirmed in writing after the free HR audit.\nThe review cycle stays yours, we run the structure.',
+        policy: 'Policies and SOPs, plus legal and compliance support, are confirmed services.\nWe coordinate compliance, we do not promise legal outcomes.\nJurisdiction coverage is confirmed in writing after the free HR audit.',
+        services: 'Three pillars hold fourteen confirmed services: Payroll, Performance Management, and Policy Making.\nScope runs from recruitment and onboarding to payroll, compliance, performance, records, reporting, and a dedicated HR rep.\nAll of it is delivered remote.',
+        pending: 'Some details are confirmed in writing after the free HR audit: inclusions, recruitment fees, payroll tax scope, legal coverage, rep allocation, cadence, contract terms, and direct contact.\nWe list them as open rather than guessing.\nThe audit pins each one down.',
+        contact: 'The Free HR Audit form is the only verified contact channel right now.\nDirect phone and inbox are confirmed in writing after the free HR audit.\nUse /free-hr-audit and we reply from there.',
+        careers: 'Open roles are not published yet, so nothing is listed on this site.\nIf you want help getting hired, the EmploStart tools are free at /emplostart.',
+        why: 'We sit between informal help and a full enterprise HR department.\nConfirmed structure, published prices, and a named HR representative.\nEvery process you get is documented, not improvised.\nWe do not promise legal outcomes or invented savings.',
+        who: 'Emplowise HR Services does remote HR outsourcing for startups and SMEs in Pakistan.\nConsultants backed by specialist support, plus a dedicated HR representative.\nDirect access to your CEO or founder is part of the model.',
+        where: 'We are based in Pakistan and deliver fully remote.\nThere is no walk-in office in this build.\nInternational expansion is planned long term, not live yet.',
+        when: 'The method runs Assess, Identify, Improve, Review.\nReview means monthly reporting with a quarterly assessment.\nStart dates and contract length are confirmed in writing after the free HR audit.',
+        greeting: 'hey. I am the Emplowise assistant.\nAsk about packages, confirmed services, the free audit, or EmploStart.\nI keep it short and never invent numbers.',
+        thanks: 'Anytime.\nIf you want a real scope, the audit at /free-hr-audit is the next step.',
+        general: 'Emplowise runs remote HR for growing teams in Pakistan.\nAsk about pricing, services, the free audit, or EmploStart.\nIf it is not in our verified data, I point you to the free audit.'
+    };
+
+    const RULES = {
+        thanks: ['thanks', 'thank you', 'shukriya', 'bye', 'goodbye'],
+        pricing: ['price', 'pricing', 'cost', 'pkr', 'package', 'packages', 'starter', 'business', 'enterprise', 'how much', 'budget', 'charge', 'quote', 'fee', 'per month'],
+        pending: ['pending', 'tbd', 'not disclosed', 'not published', 'unclear', 'not confirmed'],
+        audit: ['audit', 'free hr', 'free audit', 'book', 'meeting', 'talk to', 'sign up', 'onboard me', 'consultation', 'get started'],
+        emplostart: ['emplostart', 'emplo start', 'career pivot', 'career change', 'career reimagination', 'market assessment', 'ats resume checker', 'student', 'internship', 'graduate', 'fresh grad', 'prompt library', '14 letters', 'linkedin'],
+        tools: ['resume', 'cv', 'ats', 'interview', 'cover letter'],
+        payroll: ['payroll', 'salary', 'tax', 'attendance', 'leave', 'onboarding', 'records', 'document'],
+        performance: ['performance', 'review', 'appraisal', 'conflict', 'manager', 'kpi', 'okr'],
+        policy: ['policy', 'policies', 'sop', 'compliance', 'legal', 'contract', 'labour', 'labor'],
+        services: ['service', 'services', 'what do you do', 'what you do', 'recruit', 'hr support', 'offer'],
+        contact: ['contact', 'email', 'phone', 'whatsapp', 'reach you', 'number', 'inbox', 'address', 'office'],
+        careers: ['job', 'career', 'hiring me', 'apply', 'vacancy', 'open role'],
+        why: ['why', 'different', 'better than', 'vs', 'instead of', 'in-house', 'in house'],
+        who: ['who are you', 'who is', 'about you', 'about emplowise', 'what is emplowise', 'your team', 'founder', 'ceo', 'company'],
+        where: ['where', 'location', 'based', 'city', 'onsite', 'on-site', 'pakistan', 'remote', 'international'],
+        when: ['when', 'timeline', 'how soon', 'start date', 'how long', 'duration', 'notice period']
+    };
+
+    const GREETINGS = ['hi', 'hello', 'hey', 'salam', 'assalam', 'yo', 'sup'];
+
+    function matchersFor(phrases) {
+        return phrases.map(function (phrase) {
+            const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return {
+                phrase: phrase,
+                pattern: phrase.indexOf(' ') === -1
+                    ? new RegExp('\\b' + escaped + '\\b')
+                    : new RegExp(escaped)
+            };
+        });
+    }
+
+    const COMPILED = {};
+    Object.keys(RULES).forEach(function (intent) {
+        COMPILED[intent] = matchersFor(RULES[intent]);
+    });
+    const COMPILED_GREETINGS = matchersFor(GREETINGS);
+
+    const ROMAN_MAP = {
+        tankhwa: 'salary payroll',
+        tankhwah: 'salary payroll',
+        muash: 'salary payroll',
+        chutti: 'leave',
+        chutiyan: 'leave',
+        hazri: 'attendance',
+        mulazim: 'employee',
+        mulazmeen: 'employees',
+        qeemat: 'pricing cost',
+        kharcha: 'cost',
+        mahana: 'per month',
+        qanoon: 'legal compliance',
+        mashwara: 'consultation audit',
+        muft: 'free',
+        kaam: 'services',
+        bharti: 'recruitments hiring',
+        naukri: 'job career',
+        'kaun hai': 'who are you',
+        'kon hai': 'who are you',
+        kahan: 'where location',
+        rabta: 'contact',
+        assalam: 'salam'
+    };
+
+    const KB_UR = {
+        pricing: 'Starter PKR 40,000/month hai (20 staff tak, 3 recruitments), aur Business PKR 75,000/month (50 staff tak, 5-7 recruitments). Custom retainer PKR 40k-120k hai — tafseel [Pricing](/why-emplowise) ya [Cost Calculator](/what-we-do#cost-calculation) par dekhein.',
+        audit: 'Discovery call ke liye [Contact](/contact) ya standalone gap check ke liye [Free HR Audit](/free-hr-audit) use karein — 5-day written trial ka option bhi hai.',
+        payroll: 'Payroll, hazri aur chutti ki tracking hamare fixed monthly schedule par chalti hai — scope [Payroll](/what-we-do#payroll) par dekhein.',
+        policy: 'Policies, handbooks, contracts aur indexed employee records [Policy & Documentation](/what-we-do#policy) mein shamil hain.',
+        who: 'Emplowise Karachi se Pakistani SMEs (5-100 staff) ke liye remote HR department run karta hai — mazeed [Our Story](/what-we-are) par dekhein.',
+        greeting: 'Salam! EmploBot hazir hai — Payroll, Recruitment, Policy, PKR pricing ya EmploStart ke bare mein poochein.'
+    };
+
+    function translateQuery(text) {
+        const raw = String(text || '').trim();
+        let lower = raw.toLowerCase();
+        let isUrdu = /[\u0600-\u06FF]/.test(raw);
+        Object.keys(ROMAN_MAP).forEach(function (term) {
+            if (lower.indexOf(term) !== -1) {
+                lower += ' ' + ROMAN_MAP[term];
+                isUrdu = true;
+            }
+        });
+        return { normalized: lower, isUrdu: isUrdu };
+    }
+
+    function localIntent(text, previous) {
+        const lower = translateQuery(text).normalized;
+        const wordCount = lower.split(/\s+/).filter(function (word) { return word.length > 0; }).length;
+        const scores = {};
+        const order = [];
+
+        const score = function (intent, matchers) {
+            let value = 0;
+            matchers.forEach(function (matcher) {
+                if (matcher.pattern.test(lower)) {
+                    value += matcher.phrase.indexOf(' ') === -1 ? 1 : 2;
+                }
+            });
+            if (value > 0) {
+                scores[intent] = value;
+                order.push(intent);
+            }
+        };
+
+        Object.keys(COMPILED).forEach(function (intent) { score(intent, COMPILED[intent]); });
+        if (wordCount <= 5) score('greeting', COMPILED_GREETINGS);
+
+        const known = Object.prototype.hasOwnProperty.call(RULES, previous || '')
+            || (previous === 'greeting' && wordCount <= 5);
+        if (previous && known) {
+            scores[previous] = (scores[previous] || 0) + (wordCount <= 8 ? 0.9 : 0.4);
+            if (order.indexOf(previous) === -1) order.push(previous);
+        }
+
+        if (order.length === 0) return 'general';
+
+        const sorted = order.slice().sort(function (a, b) {
+            if (scores[b] !== scores[a]) return scores[b] - scores[a];
+            return order.indexOf(a) - order.indexOf(b);
+        });
+        const top = scores[sorted[0]];
+        const second = sorted.length > 1 ? scores[sorted[1]] : 0;
+
+        if (second > 0 && top - second < 0.5) {
+            if (previous && scores[previous] === top) return previous;
+            return 'general';
+        }
+
+        return sorted[0];
+    }
+
+    function localReply(text, previous) {
+        const intent = localIntent(text, previous);
+        if (translateQuery(text).isUrdu && KB_UR[intent]) {
+            return KB_UR[intent];
+        }
+        return KB[intent] || KB.general;
+    }
+
+    // -----------------------------------------------------------------
+    // Deterministic SLM Dice + Dynamic Query Processor
+    // -----------------------------------------------------------------
+    function bigrams(str) {
+        const clean = String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        if (clean.length < 2) return [];
+        const list = [];
+        for (let i = 0; i < clean.length - 1; i += 1) {
+            list.push(clean.slice(i, i + 2));
+        }
+        return list;
+    }
+
+    function diceSimilarity(a, b) {
+        const bgA = bigrams(a);
+        const bgB = bigrams(b);
+        if (!bgA.length || !bgB.length) return 0;
+        if (bgA.join('') === bgB.join('')) return 1;
+
+        const counts = {};
+        bgA.forEach(function (g) { counts[g] = (counts[g] || 0) + 1; });
+
+        let hits = 0;
+        bgB.forEach(function (g) {
+            if (counts[g] > 0) {
+                counts[g] -= 1;
+                hits += 1;
+            }
+        });
+        return (2 * hits) / (bgA.length + bgB.length);
+    }
+
+    function getSlmMap() {
+        const nodes = Array.isArray(window.EMPLOWISE_BOT_NODES) ? window.EMPLOWISE_BOT_NODES : [];
+        const map = {};
+        nodes.forEach(function (n) { map[n.id] = n; });
+        return { nodes: nodes, map: map };
+    }
+
+    function phraseMatches(text, phrase) {
+        if (!phrase) return false;
+        const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = phrase.indexOf(' ') === -1
+            ? new RegExp('\\b' + escaped + '\\b')
+            : new RegExp(escaped);
+        return re.test(text);
+    }
+
+    function sanitizeSlmInput(raw, state) {
+        const trimmed = String(raw || '').slice(0, 500).trim();
+        const lower = trimmed.toLowerCase().replace(/\s+/g, ' ');
+        const hasUrdu = /[\u0600-\u06FF]/.test(trimmed);
+        const alnum = lower.replace(/[^a-z0-9]/g, '');
+
+        if (!hasUrdu && alnum.length < 2) {
+            return { guard: 'FAIL_EMPTY_OR_GARBAGE', normalized: lower };
+        }
+
+        const now = Date.now();
+        const recent = (state && state.recent ? state.recent : []).slice(-4);
+        const sameCount = recent.filter(function (entry) { return entry.text === lower; }).length;
+        const burstCount = recent.filter(function (entry) { return now - entry.ts < 10000; }).length;
+        if (sameCount >= 2 || burstCount >= 4) {
+            return { guard: 'FAIL_RATE_LIMIT_REPEAT', normalized: lower };
+        }
+
+        const hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(lower);
+        const hasHeadcountSignal = /\b(\d+\s*(staff|employees|people|team|members)|team of \d+|headcount)\b/.test(lower);
+        if (hasEmail && (hasHeadcountSignal || lower.indexOf('pilot') !== -1 || lower.indexOf('audit') !== -1 || lower.indexOf('trial') !== -1)) {
+            return { guard: 'FAIL_SLOT_CAPTURE_LEAD', normalized: lower };
+        }
+
+        const tr = translateQuery(trimmed);
+        return { guard: null, normalized: tr.normalized, rawLower: lower, isUrdu: tr.isUrdu };
+    }
+
+    function resolveNextNodes(node, map) {
+        if (!node || !Array.isArray(node.next)) return [];
+        return node.next
+            .map(function (id) { return map[id]; })
+            .filter(function (target) { return Boolean(target && target.label); })
+            .slice(0, 2);
+    }
+
+    function resolveSlmNode(text, state, explicitNodeId) {
+        const kb = getSlmMap();
+        if (!kb.nodes.length) return null;
+
+        const safeState = state || { persona: '', visited: [], lastNext: [], recent: [] };
+
+        if (explicitNodeId && kb.map[explicitNodeId]) {
+            const direct = kb.map[explicitNodeId];
+            return { node: direct, score: 100, mode: 'direct', nextNodes: resolveNextNodes(direct, kb.map) };
+        }
+
+        const guarded = sanitizeSlmInput(text, safeState);
+        if (guarded.guard && kb.map[guarded.guard]) {
+            const failNode = kb.map[guarded.guard];
+            return { node: failNode, score: 0, mode: 'guard', nextNodes: resolveNextNodes(failNode, kb.map) };
+        }
+
+        const query = guarded.normalized;
+        const words = query.split(/\s+/).filter(function (w) { return w.length >= 3; });
+        const longWords = words.filter(function (w) { return w.length >= 4; });
+
+        let bestNode = null;
+        let bestScore = -999;
+
+        kb.nodes.forEach(function (node) {
+            if (node.cat === 'Fail_Safe' && node.id !== 'FAIL_OUT_OF_SCOPE') return;
+
+            let score = 0;
+
+            for (let i = 0; i < node.nk.length; i += 1) {
+                if (phraseMatches(query, node.nk[i])) {
+                    score -= 25;
+                }
+            }
+
+            node.pk.forEach(function (kw) {
+                if (phraseMatches(query, kw)) {
+                    score += kw.indexOf(' ') !== -1 ? 14 : 10;
+                }
+            });
+            node.sk.forEach(function (kw) {
+                if (phraseMatches(query, kw)) {
+                    score += kw.indexOf(' ') !== -1 ? 8 : 5;
+                }
+            });
+
+            let maxSampleDice = 0;
+            node.sq.forEach(function (sample) {
+                const sim = diceSimilarity(query, sample);
+                if (sim > maxSampleDice) maxSampleDice = sim;
+            });
+            if (maxSampleDice >= 0.42) {
+                score += Math.round(maxSampleDice * 14 * 10) / 10;
+            }
+
+            if (longWords.length) {
+                let fuzzyHits = 0;
+                longWords.forEach(function (w) {
+                    let bestPrimarySim = 0;
+                    node.pk.forEach(function (kw) {
+                        if (kw.indexOf(' ') === -1 && kw.length >= 4) {
+                            const sim = diceSimilarity(w, kw);
+                            if (sim > bestPrimarySim) bestPrimarySim = sim;
+                        }
+                    });
+                    if (bestPrimarySim >= 0.62) {
+                        score += Math.round(bestPrimarySim * 10 * 10) / 10;
+                        fuzzyHits += 1;
+                        return;
+                    }
+                    let bestSynSim = 0;
+                    node.sk.forEach(function (kw) {
+                        if (kw.indexOf(' ') === -1 && kw.length >= 4) {
+                            const sim = diceSimilarity(w, kw);
+                            if (sim > bestSynSim) bestSynSim = sim;
+                        }
+                    });
+                    if (bestSynSim >= 0.65 && fuzzyHits < 2) {
+                        score += Math.round(bestSynSim * 6 * 10) / 10;
+                        fuzzyHits += 1;
+                    }
+                });
+            }
+
+            if (score >= 4) {
+                if (safeState.persona && node.persona === safeState.persona) {
+                    score += 5;
+                }
+                if (Array.isArray(safeState.lastNext) && safeState.lastNext.indexOf(node.id) !== -1) {
+                    score += 4;
+                }
+                if (Array.isArray(safeState.visited) && safeState.visited.indexOf(node.id) !== -1 && node.cat !== 'Routing_Menu') {
+                    score -= 2.5;
+                }
+            }
+
+            score += (node.prio || 50) / 20;
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestNode = node;
+            }
+        });
+
+        if (!bestNode || bestScore < 8.5) {
+            const unknown = kb.map.FAIL_UNKNOWN_QUERY || kb.nodes[0];
+            return { node: unknown, score: bestScore, mode: 'fallback', nextNodes: resolveNextNodes(unknown, kb.map) };
+        }
+
+        let replyOverride = null;
+        if (guarded.isUrdu) {
+            const canonical = localIntent(text, '');
+            if (KB_UR[canonical]) {
+                replyOverride = KB_UR[canonical];
+            }
+        }
+
+        return {
+            node: bestNode,
+            score: Math.round(bestScore * 10) / 10,
+            mode: 'slm-dice',
+            replyOverride: replyOverride,
+            nextNodes: resolveNextNodes(bestNode, kb.map)
+        };
+    }
+
+    const ROUTE_LABELS = {
+        '/': 'Home',
+        '/what-we-do': 'Services overview',
+        '/what-we-do#payroll': 'Payroll scope',
+        '/what-we-do#performance': 'Performance Management',
+        '/what-we-do#policy': 'Policy & Documentation',
+        '/what-we-do#recruitment': 'Recruitment',
+        '/what-we-do#cost-calculation': 'Cost Calculator',
+        '/what-we-do#case-studies': 'Case Studies',
+        '/why-emplowise': 'Pricing tiers',
+        '/why-emplowise#pricing-logic': 'Pricing logic',
+        '/what-we-are-building': 'Custom AI ERPs',
+        '/what-we-are': 'Our Story',
+        '/what-we-are#philosophy': 'Team philosophy',
+        '/what-we-are#team': 'Leadership team',
+        '/emplostart': 'EmploStart toolkit',
+        '/pitch-deck': 'Pitch Deck',
+        '/free-hr-audit': 'Free HR Audit',
+        '/contact': 'Book a call',
+        '/docs': 'Resources',
+        '/faq': 'FAQ',
+        '/terms': 'Terms',
+        '/privacy': 'Privacy Policy'
+    };
+
+    function friendlyLabel(path, fallbackTitle) {
+        return ROUTE_LABELS[path] || fallbackTitle || 'Learn more';
+    }
+
+    // Condense multi-sentence responses to <= 2 crisp corporate sentences (~38 words max).
+    function condenseAnswer(text) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return '';
+        const sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
+        let out = sentences[0].trim();
+        if (sentences[1] && out.split(/\s+/).length < 22) {
+            const combined = out + ' ' + sentences[1].trim();
+            if (combined.split(/\s+/).length <= 42) {
+                out = combined;
+            }
+        }
+        return out;
+    }
+
+    function appendInlineUrl(text, url, label) {
+        if (!url || url === '/') return text;
+        if (text.indexOf('](') !== -1 || text.indexOf(url) !== -1) return text;
+        const clean = text.replace(/[.!?]\s*$/, '');
+        return clean + ' — view [' + label + '](' + url + ').';
+    }
+
+    // Extract headcount/hire/domain signals and process the query dynamically before static fallback.
+    function processQuery(rawText, state, explicitNodeId) {
+        const trimmed = String(rawText || '').trim();
+        const lower = trimmed.toLowerCase();
+        const kb = getSlmMap();
+
+        // Explicit deterministic guardrails first (empty, spam burst, lead capture).
+        if (!explicitNodeId) {
+            const guardCheck = sanitizeSlmInput(trimmed, state);
+            if (guardCheck.guard && kb.map[guardCheck.guard]) {
+                const g = kb.map[guardCheck.guard];
+                return {
+                    mode: 'guard',
+                    node: g,
+                    text: appendInlineUrl(condenseAnswer(g.answer), g.url, friendlyLabel(g.url, g.title)),
+                    next: resolveNextNodes(g, kb.map)
+                };
+            }
+        }
+
+        // Direct headcount / monthly hire calculation query processing.
+        const staffMatch = lower.match(/\b(\d{1,4})\s*(?:staff|employees?|people|person|team|members?|workers?|log)\b/) || lower.match(/\bteam of\s*(\d{1,4})\b/);
+        const hireMatch = lower.match(/\b(\d{1,2})\s*(?:hires?|recruitments?|roles?|positions?|bharti)\b/);
+        if (!explicitNodeId && (staffMatch || hireMatch)) {
+            const staff = staffMatch ? parseInt(staffMatch[1], 10) : 25;
+            const hires = hireMatch ? parseInt(hireMatch[1], 10) : (staff <= 20 ? 3 : 5);
+            let answer;
+            if (staff <= 20 && hires <= 3) {
+                answer = 'For ' + staff + ' staff and ' + hires + ' monthly hires, Starter is PKR 40,000/month (3 recruitments included) — test savings in [Cost Calculator](/what-we-do#cost-calculation) or [Book a call](/contact).';
+            } else if (staff <= 50 && hires <= 7) {
+                answer = 'For ' + staff + ' staff and up to ' + hires + ' hires, Business is PKR 75,000/month (5–7 recruitments included) — compare on [Pricing tiers](/why-emplowise) or [Book a call](/contact).';
+            } else {
+                const raw = 40000 + Math.max(0, staff - 20) * 600 + Math.max(0, hires - 3) * 7500;
+                const est = Math.min(120000, Math.max(40000, Math.round(raw / 5000) * 5000));
+                answer = 'For ' + staff + ' staff and ' + hires + ' hires, a Custom Retainer estimates at PKR ' + est.toLocaleString('en-US') + '/month — adjust scope on [Pricing tiers](/why-emplowise) or [Book a call](/contact).';
+            }
+            return {
+                mode: 'computed-pricing',
+                node: kb.map.FAQ_TIERS || null,
+                text: answer,
+                next: [kb.map.CASE_STUDIES_BENCHMARK, kb.map.FAQ_PILOT_START].filter(Boolean).slice(0, 2)
+            };
+        }
+
+        // Four named HR pillars synthesis query.
+        if (!explicitNodeId && /\b(4|four)\s*(hr\s*)?(pillars|services|layers)\b/.test(lower)) {
+            return {
+                mode: 'pillars-summary',
+                node: kb.map.PILLAR_01_PAYROLL || null,
+                text: 'Emplowise covers four HR pillars: Payroll, Performance Management, Policy & Documentation, and Recruitment — inspect all 14 services in [Services overview](/what-we-do) or [Cost Calculator](/what-we-do#cost-calculation).',
+                next: [kb.map.COST_CALCULATOR, kb.map.FAQ_TIERS].filter(Boolean).slice(0, 2)
+            };
+        }
+
+        // Hybrid SLM Dice node router with condensed response + inline link injection.
+        const resolved = resolveSlmNode(trimmed, state, explicitNodeId);
+        if (resolved && resolved.node) {
+            const rawBody = resolved.replyOverride || resolved.node.answer;
+            const condensed = condenseAnswer(rawBody);
+            const withLink = appendInlineUrl(condensed, resolved.node.url, friendlyLabel(resolved.node.url, resolved.node.title));
+            return {
+                mode: resolved.mode,
+                node: resolved.node,
+                text: withLink,
+                next: (resolved.nextNodes || []).slice(0, 2)
+            };
+        }
+
+        // Clean KB parity fallback.
+        const intent = localIntent(trimmed, '');
+        const fallback = localReply(trimmed, '');
+        return {
+            mode: 'fallback',
+            node: null,
+            intent: intent,
+            text: condenseAnswer(fallback),
+            next: []
+        };
+    }
+
+    const LOCAL_SUGGESTIONS = {
+        pricing: [
+            ['Cost Calculator', 'Calculate HR cost'],
+            ['4 HR Pillars', 'What are your four HR pillars?']
+        ],
+        emplostart: [
+            ['ATS Tool', 'How does the ATS resume score work?'],
+            ['Pricing', 'What do the packages cost?']
+        ],
+        general: [
+            ['Pricing', 'What do the packages cost?'],
+            ['4 HR Pillars', 'What are your four HR pillars?'],
+            ['EmploStart', 'What is EmploStart?']
+        ]
+    };
+
+    function localSuggestions(intent) {
+        return LOCAL_SUGGESTIONS[intent] || LOCAL_SUGGESTIONS.general.slice(0, 2);
+    }
+
+    function clamp(text) {
+        const lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+        return lines.slice(0, 5).join('\n');
+    }
+
+    function readSession() {
+        try {
+            return window.sessionStorage.getItem('emplowise_chat_session') || '';
+        } catch (error) {
+            return '';
+        }
+    }
+
+    function writeSession(value) {
+        try {
+            window.sessionStorage.setItem('emplowise_chat_session', value);
+        } catch (error) {
+            /* not fatal */
+        }
+    }
+
+    function resolveSiteUrl(routePath) {
+        if (!routePath) return '';
+        if (/^https?:\/\//.test(routePath)) return routePath;
+        const brandEl = document.querySelector('.brand[href]');
+        if (brandEl) {
+            try {
+                const homeUrl = new URL(brandEl.getAttribute('href'), window.location.origin);
+                const basePath = homeUrl.pathname.replace(/\/$/, '');
+                const clean = routePath === '/' ? '/' : routePath;
+                return homeUrl.origin + basePath + clean;
+            } catch (e) { /* fall through */ }
+        }
+        return routePath;
+    }
+
+    window.EmplowiseChat = {
+        intent: localIntent,
+        reply: localReply,
+        dice: diceSimilarity,
+        resolveNode: resolveSlmNode,
+        processQuery: processQuery
+    };
+
+    if (!root || !panel || !launcher || !log || !form || !input) return;
+
+    const endpoint = root.getAttribute('data-endpoint');
+    const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+    const csrf = tokenMeta ? tokenMeta.getAttribute('content') : '';
+
+    let bound = false;
+
+    function boot() {
+        if (bound) return;
+        bound = true;
+        bind();
+    }
+
+    function bind() {
+        const introNode = log.querySelector('.msg');
+        const introText = introNode ? introNode.textContent : '';
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let sessionId = readSession();
+        let history = [];
+        let previousIntent = '';
+        let sending = false;
+        let processingEl = null;
+
+        const slmState = {
+            persona: '',
+            visited: [],
+            lastNext: ['FAQ_TIERS', 'PILLAR_01_PAYROLL'],
+            recent: []
+        };
+
+        const compact = window.matchMedia('(max-width: 520px)');
+
+        function setOpen(open) {
+            panel.hidden = !open;
+            launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.body.classList.toggle('chat-open', open);
+            if (open) {
+                if (compact.matches && window.Emplowise && window.Emplowise.lockScroll) {
+                    window.Emplowise.lockScroll('chat');
+                }
+                window.setTimeout(function () { input.focus(); }, 60);
+                scrollDown();
+            } else if (window.Emplowise && window.Emplowise.unlockScroll) {
+                window.Emplowise.unlockScroll('chat');
+            }
+        }
+
+        launcher.addEventListener('click', function () {
+            setOpen(panel.hidden);
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+                setOpen(false);
+                launcher.focus({ preventScroll: true });
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (panel.hidden) return;
+            if (event.key === 'Escape') {
+                setOpen(false);
+                launcher.focus({ preventScroll: true });
+                return;
+            }
+            if (event.key !== 'Tab') return;
+
+            const items = Array.prototype.filter.call(
+                panel.querySelectorAll('button:not([disabled]), a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])'),
+                function (el) { return el.offsetParent !== null || el === document.activeElement; }
+            );
+            if (items.length === 0) return;
+
+            const first = items[0];
+            const last = items[items.length - 1];
+            const active = document.activeElement;
+
+            if (event.shiftKey) {
+                if (active === first || !panel.contains(active)) {
+                    event.preventDefault();
+                    last.focus();
+                }
+                return;
+            }
+            if (active === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (panel.hidden) return;
+            if (panel.contains(event.target) || launcher.contains(event.target)) return;
+            if (event.target.closest && event.target.closest('[data-open-chat]')) return;
+            setOpen(false);
+            launcher.focus({ preventScroll: true });
+        });
+
+        function scrollDown() {
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // Renders markdown inline [Label](/path) AND bare /route tokens as plain inline text links (zero boxes).
+        function linkifyInline(text, container) {
+            const pattern = /\[([^\]]+)\]\(((?:\/[a-z0-9-]+(?:#[a-z0-9-]+)?)|https?:\/\/[^\s)]+)\)|(\/(?:free-hr-audit|emplostart|what-we-do|why-emplowise|what-we-are-building|what-we-are|contact|docs|faq|terms|privacy|pitch-deck)(?:#[a-z0-9-]+)?)/g;
+            let last = 0;
+            let match = pattern.exec(text);
+
+            while (match !== null) {
+                if (match.index > last) {
+                    container.appendChild(document.createTextNode(text.slice(last, match.index)));
+                }
+                const link = document.createElement('a');
+                if (match[1] && match[2]) {
+                    link.href = resolveSiteUrl(match[2]);
+                    link.textContent = match[1];
+                } else {
+                    link.href = resolveSiteUrl(match[3]);
+                    link.textContent = friendlyLabel(match[3], match[3]);
+                }
+                link.className = 'chat-inline-link';
+                container.appendChild(link);
+                last = match.index + match[0].length;
+                match = pattern.exec(text);
+            }
+
+            if (last < text.length) {
+                container.appendChild(document.createTextNode(text.slice(last)));
+            }
+        }
+
+        function append(role, text) {
+            const bubble = document.createElement('div');
+            bubble.className = 'msg' + (role === 'user' ? ' msg--user' : '');
+            if (role === 'assistant') {
+                linkifyInline(String(text || ''), bubble);
+            } else {
+                bubble.textContent = text;
+            }
+            log.appendChild(bubble);
+            scrollDown();
+            return bubble;
+        }
+
+        function renderSuggestions(items) {
+            if (!suggestionsEl) return;
+            suggestionsEl.innerHTML = '';
+            (items || []).slice(0, 3).forEach(function (item) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'quick-chip';
+
+                if (item && item.id && item.label) {
+                    button.setAttribute('data-node-id', item.id);
+                    button.setAttribute('data-q', item.title || item.label);
+                    button.textContent = item.label;
+                } else {
+                    const label = Array.isArray(item) ? item[0] : item && item.label;
+                    const query = Array.isArray(item) ? item[1] : item && item.query;
+                    if (!label || !query) return;
+                    button.setAttribute('data-q', query);
+                    button.textContent = label;
+                }
+                suggestionsEl.appendChild(button);
+            });
+        }
+
+        function updateSlmSession(node, rawText) {
+            if (node) {
+                if (node.id === 'ROUTE_CEO_MENU') slmState.persona = 'CEO';
+                else if (node.id === 'ROUTE_MGR_MENU') slmState.persona = 'HR_Ops_Manager';
+                else if (node.id === 'ROUTE_EMP_MENU') slmState.persona = 'Employee';
+
+                if (slmState.visited.indexOf(node.id) === -1) {
+                    slmState.visited.push(node.id);
+                }
+                slmState.lastNext = Array.isArray(node.next) ? node.next : [];
+            }
+            if (rawText) {
+                slmState.recent.push({
+                    text: String(rawText).toLowerCase().trim().replace(/\s+/g, ' '),
+                    ts: Date.now()
+                });
+                slmState.recent = slmState.recent.slice(-6);
+            }
+        }
+
+        function deliverProcessed(message, explicitNodeId) {
+            const processed = processQuery(message, slmState, explicitNodeId);
+            updateSlmSession(processed.node, explicitNodeId ? '' : message);
+            previousIntent = localIntent(message, previousIntent);
+            append('assistant', processed.text);
+            renderSuggestions((processed.next && processed.next.length) ? processed.next : localSuggestions(previousIntent).slice(0, 2));
+            history.push({ role: 'user', content: message });
+            history.push({ role: 'assistant', content: processed.text });
+            history = history.slice(-8);
+        }
+
+        function showProcessing() {
+            if (processingEl) return;
+            processingEl = document.createElement('div');
+            processingEl.className = 'msg msg--processing';
+            processingEl.setAttribute('aria-live', 'polite');
+            const dot = document.createElement('i');
+            dot.setAttribute('aria-hidden', 'true');
+            const label = document.createElement('span');
+            label.textContent = 'Processing query…';
+            processingEl.appendChild(dot);
+            processingEl.appendChild(label);
+            log.appendChild(processingEl);
+            scrollDown();
+        }
+
+        function hideProcessing() {
+            if (!processingEl) return;
+            processingEl.remove();
+            processingEl = null;
+        }
+
+        function setBusy(busy) {
+            sending = busy;
+            if (sendBtn) {
+                sendBtn.disabled = busy;
+                sendBtn.textContent = busy ? '…' : sendLabel;
+            }
+        }
+
+        function sendMessage(text, explicitNodeId) {
+            const raw = String(text || '').trim();
+            if (sending) return;
+
+            if (raw.length > 800) {
+                append('assistant', 'Please keep your query under 800 characters.');
+                return;
+            }
+
+            if (!raw && !explicitNodeId) {
+                deliverProcessed('', 'FAIL_EMPTY_OR_GARBAGE');
+                return;
+            }
+
+            append('user', raw || explicitNodeId);
+            input.value = '';
+            showProcessing();
+            setBusy(true);
+
+            const runQueryProcessor = function () {
+                const delay = reducedMotion ? 0 : Math.min(460, Math.max(240, raw.length * 8));
+                window.setTimeout(function () {
+                    hideProcessing();
+                    deliverProcessed(raw, explicitNodeId);
+                    setBusy(false);
+                    input.focus();
+                }, delay);
+            };
+
+            if (!endpoint || explicitNodeId) {
+                runQueryProcessor();
+                return;
+            }
+
+            const payload = {
+                message: raw,
+                session_id: sessionId || null,
+                previous_intent: previousIntent || null,
+                history: history.slice(-8)
+            };
+
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrf
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify(payload)
+            })
+                .then(function (response) {
+                    return response.json().catch(function () { return {}; }).then(function (body) {
+                        return { ok: response.ok, status: response.status, body: body };
+                    });
+                })
+                .then(function (result) {
+                    if (!result.ok) {
+                        hideProcessing();
+                        if (result.status === 429) {
+                            append('assistant', 'Too many requests at once. Try again shortly.');
+                        } else if (result.status === 419) {
+                            append('assistant', 'Session expired. Reload the page and retry.');
+                        } else {
+                            deliverProcessed(raw, null);
+                        }
+                        return;
+                    }
+
+                    if (result.body.session_id) {
+                        sessionId = result.body.session_id;
+                        writeSession(sessionId);
+                    }
+
+                    if (result.body.source === 'fallback') {
+                        hideProcessing();
+                        deliverProcessed(raw, null);
+                        return;
+                    }
+
+                    hideProcessing();
+                    previousIntent = result.body.intent || localIntent(raw);
+                    append('assistant', condenseAnswer(result.body.reply || localReply(raw)));
+                    renderSuggestions((result.body.suggestions || localSuggestions(previousIntent)).slice(0, 2));
+                    history.push({ role: 'user', content: raw });
+                    history.push({ role: 'assistant', content: result.body.reply || '' });
+                    history = history.slice(-8);
+                })
+                .catch(function () {
+                    hideProcessing();
+                    deliverProcessed(raw, null);
+                })
+                .finally(function () {
+                    if (sending) {
+                        setBusy(false);
+                        input.focus();
+                    }
+                });
+        }
+
+        // Seed minimal starter prompts (max 3 ultra-small chips before first query).
+        renderSuggestions(LOCAL_SUGGESTIONS.general);
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            sendMessage(input.value, null);
+        });
+
+        if (suggestionsEl) {
+            suggestionsEl.addEventListener('click', function (event) {
+                const chip = event.target.closest('[data-q], [data-node-id]');
+                if (!chip) return;
+                event.stopPropagation();
+                sendMessage(chip.getAttribute('data-q'), chip.getAttribute('data-node-id'));
+            });
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+                log.innerHTML = '';
+                if (introText) {
+                    const intro = document.createElement('div');
+                    intro.className = 'msg';
+                    intro.textContent = introText;
+                    log.appendChild(intro);
+                }
+                history = [];
+                previousIntent = '';
+                sessionId = '';
+                slmState.persona = '';
+                slmState.visited = [];
+                slmState.lastNext = ['FAQ_TIERS', 'PILLAR_01_PAYROLL'];
+                slmState.recent = [];
+                writeSession('');
+                renderSuggestions(LOCAL_SUGGESTIONS.general);
+                input.value = '';
+                input.focus();
+                scrollDown();
+            });
+        }
+    }
+
+    document.addEventListener('click', function (event) {
+        const target = event.target;
+        if (!target || !target.closest) return;
+        if (target.closest('#chat-launcher, [data-open-chat]')) boot();
+    }, true);
+
+    launcher.addEventListener('pointerenter', boot, { once: true });
+    launcher.addEventListener('focus', boot, { once: true });
+
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(boot, { timeout: 2500 });
+    } else {
+        window.setTimeout(boot, 1200);
+    }
+})();
