@@ -185,6 +185,12 @@ strong { font-weight: 600; color: var(--navy); }
     background-clip: padding-box;
 }
 
+/* Paint containment for below-the-fold sections to speed up initial render. */
+main > .section ~ .section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
