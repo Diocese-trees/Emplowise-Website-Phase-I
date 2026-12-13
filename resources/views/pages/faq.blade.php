@@ -4,43 +4,57 @@
 @section('meta_description', $seo['description'])
 
 @section('content')
-    <section class="page-head">
+    <section class="page-head page-head--compact">
         <div class="shell shell--narrow">
             <nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">{{ config('emplowise.copy.layout.breadcrumb_home') }}</a>
                 <span aria-hidden="true">/</span>
                 <span>{{ $copy['breadcrumb'] }}</span>
             </nav>
-            <p class="kicker">{{ str_replace([':count', ':groups'], [$total, count($groups)], $copy['kicker']) }}</p>
             @php($h1Text = $seo['h1'] ?? '')
             @php($h1Accent = $seo['h1_accent'] ?? null)
             <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
-            <p class="lede">
-                {{ $seo['intro'] }}
-            </p>
+            <p class="lede">{{ $seo['intro'] }}</p>
+            <div class="faq-head-meta">
+                <span class="faq-count-pill">{{ $total }} questions across {{ count($groups) }} categories</span>
+                <div class="faq-head-quick">
+                    <button type="button" class="btn btn--teal btn--sm" data-open-chat>Ask Emplobot</button>
+                    <a href="{{ route('contact') }}" class="btn btn--ghost btn--sm">Get in touch</a>
+                </div>
+            </div>
         </div>
     </section>
 
     <section class="section section--tight">
         <div class="shell shell--narrow">
-            <div class="faq-toolbar">
-                <div class="search-box" id="faq-search-box">
-                    <x-icon name="search" :size="16" />
-                    <label class="sr-only" for="faq-search">{{ $copy['search_label'] }}</label>
-                    <input id="faq-search" type="search" placeholder="{{ $copy['search_placeholder'] }}" autocomplete="off">
-                    <button type="button" class="search-clear" id="faq-clear" aria-label="{{ $copy['clear_search'] }}" hidden>&times;</button>
+            <div class="faq-toolbar faq-toolbar--sticky">
+                <div class="faq-search-row">
+                    <div class="search-box" id="faq-search-box">
+                        <x-icon name="search" :size="16" />
+                        <label class="sr-only" for="faq-search">{{ $copy['search_label'] }}</label>
+                        <input id="faq-search" type="search" placeholder="{{ $copy['search_placeholder'] }}" autocomplete="off">
+                        <button type="button" class="search-clear" id="faq-clear" aria-label="{{ $copy['clear_search'] }}" hidden>&times;</button>
+                    </div>
+                    <button type="button" class="btn btn--ghost btn--sm faq-expand-btn" id="faq-toggle-all" aria-pressed="false">
+                        Expand all
+                    </button>
                 </div>
-                <div class="filter-row" id="faq-filters">
-                    <button type="button" class="filter-btn is-active" data-faq-filter="all">{{ $copy['filter_all'] }}</button>
+
+                <div class="filter-row" id="faq-filters" role="group" aria-label="Filter FAQ by topic">
+                    <button type="button" class="filter-btn is-active" data-faq-filter="all">
+                        {{ $copy['filter_all'] }} ({{ $total }})
+                    </button>
                     @foreach ($groups as $group)
-                        <button type="button" class="filter-btn" data-faq-filter="{{ $group['category'] }}">{{ $group['category'] }}</button>
+                        <button type="button" class="filter-btn" data-faq-filter="{{ $group['category'] }}">
+                            {{ $group['category'] }} ({{ count($group['items']) }})
+                        </button>
                     @endforeach
                 </div>
             </div>
 
             <div id="faq-list">
                 @foreach ($groups as $groupIndex => $group)
-                    <section class="faq-group" data-faq-group data-cat="{{ $group['category'] }}">
+                    <section class="faq-group" id="faq-cat-{{ $groupIndex }}" data-faq-group data-cat="{{ $group['category'] }}">
                         <div class="faq-group-head">
                             <h2>{{ $group['category'] }}</h2>
                             <span>{{ count($group['items']) }} {{ $copy['answers_suffix'] }}</span>
@@ -73,31 +87,18 @@
 
             <p class="faq-empty" id="faq-empty">{{ $copy['empty'] }}</p>
 
-            <div class="card card--flat s3">
-                <div class="panel-head s4">
-                    <div>
-                        <p class="kicker s5">{{ $copy['assistant']['kicker'] }}</p>
-                        <h2 class="s6">{{ $copy['assistant']['heading'] }}</h2>
-                    </div>
-                    <span class="badge">{{ $copy['assistant']['badge'] }}</span>
+            <div class="faq-help-strip">
+                <div class="faq-help-copy">
+                    <h2>{{ $copy['assistant']['heading'] }}</h2>
+                    <p>{{ $copy['assistant']['body'] }}</p>
                 </div>
-                <p class="small s7">
-                    {{ $copy['assistant']['body'] }}
-                </p>
-                <button type="button" class="btn btn--primary btn--sm" data-open-chat>{{ $copy['assistant']['button'] }}</button>
+                <div class="faq-help-actions">
+                    <button type="button" class="btn btn--teal btn--sm" data-open-chat>{{ $copy['assistant']['button'] }}</button>
+                    <a href="{{ route('contact') }}" class="btn btn--ghost btn--sm">Get in touch</a>
+                </div>
             </div>
 
             <p class="small muted s1">{{ $note }}</p>
-        </div>
-    </section>
-
-    <section class="cta-band">
-        <div class="shell cta-inner">
-            <h2>{{ $copy['cta_band']['heading'] }}</h2>
-            <div class="cta-actions">
-                <a href="{{ route('free-hr-audit') }}" class="btn btn--teal">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('emplostart') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
-            </div>
         </div>
     </section>
 

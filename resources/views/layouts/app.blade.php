@@ -40,6 +40,8 @@
             'free-hr-audit' => 'Free HR Audit',
             'pitch-deck' => 'Pitch Deck',
             'docs' => 'Documentation',
+            'our-partners' => 'Our Partners',
+            'partners-wanted' => 'Partners Wanted',
             'terms' => 'Terms',
             'privacy' => 'Privacy',
         ];
@@ -173,8 +175,8 @@
 
     <link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset_v('favicon.png') }}">
-    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/jakarta-fdb05bf0-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset_v('fonts/outfit-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset_v('fonts/jakarta-fdb05bf0-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     {{-- Inline so data-theme is on <html> before the first paint. Its exact
          bytes are whitelisted by a SHA-256 hash in the CSP; see
          App\Support\ThemeBootstrap. Toggles and storage live in theme.js. --}}
@@ -246,7 +248,6 @@
 <script src="{{ asset_v('js/theme.js') }}" defer></script>
 <script src="{{ asset_v('js/app.js') }}" defer></script>
 <script src="{{ asset_v('js/consent.js') }}" defer></script>
-<script src="{{ asset_v('js/bot-dataset.js') }}" defer></script>
 <script src="{{ asset_v('js/chat.js') }}" defer></script>
 <script src="{{ asset_v('build/motion.js') }}" defer></script>
 @stack('scripts')

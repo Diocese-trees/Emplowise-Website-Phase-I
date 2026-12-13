@@ -1,15 +1,11 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
+/* Lightweight GPU-only motion & speculative navigation (zero GSAP bloat). */
 (function () {
     'use strict';
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // -----------------------------------------------------------------
-    // 1. Splash Screen (Always active on Home; session-gated elsewhere)
+    // 1. Snappy Non-Blocking Splash Screen (< 0.42s total on Home)
     // -----------------------------------------------------------------
     const splash = document.getElementById('app-splash');
     const SPLASH_KEY = 'emplowise:splashed';
@@ -28,22 +24,35 @@ gsap.registerPlugin(ScrollTrigger);
                 window.sessionStorage.setItem(SPLASH_KEY, '1');
             } catch (e) { /* ignore */ }
 
+            let closed = false;
             const finishSplash = () => {
-                gsap.to(splash, {
-                    opacity: 0,
-                    y: reducedMotion ? 0 : -12,
-                    duration: reducedMotion ? 0.22 : 0.4,
-                    ease: 'power2.out',
-                    onComplete: () => splash.remove(),
-                });
+                if (closed || !splash.isConnected) return;
+                closed = true;
+
+                if (typeof splash.animate === 'function') {
+                    const anim = splash.animate(
+                        [
+                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                            { opacity: 0, transform: reducedMotion ? 'translate3d(0, 0, 0)' : 'translate3d(0, -10px, 0)' },
+                        ],
+                        {
+                            duration: reducedMotion ? 130 : 180,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            fill: 'forwards',
+                        }
+                    );
+                    anim.onfinish = () => splash.remove();
+                } else {
+                    splash.remove();
+                }
             };
 
-            const holdMs = isHomePage ? 720 : 280;
-            if (document.readyState === 'complete') {
+            const holdMs = isHomePage ? 220 : 110;
+            if (document.readyState !== 'loading') {
                 window.setTimeout(finishSplash, holdMs);
             } else {
-                window.addEventListener('load', () => window.setTimeout(finishSplash, holdMs), { once: true });
-                window.setTimeout(finishSplash, 1450);
+                document.addEventListener('DOMContentLoaded', () => window.setTimeout(finishSplash, holdMs), { once: true });
+                window.setTimeout(finishSplash, 550);
             }
         }
     }
@@ -81,10 +90,11 @@ gsap.registerPlugin(ScrollTrigger);
     }
 
     // -----------------------------------------------------------------
-    // 3. Speculative Route Prefetching (Hover / Focus)
+    // 3. Speculative Route Prefetching (Hover / Focus + Idle Sidebar Pre-Warm)
     // -----------------------------------------------------------------
     const prefetched = new Set();
-    const canPrefetch = !navigator.connection || (!navigator.connection.saveData && navigator.connection.effectiveType !== '2g');
+    const conn = navigator.connection;
+    const canPrefetch = !conn || (!conn.saveData && conn.effectiveType !== '2g' && conn.effectiveType !== 'slow-2g');
 
     function prefetchUrl(href) {
         if (!canPrefetch || !href) return;
@@ -112,38 +122,58 @@ gsap.registerPlugin(ScrollTrigger);
         };
         document.addEventListener('pointerenter', onPointerIntent, { capture: true, passive: true });
         document.addEventListener('focusin', onPointerIntent, { passive: true });
+
+        const warmPrimaryNav = () => {
+            const navLinks = document.querySelectorAll('.nav-list a[href]');
+            navLinks.forEach((a, idx) => {
+                if (idx < 7 && !a.hasAttribute('download')) prefetchUrl(a.href);
+            });
+        };
+
+        if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(warmPrimaryNav, { timeout: 1800 });
+        } else {
+            window.setTimeout(warmPrimaryNav, 900);
+        }
     }
 
     // -----------------------------------------------------------------
-    // 4. GSAP Motion (opacity + transform only, <= 450ms, reduced-motion safe)
+    // 4. GPU Entrance Motion (opacity + transform only, <= 320ms)
     // -----------------------------------------------------------------
-    if (reducedMotion) return;
+    if (reducedMotion || typeof Element.prototype.animate !== 'function') return;
 
     const heroCopy = document.querySelector('.hero-copy');
-    const heroPanel = document.querySelector('.hero-panel');
+    const heroPanel = document.querySelector('.hero-panel, #hero-panel');
 
     if (heroCopy) {
-        gsap.from(heroCopy.children, {
-            opacity: 0,
-            y: 16,
-            duration: 0.42,
-            stagger: 0.06,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
+        Array.from(heroCopy.children).forEach((child, idx) => {
+            child.animate(
+                [
+                    { opacity: 0, transform: 'translate3d(0, 12px, 0)' },
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                ],
+                {
+                    duration: 280,
+                    delay: idx * 35,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    fill: 'backwards',
+                }
+            );
         });
     }
 
     if (heroPanel) {
-        gsap.from(heroPanel, {
-            opacity: 0,
-            y: 18,
-            duration: 0.45,
-            delay: 0.12,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-        });
+        heroPanel.animate(
+            [
+                { opacity: 0, transform: 'translate3d(0, 14px, 0)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+            ],
+            {
+                duration: 310,
+                delay: 70,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'backwards',
+            }
+        );
     }
-
-    // Scroll-triggered opacity/y hides are intentionally disabled so rapid scrolling
-    // and direct hash navigation never leave content looking half-rendered.
 })();

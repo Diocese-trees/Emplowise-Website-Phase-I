@@ -145,6 +145,22 @@ final class SiteController extends Controller
         ]);
     }
 
+    public function ourPartners(): View
+    {
+        return view('pages.our-partners', [
+            'seo' => config('emplowise.seo.our-partners'),
+            'copy' => config('emplowise.copy.our-partners'),
+        ]);
+    }
+
+    public function partnersWanted(): View
+    {
+        return view('pages.partners-wanted', [
+            'seo' => config('emplowise.seo.partners-wanted'),
+            'copy' => config('emplowise.copy.partners-wanted'),
+        ]);
+    }
+
     public function audit(): View
     {
         return view('pages.audit', [

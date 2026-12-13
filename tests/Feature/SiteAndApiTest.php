@@ -28,6 +28,8 @@ final class SiteAndApiTest extends TestCase
             '/contact' => 'Contact Emplowise',
             '/what-we-are-building' => 'custom AI ERP',
             '/free-hr-audit' => 'free HR audit in Pakistan',
+            '/our-partners' => 'Advegen',
+            '/partners-wanted' => 'Softiqo',
             '/terms' => 'Terms of Service',
             '/privacy' => 'Privacy Policy',
         ];
@@ -159,7 +161,7 @@ final class SiteAndApiTest extends TestCase
 
     public function test_pages_render_without_php_diagnostics(): void
     {
-        $pages = ['/', '/what-we-are', '/what-we-do', '/why-emplowise', '/emplostart', '/faq', '/contact', '/what-we-are-building', '/free-hr-audit', '/terms', '/privacy'];
+        $pages = ['/', '/what-we-are', '/team', '/what-we-do', '/why-emplowise', '/emplostart', '/faq', '/contact', '/what-we-are-building', '/free-hr-audit', '/our-partners', '/partners-wanted', '/terms', '/privacy'];
         $markers = ['Warning:', 'Notice:', 'Deprecated:', 'Fatal error', 'Undefined variable', 'Undefined array key'];
 
         foreach ($pages as $path) {
@@ -207,6 +209,8 @@ final class SiteAndApiTest extends TestCase
             '/terms' => 'terms',
             '/privacy' => 'privacy',
             '/docs' => 'docs',
+            '/our-partners' => 'our-partners',
+            '/partners-wanted' => 'partners-wanted',
         ];
 
         $titles = [];
@@ -291,12 +295,12 @@ final class SiteAndApiTest extends TestCase
         $this->assertNotFalse($xml);
 
         $locations = array_map(fn ($url): string => (string) $url->loc, iterator_to_array($xml->url, false));
-        $this->assertCount(13, $locations);
+        $this->assertCount(15, $locations);
 
         foreach ([
             '/', '/what-we-are', '/team', '/what-we-do', '/why-emplowise', '/emplostart', '/faq',
             '/contact', '/what-we-are-building', '/free-hr-audit', '/terms', '/privacy',
-            '/docs',
+            '/docs', '/our-partners', '/partners-wanted',
         ] as $path) {
             $this->assertTrue(
                 collect($locations)->contains(fn (string $url): bool => (parse_url($url, PHP_URL_PATH) ?: '/') === $path),
@@ -312,17 +316,19 @@ final class SiteAndApiTest extends TestCase
 
         $this->assertStringContainsString('id="contact-form"', $html);
         $this->assertStringContainsString('name="contact_name"', $html);
+        $this->assertStringContainsString('name="topic"', $html);
+        $this->assertStringContainsString('Custom Message / Query', $html);
         $this->assertStringContainsString('name="message"', $html);
+        $this->assertStringContainsString($copy['subheadline'], $html);
 
-        $this->assertStringContainsString($copy['founder_name'], $html);
-        $this->assertStringContainsString('mailto:'.$copy['founder_email'], $html);
-        $this->assertStringContainsString('id="copy-founder-email"', $html);
+        // Founder personal email is intentionally excluded from the public contact page.
+        $this->assertStringNotContainsString('abdulhadi.45879@gmail.com', $html);
 
         $this->assertStringContainsString('mailto:'.$copy['email'], $html);
         $this->assertStringContainsString('id="copy-email"', $html);
         // Email is the only verified direct channel in this build; a phone
         // number is confirmed in writing after the audit, so no tel: link.
-        $this->assertGreaterThanOrEqual(3, substr_count($html, 'href="mailto:'));
+        $this->assertGreaterThanOrEqual(2, substr_count($html, 'href="mailto:'));
         $this->assertStringNotContainsString('href="tel:', $html);
         // The page closes on the shared footer: copyright plus the brand line.
         $this->assertStringContainsString((string) date('Y'), $html);
@@ -441,7 +447,8 @@ final class SiteAndApiTest extends TestCase
         $this->get('/faq')
             ->assertOk()
             ->assertSee($total.' questions')
-            ->assertSee('Yes. All six modules are free, with no account.');
+            ->assertSee('Emplowise runs remote HR for growing businesses.')
+            ->assertDontSee('All six modules are free');
     }
 
     public function test_faq_accordion_is_wired_for_assistive_tech(): void

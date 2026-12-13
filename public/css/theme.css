@@ -4,6 +4,14 @@
    Emerald (#065f46 / #34d399) sits cleanly on neutral Obsidian or #000000
    AMOLED black. */
 
+/* Instant (< 16ms) zero-lag theme switches: suppress transitions for 1 frame. */
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+    transition: none !important;
+    animation-duration: 0s !important;
+}
+
 html[data-theme="dark"] {
     color-scheme: dark;
 
@@ -1199,4 +1207,58 @@ html[data-theme="dark"][data-amoled="1"] .calc-grid > .calc-output,
 html[data-theme="dark"][data-amoled="1"] .price-card--custom {
     background: #09120e;
     border-color: var(--d-line-strong);
+}
+
+
+/* --- Dark & AMOLED Polarity Sync for 2026 Master Upgrade --- */
+html[data-theme="dark"] .home-hub-logo-node .hero-brand-logo--light {
+    display: none;
+}
+
+html[data-theme="dark"] .home-hub-logo-node .hero-brand-logo--dark {
+    display: block;
+}
+
+html[data-theme="dark"] .typed-highlight-bar {
+    background: rgba(52, 211, 153, 0.24);
+}
+
+html[data-theme="dark"] .typed-cursor {
+    background: #34d399;
+}
+
+html[data-theme="dark"] .home-hub-h1 em,
+html[data-theme="dark"] .home-pillar-top,
+html[data-theme="dark"] .home-action-tag,
+html[data-theme="dark"] .home-action-cta,
+html[data-theme="dark"] .fifa-dossier-line,
+html[data-theme="dark"] .price-pillar-name,
+html[data-theme="dark"] .local-ai-callout strong,
+html[data-theme="dark"] .sw-pill-num,
+html[data-theme="dark"] .sw-slide-badge,
+html[data-theme="dark"] .partner-tab-num,
+html[data-theme="dark"] .partner-detail-cell dt,
+html[data-theme="dark"] .faq-count-pill {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"][data-amoled="1"] .home-connected-hub,
+html[data-theme="dark"][data-amoled="1"] .home-action-card,
+html[data-theme="dark"][data-amoled="1"] .team-fifa-panel,
+html[data-theme="dark"][data-amoled="1"] .sw-slide,
+html[data-theme="dark"][data-amoled="1"] .partner-game-card,
+html[data-theme="dark"][data-amoled="1"] .faq-toolbar--sticky,
+html[data-theme="dark"][data-amoled="1"] .contact-visiting-card {
+    background: #040907;
+}
+
+html[data-theme="dark"][data-amoled="1"] .home-pain-banner,
+html[data-theme="dark"][data-amoled="1"] .home-pillar-node,
+html[data-theme="dark"][data-amoled="1"] .home-services-gateway,
+html[data-theme="dark"][data-amoled="1"] .pricing-writing-bar,
+html[data-theme="dark"][data-amoled="1"] .price-pillar-cell,
+html[data-theme="dark"][data-amoled="1"] .partner-detail-cell,
+html[data-theme="dark"][data-amoled="1"] .faq-help-strip,
+html[data-theme="dark"][data-amoled="1"] .contact-quick-card {
+    background: #08110d;
 }

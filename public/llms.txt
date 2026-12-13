@@ -9,13 +9,18 @@ Emplowise is a remote HR team for growing startups and SMEs in Pakistan (5–100
 - **Business (Non-negotiable)**: PKR 75,000 / month — up to 50 employees, includes **5–7 recruitments**
 - **Custom Retainer (Flexible Slider)**: PKR 40,000 to PKR 120,000 / month — scales hiring volume (3–10+ hires), headcount, and custom AI ERP workflows
 
-## Custom AI ERPs
-- Affordable, modular AI ERP builds (Payroll & Attendance ERP, Performance & Team Insight ERP, Policy & Approvals Co-Pilot) for SMEs without enterprise software budgets.
+## Four Core HR Pillars (14 Confirmed Services)
+1. **Payroll**: Monthly payroll processing, attendance & leave tracking, statutory deduction schedules.
+2. **Performance Management**: Structured performance appraisals, employee relations & PIPs, workload reviews, monthly HR reporting.
+3. **Policy & Documentation**: Employee handbooks, employment contracts & compliance documentation, indexed personnel records, executive HR advisory.
+4. **Recruitment**: Candidate sourcing & shortlisting (3 Starter; 5-7 Business; 3-10+ Custom), structured interview coordination, Day-1 onboarding.
 
-## Three Core HR Pillars (14 Confirmed Services)
-1. **Payroll & HR Operations**: Payroll, leave & attendance, onboarding, employee records.
-2. **Performance & People Insight**: Performance reviews, employee relations & conflict support, organisational assessments, monthly HR reporting.
-3. **Policy, Compliance & Documentation**: HR policies & SOPs, legal & compliance coordination, recruitment support, ongoing HR consultation.
+## Local Softwares With AI-Based Support
+- Attendance Bot, Check-In with Image Verification Bot, Sales Performance Dashboard, Sales Tracker, and Interview Tracker Bot (/what-we-are-building).
+
+## Partners
+- **Current Partners (/our-partners)**: Advegen (Branding Partner), Arch (Graphics Partner), Ark Media (Content Marketing Partner).
+- **Partners Wanted (/partners-wanted)**: Softiqo (Software Partner) + open collaboration slots.
 
 ## Leadership Squad
 - **#10 Abdul Hadi**: Founder — Strategic Marketer & Project Lead
@@ -27,7 +32,11 @@ Emplowise is a remote HR team for growing startups and SMEs in Pakistan (5–100
 - Home: /
 - Services & Pillars: /what-we-do
 - Pricing & Why Us: /why-emplowise
-- Team & Story: /what-we-are
+- Team: /team
+- Our Story: /what-we-are
+- Our Partners: /our-partners
+- Partners Wanted: /partners-wanted
+- Contact Us: /contact
 - Book Free HR Audit: /free-hr-audit
 - EmploStart (Free Career Method): /emplostart
 - Documentation & Downloads: /docs

@@ -1,4 +1,4 @@
-/* Emplowise & EmploStart: centered typed curiosity question that advances on every refresh. */
+/* Emplowise & EmploStart: dynamic pain-point typer + GPU highlight sweep + continuous cycling. */
 (function () {
     'use strict';
 
@@ -21,6 +21,7 @@
 
         const textEl = host.querySelector('[data-typed-text]');
         if (!textEl) return;
+        const barEl = host.querySelector('[data-typed-bar]');
 
         const key = host.getAttribute('data-typed-key') || 'emplowise:typed:q';
         let index = 0;
@@ -34,27 +35,52 @@
             index = Math.floor(Math.random() * questions.length);
         }
 
-        const targetText = questions[index];
         if (reducedMotion) {
-            textEl.textContent = targetText;
+            textEl.textContent = questions[index];
+            if (barEl) barEl.classList.add('is-highlighted');
             return;
         }
 
-        textEl.textContent = '';
-        let pos = 0;
+        let timer = 0;
 
-        function tick() {
-            pos += 1;
-            textEl.textContent = targetText.slice(0, pos);
-            if (pos < targetText.length) {
-                const ch = targetText.charAt(pos - 1);
-                const delay = ch === ',' || ch === ':' ? 95 : 28;
-                window.setTimeout(tick, delay);
+        function playQuestion(qIndex) {
+            const targetText = questions[qIndex];
+            if (barEl) barEl.classList.remove('is-highlighted');
+            textEl.textContent = '';
+            let pos = 0;
+
+            function tick() {
+                pos += 1;
+                textEl.textContent = targetText.slice(0, pos);
+                if (pos < targetText.length) {
+                    const ch = targetText.charAt(pos - 1);
+                    const delay = ch === ',' || ch === ':' ? 65 : 20;
+                    timer = window.setTimeout(tick, delay);
+                } else {
+                    if (barEl) barEl.classList.add('is-highlighted');
+                    // Cycle smoothly to the next pain point after 4.4s so the stage stays alive.
+                    timer = window.setTimeout(function () {
+                        index = (qIndex + 1) % questions.length;
+                        try {
+                            window.localStorage.setItem(key, String(index));
+                        } catch (e) { /* ignore */ }
+                        playQuestion(index);
+                    }, 4400);
+                }
             }
+
+            tick();
         }
 
-        // Wait briefly if the home splash is still revealing so the typing animation is visible.
-        const startDelay = document.body.classList.contains('page-home') ? 760 : 120;
-        window.setTimeout(tick, startDelay);
+        const startDelay = document.body.classList.contains('page-home') ? 260 : 90;
+        timer = window.setTimeout(function () {
+            playQuestion(index);
+        }, startDelay);
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden && timer) {
+                window.clearTimeout(timer);
+            }
+        });
     });
 })();

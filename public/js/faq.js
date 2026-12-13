@@ -41,6 +41,21 @@
     const faqFilters = document.getElementById('faq-filters');
     const faqSearchBox = document.getElementById('faq-search-box');
     const faqClear = document.getElementById('faq-clear');
+    const faqToggleAll = document.getElementById('faq-toggle-all');
+
+    if (faqToggleAll && faqList) {
+        let allExpanded = false;
+        faqToggleAll.addEventListener('click', function () {
+            allExpanded = !allExpanded;
+            faqToggleAll.setAttribute('aria-pressed', allExpanded ? 'true' : 'false');
+            faqToggleAll.textContent = allExpanded ? 'Collapse all' : 'Expand all';
+            faqList.querySelectorAll('.acc-item').forEach(function (item) {
+                if (item.hidden) return;
+                const trigger = item.querySelector('.acc-trigger');
+                if (trigger) setOpen(trigger, allExpanded);
+            });
+        });
+    }
 
     if (faqSearch && faqList) {
         const items = Array.prototype.slice.call(faqList.querySelectorAll('.acc-item'));

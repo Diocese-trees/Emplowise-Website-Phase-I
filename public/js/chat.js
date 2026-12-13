@@ -589,10 +589,38 @@
     const csrf = tokenMeta ? tokenMeta.getAttribute('content') : '';
 
     let bound = false;
+    let datasetPromise = null;
+
+    function ensureDataset() {
+        if (Array.isArray(window.EMPLOWISE_BOT_NODES) && window.EMPLOWISE_BOT_NODES.length) {
+            return Promise.resolve();
+        }
+        if (datasetPromise) return datasetPromise;
+
+        datasetPromise = new Promise(function (resolve) {
+            if (!document || typeof document.createElement !== 'function') {
+                resolve();
+                return;
+            }
+            const selfScript = document.querySelector('script[src*="js/chat.js"]');
+            const datasetSrc = selfScript && selfScript.src
+                ? selfScript.src.replace(/js\/chat\.js/, 'js/bot-dataset.js')
+                : resolveSiteUrl('/js/bot-dataset.js');
+
+            const s = document.createElement('script');
+            s.src = datasetSrc;
+            s.async = true;
+            s.onload = function () { resolve(); };
+            s.onerror = function () { resolve(); };
+            document.head.appendChild(s);
+        });
+        return datasetPromise;
+    }
 
     function boot() {
         if (bound) return;
         bound = true;
+        ensureDataset();
         bind();
     }
 
@@ -831,13 +859,16 @@
             setBusy(true);
 
             const runQueryProcessor = function () {
-                const delay = reducedMotion ? 0 : Math.min(460, Math.max(240, raw.length * 8));
-                window.setTimeout(function () {
+                const delay = reducedMotion ? 0 : Math.min(340, Math.max(160, raw.length * 6));
+                Promise.all([
+                    ensureDataset(),
+                    new Promise(function (r) { window.setTimeout(r, delay); })
+                ]).then(function () {
                     hideProcessing();
                     deliverProcessed(raw, explicitNodeId);
                     setBusy(false);
                     input.focus();
-                }, delay);
+                });
             };
 
             if (!endpoint || explicitNodeId) {
@@ -886,8 +917,10 @@
                     }
 
                     if (result.body.source === 'fallback') {
-                        hideProcessing();
-                        deliverProcessed(raw, null);
+                        ensureDataset().then(function () {
+                            hideProcessing();
+                            deliverProcessed(raw, null);
+                        });
                         return;
                     }
 
@@ -900,8 +933,10 @@
                     history = history.slice(-8);
                 })
                 .catch(function () {
-                    hideProcessing();
-                    deliverProcessed(raw, null);
+                    return ensureDataset().then(function () {
+                        hideProcessing();
+                        deliverProcessed(raw, null);
+                    });
                 })
                 .finally(function () {
                     if (sending) {

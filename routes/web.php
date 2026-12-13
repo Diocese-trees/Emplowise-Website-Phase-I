@@ -27,6 +27,10 @@ Route::get('/pitch-deck', [SiteController::class, 'pitchDeck'])->name('pitch-dec
 // The documentation hub indexes every public document and its Office download.
 Route::get('/docs', [SiteController::class, 'docs'])->name('docs');
 
+// Partner showcase carousels: current partners & target collaborations.
+Route::get('/our-partners', [SiteController::class, 'ourPartners'])->name('our-partners');
+Route::get('/partners-wanted', [SiteController::class, 'partnersWanted'])->name('partners-wanted');
+
 // Legacy URLs stay reachable after the information architecture consolidation.
 Route::redirect('/pricing', '/why-emplowise', 301);
 Route::redirect('/career-hub', '/emplostart', 301);
@@ -36,7 +40,7 @@ Route::redirect('/company-profile', '/what-we-are', 301);
 Route::redirect('/portfolio', '/what-we-do', 301);
 
 Route::get('/sitemap.xml', function () {
-    $pages = ['home', 'what-we-are', 'team', 'what-we-do', 'why-emplowise', 'emplostart', 'faq', 'contact', 'what-we-are-building', 'free-hr-audit', 'terms', 'privacy', 'docs'];
+    $pages = ['home', 'what-we-are', 'team', 'what-we-do', 'why-emplowise', 'emplostart', 'faq', 'contact', 'what-we-are-building', 'free-hr-audit', 'terms', 'privacy', 'docs', 'our-partners', 'partners-wanted'];
     $urls = '';
     foreach ($pages as $name) {
         $priority = $name === 'home' ? '1.0' : '0.8';

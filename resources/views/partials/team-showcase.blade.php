@@ -10,104 +10,145 @@
     $lead = $profiles[$leadIndex];
     $reports = $profiles;
     unset($reports[$leadIndex]);
+
+    $fifaMeta = [
+        'hadi' => [
+            'pos' => 'CPT · #10',
+            'tier' => 'FOUNDER',
+            'line' => 'Executive Apex · Leads All 4 HR Pillars',
+            'tags' => ['STR · Strategy', 'GTM · Growth', 'OPS · Delivery', 'QA · Governance'],
+        ],
+        'farooq' => [
+            'pos' => 'MD · #07',
+            'tier' => 'CO-FOUNDER',
+            'line' => 'Direct Leadership Branch · Co-Leads with #10',
+            'tags' => ['POL · Policy', 'LEG · Contracts', 'SOP · Systems', 'CMP · Compliance'],
+        ],
+        'umama' => [
+            'pos' => 'MD · #08',
+            'tier' => 'CO-FOUNDER',
+            'line' => 'Direct Leadership Branch · Co-Leads with #10',
+            'tags' => ['RES · Research', 'KPI · Reviews', 'ORG · Audits', 'WLB · Culture'],
+        ],
+        'ali' => [
+            'pos' => 'ADV · #01',
+            'tier' => 'COACH & ADVISOR',
+            'line' => 'Advisory & Brand Wing · Aligned with #10',
+            'tags' => ['BRD · Identity', 'PRD · Product', 'UX · Systems', 'GOV · Counsel'],
+        ],
+    ];
 @endphp
 
-<div class="team-player-stage team-player-stage--captain" id="team-live-stage" aria-live="polite">
-    <div class="team-player-card">
-        <div class="team-player-topbar">
-            <span class="team-player-badge">{{ $team['live_badge'] ?? 'Live Player Card' }}</span>
-            <span class="team-player-counter" id="live-card-status">PLAYER 1 OF {{ count($profiles) }}</span>
-        </div>
-
-        <div class="team-player-body">
-            <div class="team-player-crest">
-                <span class="team-player-num" id="live-card-num">#{{ $lead['num'] }}</span>
-                <div class="team-player-jersey-host" id="live-card-jersey" aria-hidden="true"></div>
-            </div>
-
-            <div class="team-player-details">
-                <p class="team-role" id="live-card-role">{{ $lead['role'] }}</p>
-                <h3 class="team-player-name" id="live-card-name">{{ $lead['name'] }}</h3>
-                <p class="team-player-focus">
-                    <span>{{ $team['focus_label'] }}</span>
-                    <strong id="live-card-focus">{{ $lead['focus'] }}</strong>
-                </p>
-                <p class="team-player-bio" id="live-card-bio">{{ $lead['bio'] }}</p>
-
-                <div class="team-player-controls">
-                    <button type="button" class="btn btn--ghost btn--sm" id="live-card-prev">Previous Player</button>
-                    <button type="button" class="btn btn--teal btn--sm" id="live-card-next">
-                        Next Player
-                        <x-icon name="arrow-right" :size="15" />
-                    </button>
-                </div>
-            </div>
-        </div>
+{{-- 1. Connected Corporate Football Hierarchy Map --}}
+<div class="team-hierarchy-pitch" id="team-live-stage">
+    <div class="team-pitch-header">
+        <span class="team-pitch-badge">Tactical Reporting Hierarchy</span>
+        <span class="team-pitch-hint">Select any squad node to focus their Corporate FIFA Card below</span>
     </div>
-</div>
 
-<div class="team-stage">
-    <div class="team-window">
-        <div class="team-lead team-player-tile team-player-tile--slot-0 is-active-player"
+    <div class="team-hierarchy-tree">
+        {{-- Apex Captain Node (keeps exact single class="team-lead " invariant) --}}
+        <div class="team-lead team-pitch-node team-pitch-node--lead is-active-player"
              tabindex="0"
              role="button"
              aria-pressed="true"
-             aria-controls="team-live-stage"
              data-player-select="{{ $lead['id'] }}"
-             data-player-num="{{ $lead['num'] }}"
-             data-player-role="{{ $lead['role'] }}"
-             data-player-name="{{ $lead['name'] }}"
-             data-player-focus="{{ $lead['focus'] }}"
-             data-player-bio="{{ $lead['bio'] }}"
-             data-player-lead="1">
-            @include('partials.team-portrait', ['profile' => $lead, 'size' => 'lead'])
+             data-target-panel="fifa-panel-{{ $lead['id'] }}">
+            <span class="team-pitch-num">#{{ $lead['num'] }}</span>
             <div class="team-lead-body">
-                <p class="team-role">#{{ $lead['num'] }} · {{ $lead['role'] }}</p>
-                <h3>{{ $lead['name'] }}</h3>
-                <p class="team-focus">
-                    <span>{{ $team['focus_label'] }}</span>
-                    {{ $lead['focus'] }}
-                </p>
-                <p class="team-bio">{{ $lead['bio'] }}</p>
+                <span class="team-pitch-role">{{ $lead['role'] }}</span>
+                <strong>{{ $lead['name'] }}</strong>
+                <span class="team-pitch-focus">{{ $lead['focus'] }}</span>
             </div>
         </div>
 
-        <div class="team-branch">
-            <span class="team-branch-label">{{ $team['chart_label'] }}</span>
+        {{-- Architectural SVG/CSS Branch Lines --}}
+        <div class="team-tree-connectors" aria-hidden="true">
+            <span class="team-tree-stem"></span>
+            <span class="team-tree-bar"></span>
+            <div class="team-tree-drops">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
 
+        {{-- Direct Co-Founders & Coach Line (keeps exact class="team-chart" + aria-label invariant) --}}
         <ul class="team-chart" aria-label="{{ $team['chart_aria'] }}">
-            @foreach ($reports as $reportIndex => $profile)
+            @foreach ($reports as $profile)
                 <li class="team-report">
-                    <div class="team-report-card team-player-tile team-player-tile--slot-{{ $loop->iteration }}"
+                    <div class="team-pitch-node"
                          tabindex="0"
                          role="button"
                          aria-pressed="false"
-                         aria-controls="team-live-stage"
                          data-player-select="{{ $profile['id'] }}"
-                         data-player-num="{{ $profile['num'] }}"
-                         data-player-role="{{ $profile['role'] }}"
-                         data-player-name="{{ $profile['name'] }}"
-                         data-player-focus="{{ $profile['focus'] }}"
-                         data-player-bio="{{ $profile['bio'] }}"
-                         data-player-lead="0">
-                        <div class="team-report-head">
-                            @include('partials.team-portrait', ['profile' => $profile, 'size' => 'sm'])
-                            <div class="team-report-id">
-                                <p class="team-role">#{{ $profile['num'] }} · {{ $profile['role'] }}</p>
-                                <h3>{{ $profile['name'] }}</h3>
-                            </div>
+                         data-target-panel="fifa-panel-{{ $profile['id'] }}">
+                        <span class="team-pitch-num">#{{ $profile['num'] }}</span>
+                        <div class="team-pitch-meta">
+                            <span class="team-pitch-role">{{ $profile['role'] }}</span>
+                            <strong>{{ $profile['name'] }}</strong>
+                            <span class="team-pitch-focus">{{ $profile['focus'] }}</span>
                         </div>
-                        <p class="team-focus">
-                            <span>{{ $team['focus_label'] }}</span>
-                            {{ $profile['focus'] }}
-                        </p>
-                        <p class="team-bio">{{ $profile['bio'] }}</p>
                     </div>
                 </li>
             @endforeach
         </ul>
     </div>
+</div>
+
+{{-- 2. Dedicated Panel + Corporate FIFA Card Per Team Member --}}
+<div class="team-fifa-roster">
+    @foreach ($profiles as $index => $profile)
+        @php
+            $meta = $fifaMeta[$profile['id']] ?? [
+                'pos' => 'SQD · #'.$profile['num'],
+                'tier' => strtoupper($profile['role']),
+                'line' => 'Core Leadership Squad',
+                'tags' => ['OPS · Delivery', 'GOV · Standards'],
+            ];
+            $isCaptain = ! empty($profile['lead']);
+        @endphp
+        <article class="team-fifa-panel {{ $isCaptain ? 'team-fifa-panel--captain is-focused-panel' : '' }}"
+                 id="fifa-panel-{{ $profile['id'] }}"
+                 data-fifa-panel="{{ $profile['id'] }}">
+            {{-- Corporate FIFA Shield Card --}}
+            <div class="fifa-card {{ $isCaptain ? 'fifa-card--captain' : '' }}">
+                <div class="fifa-card-top">
+                    <div class="fifa-card-rank">
+                        <span class="fifa-card-num">{{ $profile['num'] }}</span>
+                        <span class="fifa-card-pos">{{ explode(' ', $meta['pos'])[0] }}</span>
+                    </div>
+                    <span class="fifa-card-club">EMPLOWISE FC</span>
+                </div>
+
+                <div class="fifa-card-kit">
+                    @include('partials.team-portrait', ['profile' => $profile, 'size' => 'fifa'])
+                </div>
+
+                <div class="fifa-card-plate">
+                    <p class="fifa-card-surname">{{ $profile['jersey_name'] }}</p>
+                    <p class="fifa-card-tier">{{ $meta['tier'] }}</p>
+                </div>
+
+                <ul class="fifa-card-attrs" aria-label="Core domain attributes">
+                    @foreach ($meta['tags'] as $tag)
+                        <li>{{ $tag }}</li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- Executive Mandate & Hierarchy Panel --}}
+            <div class="fifa-dossier">
+                <div class="fifa-dossier-head">
+                    <span class="fifa-dossier-line">{{ $meta['line'] }}</span>
+                    <span class="fifa-dossier-squad">SQUAD #{{ $profile['num'] }}</span>
+                </div>
+                <h3 class="fifa-dossier-name">{{ $profile['name'] }}</h3>
+                <p class="fifa-dossier-role">{{ $profile['role'] }} · <strong>{{ $profile['focus'] }}</strong></p>
+                <p class="fifa-dossier-bio">{{ $profile['bio'] }}</p>
+            </div>
+        </article>
+    @endforeach
 </div>
 
 <p class="team-note">{{ $team['panel_note'] }}</p>

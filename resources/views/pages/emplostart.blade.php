@@ -44,10 +44,8 @@
     {{-- 1B. EMPLOSTART INTRO + LAUNCHER BELOW THE FOLD --}}
     <section class="page-head launcher-head">
         <div class="shell">
-            @php($h1Text = $seo['h1'] ?? '')
-            @php($h1Accent = $seo['h1_accent'] ?? null)
-            <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
-            <p class="lede">{{ $seo['intro'] }}</p>
+            <h1>The job market is the problem, <em>you are not.</em></h1>
+            <p class="lede">Take care of your LinkedIn profile without a hassle. Open EmploStart locally in your browser to build your profile, audit your CV, and plan your next career move for free.</p>
 
             <div class="launcher-actions">
                 <a href="{{ $emplostartUrl }}" class="btn btn--primary" target="_blank" rel="noopener">

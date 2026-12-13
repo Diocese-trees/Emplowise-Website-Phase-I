@@ -4,75 +4,77 @@
 @section('meta_description', $seo['description'])
 
 @section('content')
-    {{-- Centered Typed Curiosity Stage (Zero clutter above the fold) --}}
-    <section class="hero hero--editorial hero--typed-stage">
-        <div class="shell typed-stage-inner">
-            <p class="typed-question-display"
-               data-typed-questions="{{ json_encode($copy['curiosity_questions']) }}"
-               data-typed-key="emplowise:home:q"
-               aria-live="polite">
-                <span data-typed-text>{{ $copy['curiosity_questions'][0] }}</span><span class="typed-cursor" aria-hidden="true"></span>
-            </p>
-            <p class="typed-stage-brand">{{ $copy['meet_label'] }}</p>
-            <p class="typed-stage-tagline">{{ $copy['tagline'] }}</p>
-        </div>
-    </section>
-
-    {{-- Core Overview + MVP moved below the fold --}}
-    <section class="section home-overview" id="overview">
-        <div class="shell hero-grid hero-grid--clean">
-            <div class="hero-copy">
-                <div class="hero-brand-mark">
-                    <img class="hero-brand-logo hero-brand-logo--light" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="184" height="40" decoding="async">
-                    <img class="hero-brand-logo hero-brand-logo--dark" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="184" height="40" decoding="async">
-                </div>
-                <p class="kicker">{{ $copy['kicker'] }}</p>
-                @php($h1Text = $seo['h1'] ?? '')
-                @php($h1Accent = $seo['h1_accent'] ?? null)
-                <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
-                <p class="hero-lead">{{ $seo['intro'] }}</p>
-
-                <div class="hero-actions">
-                    <a href="{{ route('what-we-do') }}#cost-calculation" class="btn btn--teal">
-                        {{ $copy['cta_primary'] }}
-                        <x-icon name="arrow-right" :size="16" />
-                    </a>
-                    <a href="{{ route('contact') }}" class="btn btn--ghost">{{ $copy['cta_secondary'] }}</a>
-                </div>
+    {{-- 1. Connected Brand + 4-Pillar Hub (Compact, interactive, zero empty stage or _ USP line) --}}
+    <section class="section home-hub-hero" id="overview">
+        <div class="shell">
+            {{-- Dynamic Animated Pain-Point Ticker with GPU Highlight & Live Cursor --}}
+            <div class="home-pain-banner">
+                <p class="typed-question-display"
+                   data-typed-questions="{{ json_encode($copy['curiosity_questions']) }}"
+                   data-typed-key="emplowise:home:q"
+                   aria-live="polite">
+                    <span class="typed-highlight-wrap">
+                        <span data-typed-text>{{ $copy['curiosity_questions'][0] }}</span>
+                        <span class="typed-highlight-bar" data-typed-bar aria-hidden="true"></span>
+                    </span><span class="typed-cursor" aria-hidden="true"></span>
+                </p>
             </div>
 
-            <aside class="hero-mvp" id="hero-panel" aria-label="{{ $copy['mvp']['title'] }}">
-                <div class="hero-mvp-head">
-                    <span class="hero-mvp-kicker">{{ $copy['mvp']['kicker'] }}</span>
-                    <span class="hero-mvp-badge">{{ $copy['mvp']['badge'] }}</span>
+            {{-- Emplowise Logo Visually Connected to All 4 HR Pillars --}}
+            <div class="home-connected-hub" id="hero-panel">
+                <div class="home-hub-anchor hero-copy">
+                    <div class="home-hub-logo-node">
+                        <img class="hero-brand-logo hero-brand-logo--light" src="{{ asset_v('img/emplowise-horiz.svg') }}" alt="Emplowise" width="210" height="45" decoding="async">
+                        <img class="hero-brand-logo hero-brand-logo--dark" src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="210" height="45" decoding="async">
+                    </div>
+                    @php($h1Text = $seo['h1'] ?? '')
+                    @php($h1Accent = $seo['h1_accent'] ?? null)
+                    <h1 class="home-hub-h1">@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
+                    <p class="home-hub-lead">{{ $seo['intro'] }}</p>
                 </div>
-                <p class="hero-mvp-title">{{ $copy['mvp']['title'] }}</p>
-                <dl class="hero-mvp-list">
-                    @foreach ($copy['mvp']['rows'] as $row)
-                        <div class="hero-mvp-row">
-                            <dt>
-                                <strong>{{ $row['label'] }}</strong>
-                                <span>{{ $row['detail'] }}</span>
-                            </dt>
-                            <dd>{{ $row['value'] }}</dd>
-                        </div>
+
+                <div class="home-hub-stem" aria-hidden="true">
+                    <span class="home-hub-stem-v"></span>
+                    <span class="home-hub-stem-h"></span>
+                </div>
+
+                <div class="home-pillar-connectors" aria-label="Four connected Emplowise HR pillars">
+                    @foreach ($copy['pillars']['rows'] as $row)
+                        <a class="home-pillar-node" href="{{ route('what-we-do') }}#{{ $row['slug'] }}">
+                            <span class="home-pillar-pin" aria-hidden="true"></span>
+                            <div class="home-pillar-top">
+                                <span class="home-pillar-num">{{ $row['num'] }}</span>
+                                <x-icon name="arrow-right" :size="15" />
+                            </div>
+                            <h3 class="home-pillar-title">{{ $row['title'] }}</h3>
+                            <p class="home-pillar-desc">{{ $row['desc'] }}</p>
+                        </a>
                     @endforeach
-                </dl>
-            </aside>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="section section--alt home-research" id="research-cases">
-        <div class="shell home-research-grid">
-            <div class="home-finding">
-                <p class="kicker">{{ $copy['research']['kicker'] }}</p>
-                <h2>{{ $copy['research']['heading'] }}</h2>
+    {{-- 2. Case Study + Oversized "?" Why Emplowise? --}}
+    <section class="section section--alt home-why-case" id="why-emplowise-case">
+        <div class="shell home-why-grid">
+            <div class="home-why-anchor">
+                <div class="home-why-mark-row">
+                    <span class="home-big-qmark" aria-hidden="true">?</span>
+                    <div>
+                        <h2 class="home-why-heading">Why Emplowise?</h2>
+                        <p class="home-why-sub">{{ $copy['tagline'] }}</p>
+                    </div>
+                </div>
                 <div class="home-finding-callout">
                     <strong class="home-finding-stat">{{ $copy['research']['finding_stat'] }}</strong>
                     <span>{{ $copy['research']['finding_label'] }}</span>
                 </div>
                 <p class="lede">{{ $copy['research']['finding_body'] }}</p>
-                <a href="{{ route('what-we-do') }}#case-studies" class="link-arrow">{{ $copy['research']['cta'] }}</a>
+                <div class="home-why-links">
+                    <a href="{{ route('why-emplowise') }}" class="link-arrow">Compare monthly retainers</a>
+                    <a href="{{ route('what-we-are') }}" class="link-arrow">Read our story</a>
+                </div>
             </div>
 
             <div class="home-cases-ledger" aria-label="Case study benchmarks">
@@ -90,41 +92,52 @@
         </div>
     </section>
 
-    <section class="section home-scope" id="what-we-run">
+    {{-- 3. Explore Our Services + Book a Call / Cost Calculator / Ask Emplobot --}}
+    <section class="section home-next-actions" id="explore-services">
         <div class="shell">
-            <div class="section-head section-head--split">
-                <div>
-                    <p class="kicker">{{ $copy['pillars']['kicker'] }}</p>
+            <div class="home-services-gateway">
+                <div class="home-services-gateway-copy">
                     <h2>{{ $seo['h2'] }}</h2>
+                    <p>{{ $copy['pillars']['lede'] }}</p>
                 </div>
-                <p class="lede">{{ $copy['pillars']['lede'] }}</p>
+                <a href="{{ route('what-we-do') }}" class="btn btn--teal">
+                    <span>Explore Our Services</span>
+                    <x-icon name="arrow-right" :size="16" />
+                </a>
             </div>
 
-            <div class="home-scope-list">
-                @foreach ($copy['pillars']['rows'] as $row)
-                    <a class="home-scope-row" href="{{ route('what-we-do') }}#{{ $row['slug'] }}">
-                        <span class="home-scope-num">{{ $row['num'] }}</span>
-                        <span class="home-scope-body">
-                            <strong>{{ $row['title'] }}</strong>
-                            <span>{{ $row['desc'] }}</span>
-                        </span>
-                        <span class="home-scope-link">
-                            {{ $copy['pillars']['card_link'] }}
-                            <x-icon name="arrow-right" :size="15" />
-                        </span>
-                    </a>
-                @endforeach
+            <div class="home-action-trio" aria-label="Direct ways to start">
+                <a href="{{ route('free-hr-audit') }}" class="home-action-card home-action-card--primary">
+                    <span class="home-action-tag">01 · Direct Consultation</span>
+                    <h3>Book a Call</h3>
+                    <p>Schedule a focused diagnostic review and map your written HR gap list before committing.</p>
+                    <span class="home-action-cta">Schedule now <x-icon name="arrow-right" :size="15" /></span>
+                </a>
+
+                <a href="{{ route('what-we-do') }}#cost-calculation" class="home-action-card">
+                    <span class="home-action-tag">02 · Instant Estimate</span>
+                    <h3>Cost Calculator</h3>
+                    <p>Compare internal single-hire overhead against fixed PKR 40,000 and PKR 75,000 monthly tiers.</p>
+                    <span class="home-action-cta">Run calculation <x-icon name="arrow-right" :size="15" /></span>
+                </a>
+
+                <button type="button" class="home-action-card home-action-card--bot" data-open-chat>
+                    <span class="home-action-tag">03 · Instant Answers</span>
+                    <h3>Ask Emplobot</h3>
+                    <p>Query verified pricing, recruitment quotas, payroll scope, or policies in English or Roman Urdu.</p>
+                    <span class="home-action-cta">Open Emplobot <x-icon name="sparkles" :size="15" /></span>
+                </button>
             </div>
 
+            {{-- 4. What Are We Building? -> Check out EmploStart --}}
             <div class="home-build-strip" id="emplostart-spotlight">
                 <div class="home-build-copy">
-                    <span class="home-build-kicker">{{ $copy['emplostart_build']['kicker'] }}</span>
-                    <h3>{{ $copy['emplostart_build']['heading'] }}</h3>
+                    <h3>What are we building?</h3>
                     <p class="home-build-punchline">{{ $copy['emplostart_build']['body'] }}</p>
                 </div>
                 <a href="{{ route('emplostart') }}" class="btn btn--curiosity btn--sm">
                     <x-icon name="sparkles" :size="15" />
-                    <span>{{ $copy['emplostart_build']['cta'] }}</span>
+                    <span>Check out EmploStart</span>
                     <x-icon name="arrow-right" :size="15" />
                 </a>
             </div>
