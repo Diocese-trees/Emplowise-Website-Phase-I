@@ -251,7 +251,7 @@ return [
     | Public URL of the standalone EmploStart app. The launcher page links out
     | to it; override with EMPLOSTART_URL once the product repo is deployed.
     */
-    'emplostart_url' => env('EMPLOSTART_URL', 'https://diocese-trees.github.io/EmploStart/'),
+    'emplostart_url' => env('EMPLOSTART_URL', 'https://emplostart.vercel.app'),
 
     /*
     | EmploStart is a standalone, permanently free utility. The pledge is
