@@ -34,8 +34,10 @@
                 <span aria-hidden="true">/</span>
                 <span>{{ $copy['breadcrumb'] }}</span>
             </nav>
-            @php($h1Text = $seo['h1'] ?? '')
-            @php($h1Accent = $seo['h1_accent'] ?? null)
+            @php
+                $h1Text = $seo['h1'] ?? '';
+                $h1Accent = $seo['h1_accent'] ?? null;
+            @endphp
             <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
             <p class="lede">{{ $seo['intro'] }}</p>
         </div>
@@ -61,7 +63,11 @@
                                     <span class="price-tag">{{ $package['badge'] }}</span>
                                 @endif
                                 <h3 class="price-name">{{ $package['name'] }}</h3>
-                                <span class="price-capacity" @if($isCustom) id="custom-capacity-display" @endif>{{ $package['capacity'] }}</span>
+                                @if ($isCustom)
+                                    <span class="price-capacity" id="custom-capacity-display">{{ $package['capacity'] }}</span>
+                                @else
+                                    <span class="price-capacity">{{ $package['capacity'] }}</span>
+                                @endif
                             </div>
 
                             <div class="price-figure-col">
