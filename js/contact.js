@@ -1,9 +1,6 @@
-/* Emplowise Contact: interactive inquiry form, founder email copy & pre-filled mailto fallback. */
+/* Emplowise Contact: simplified dropdown query form, visiting-card email copy & URL prefill. */
 (function () {
     'use strict';
-
-    const copyFounderBtn = document.getElementById('copy-founder-email');
-    const copyFounderStatus = document.getElementById('copy-founder-feedback');
 
     function writeClipboard(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -16,15 +13,18 @@
         return Promise.resolve(false);
     }
 
-    if (copyFounderBtn) {
-        copyFounderBtn.addEventListener('click', function () {
-            const email = copyFounderBtn.getAttribute('data-email') || '';
+    const copyEmailBtn = document.getElementById('copy-email');
+    const copyEmailStatus = document.getElementById('copy-feedback');
+
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+            const email = copyEmailBtn.getAttribute('data-email') || '';
             writeClipboard(email).then(function (ok) {
-                if (!copyFounderStatus) return;
-                copyFounderStatus.textContent = ok
-                    ? (copyFounderBtn.getAttribute('data-done') || 'Copied.')
-                    : (copyFounderBtn.getAttribute('data-fail') || 'Copy failed.');
-                copyFounderStatus.classList.toggle('is-error', !ok);
+                if (!copyEmailStatus) return;
+                copyEmailStatus.textContent = ok
+                    ? (copyEmailBtn.getAttribute('data-done') || 'Email copied.')
+                    : (copyEmailBtn.getAttribute('data-fail') || 'Copy failed.');
+                copyEmailStatus.classList.toggle('is-error', !ok);
             });
         });
     }
@@ -32,7 +32,6 @@
     const form = document.getElementById('contact-form');
     if (!form) return;
 
-    const topicButtons = Array.prototype.slice.call(document.querySelectorAll('[data-contact-topic]'));
     const topicSelect = document.getElementById('contact-topic');
     const messageEl = document.getElementById('contact-message');
     const charCountEl = document.getElementById('contact-char-count');
@@ -49,28 +48,33 @@
     const endpoint = form.getAttribute('data-endpoint') || '';
     const staticMode = form.getAttribute('data-audit-mode') === 'web3forms';
     const keyless = !endpoint || (staticMode && (form.getAttribute('data-audit-nokey') === '1' || form.getAttribute('data-contact-nokey') === '1'));
-    const founderEmail = form.getAttribute('data-founder-email') || 'abdulhadi.45879@gmail.com';
+    const deskEmail = form.getAttribute('data-desk-email') || 'hello@emplowise.com';
     let lastFormattedText = '';
 
-    function syncTopicButtons(value) {
-        topicButtons.forEach(function (btn) {
-            btn.classList.toggle('is-active', btn.getAttribute('data-contact-topic') === value);
-        });
-    }
+    // Preselect dropdown topic from URL query (?topic=Partnership or ?plan=... or ?budget=...)
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const topicParam = (params.get('topic') || '').toLowerCase();
+        const partnerParam = params.get('partner') || '';
+        const planParam = params.get('plan') || '';
+        const budgetParam = params.get('budget') || '';
 
-    topicButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const val = btn.getAttribute('data-contact-topic') || '';
-            if (topicSelect) topicSelect.value = val;
-            syncTopicButtons(val);
-        });
-    });
-
-    if (topicSelect) {
-        topicSelect.addEventListener('change', function () {
-            syncTopicButtons(topicSelect.value);
-        });
-    }
+        if (topicSelect) {
+            if (topicParam.indexOf('partner') !== -1) {
+                topicSelect.value = 'Partnership Inquiry';
+                if (partnerParam && messageEl && !messageEl.value) {
+                    messageEl.value = 'Partnership inquiry regarding ' + partnerParam + ': ';
+                }
+            } else if (planParam || budgetParam) {
+                topicSelect.value = 'Cost Calculation / Retainer';
+                if (messageEl && !messageEl.value) {
+                    messageEl.value = planParam
+                        ? 'Interested in the ' + planParam + ' monthly retainer: '
+                        : 'Interested in a custom PKR ' + budgetParam + '/mo retainer: ';
+                }
+            }
+        }
+    } catch (e) { /* ignore */ }
 
     if (messageEl && charCountEl) {
         const updateCount = function () {
@@ -100,7 +104,6 @@
             'Topic: ' + values.topic,
             'Name: ' + values.contact_name,
             'Email: ' + values.email,
-            'Company / Team: ' + (values.company_name || 'Not specified'),
             '',
             values.message,
         ].join('\n');
@@ -129,22 +132,22 @@
 
     function openSuccessState(values, sentOnline) {
         lastFormattedText = buildFormattedInquiry(values);
-        const subject = '[Emplowise] ' + values.topic + ' — ' + values.contact_name;
-        const href = 'mailto:' + encodeURIComponent(founderEmail)
+        const subject = '[Emplowise] ' + values.topic + ' - ' + values.contact_name;
+        const href = 'mailto:' + encodeURIComponent(deskEmail)
             + '?subject=' + encodeURIComponent(subject)
             + '&body=' + encodeURIComponent(lastFormattedText);
 
         if (mailtoBtn) mailtoBtn.setAttribute('href', href);
 
         if (sentOnline) {
-            if (successTitleEl) successTitleEl.textContent = 'Inquiry sent directly.';
+            if (successTitleEl) successTitleEl.textContent = 'Message sent to Emplowise.';
             if (successBodyEl) {
-                successBodyEl.textContent = 'Thank you, ' + values.contact_name + '. Your message has been submitted and Abdul Hadi will respond within one business day.';
+                successBodyEl.textContent = 'Thank you, ' + values.contact_name + '. Our team will reply within one business day.';
             }
         } else {
-            if (successTitleEl) successTitleEl.textContent = 'Message formatted & ready.';
+            if (successTitleEl) successTitleEl.textContent = 'Query formatted and ready.';
             if (successBodyEl) {
-                successBodyEl.textContent = 'Click below to launch your email client addressed directly to ' + founderEmail + ', or copy the formatted inquiry text.';
+                successBodyEl.textContent = 'Click below to send your message directly to ' + deskEmail + ', or copy the formatted text.';
             }
         }
 
@@ -162,8 +165,7 @@
         const values = {
             contact_name: (form.querySelector('[name="contact_name"]').value || '').trim(),
             email: (form.querySelector('[name="email"]').value || '').trim(),
-            company_name: (form.querySelector('[name="company_name"]').value || '').trim(),
-            topic: topicSelect ? String(topicSelect.value || '').trim() : 'General Inquiry',
+            topic: topicSelect ? String(topicSelect.value || '').trim() : 'Custom Message / Query',
             message: messageEl ? String(messageEl.value || '').trim() : '',
         };
 
@@ -203,7 +205,7 @@
         copyInquiryBtn.addEventListener('click', function () {
             writeClipboard(lastFormattedText).then(function (ok) {
                 if (!copyFeedbackEl) return;
-                copyFeedbackEl.textContent = ok ? 'Inquiry text copied to clipboard.' : 'Copy failed — please copy manually.';
+                copyFeedbackEl.textContent = ok ? 'Message copied to clipboard.' : 'Copy failed. Please copy manually.';
                 copyFeedbackEl.classList.toggle('is-error', !ok);
             });
         });
