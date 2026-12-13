@@ -108,9 +108,12 @@ jobs:
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin vercel-static 2>/dev/null; then
+            git reset -q --soft FETCH_HEAD
+          fi
           git add -A
-          git commit -qm "Render ${GITHUB_SHA:0:7} for Vercel"
-          # Force push keeps the branch at a single commit, so it never grows.
-          git push --force --quiet \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            HEAD:vercel-static
+          if ! git diff --cached --quiet; then
+            git commit -qm "Render ${GITHUB_SHA:0:7} for Vercel"
+            git push --quiet origin HEAD:vercel-static
+          fi
