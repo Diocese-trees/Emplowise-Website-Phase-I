@@ -4,7 +4,22 @@
 @section('meta_description', $seo['description'])
 
 @section('content')
-    <section class="hero hero--editorial">
+    {{-- Centered Typed Curiosity Stage (Zero clutter above the fold) --}}
+    <section class="hero hero--editorial hero--typed-stage">
+        <div class="shell typed-stage-inner">
+            <p class="typed-question-display"
+               data-typed-questions="{{ json_encode($copy['curiosity_questions']) }}"
+               data-typed-key="emplowise:home:q"
+               aria-live="polite">
+                <span data-typed-text>{{ $copy['curiosity_questions'][0] }}</span><span class="typed-cursor" aria-hidden="true"></span>
+            </p>
+            <p class="typed-stage-brand">{{ $copy['meet_label'] }}</p>
+            <p class="typed-stage-tagline">{{ $copy['tagline'] }}</p>
+        </div>
+    </section>
+
+    {{-- Core Overview + MVP moved below the fold --}}
+    <section class="section home-overview" id="overview">
         <div class="shell hero-grid hero-grid--clean">
             <div class="hero-copy">
                 <div class="hero-brand-mark">
@@ -15,7 +30,6 @@
                 @php($h1Text = $seo['h1'] ?? '')
                 @php($h1Accent = $seo['h1_accent'] ?? null)
                 <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
-                <p class="hero-tagline">{{ $copy['tagline'] }}</p>
                 <p class="hero-lead">{{ $seo['intro'] }}</p>
 
                 <div class="hero-actions">
@@ -117,3 +131,7 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset_v('js/typed-question.js') }}" defer></script>
+@endpush

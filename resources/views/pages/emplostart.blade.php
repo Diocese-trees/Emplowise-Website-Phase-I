@@ -27,14 +27,23 @@
         ];
     @endphp
 
-    {{-- 1. HERO + EDITABLE BURNING QUESTION + METHOD BADGE --}}
+    {{-- 1. CENTERED TYPED CURIOSITY STAGE --}}
+    <section class="hero hero--editorial hero--typed-stage hero--typed-emplostart">
+        <div class="shell typed-stage-inner">
+            <p class="typed-question-display"
+               data-typed-questions="{{ json_encode($copy['curiosity_questions']) }}"
+               data-typed-key="emplowise:emplostart:q"
+               aria-live="polite">
+                <span data-typed-text>{{ $copy['curiosity_questions'][0] }}</span><span class="typed-cursor" aria-hidden="true"></span>
+            </p>
+            <p class="typed-stage-brand">{{ $copy['brand_title'] }}</p>
+            <p class="typed-stage-tagline">{{ $copy['tagline'] }}</p>
+        </div>
+    </section>
+
+    {{-- 1B. EMPLOSTART INTRO + LAUNCHER BELOW THE FOLD --}}
     <section class="page-head launcher-head">
         <div class="shell">
-            <div class="burning-question-card" data-burning-question>
-                <span class="kicker">Burning Question</span>
-                <p class="burning-question-text">{{ $copy['burning_question'] }}</p>
-            </div>
-
             @php($h1Text = $seo['h1'] ?? '')
             @php($h1Accent = $seo['h1_accent'] ?? null)
             <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
@@ -261,3 +270,7 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset_v('js/typed-question.js') }}" defer></script>
+@endpush
