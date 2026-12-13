@@ -814,6 +814,22 @@ html[data-theme="dark"] .hero--editorial {
     border-bottom: 0;
 }
 
+html[data-theme="dark"] .typed-question-display {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .typed-cursor {
+    background: var(--d-accent);
+}
+
+html[data-theme="dark"] .typed-stage-brand {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .typed-stage-tagline {
+    color: var(--d-ink-soft);
+}
+
 html[data-theme="dark"] .hero-brand-logo--light { display: none; }
 html[data-theme="dark"] .hero-brand-logo--dark { display: block; }
 
