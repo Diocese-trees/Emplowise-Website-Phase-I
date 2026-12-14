@@ -40,6 +40,7 @@
             'free-hr-audit' => 'Free HR Audit',
             'pitch-deck' => 'Pitch Deck',
             'docs' => 'Documentation',
+            'testimonials' => 'Testimonials',
             'our-partners' => 'Our Partners',
             'partners-wanted' => 'Partners Wanted',
             'terms' => 'Terms',

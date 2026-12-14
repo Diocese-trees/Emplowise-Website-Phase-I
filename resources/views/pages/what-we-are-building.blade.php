@@ -11,7 +11,7 @@
                 'num' => '01',
                 'title' => 'Attendance Bot',
                 'tag' => 'Shift & Payroll Sync',
-                'src' => asset_v('img/software/render-01-attendance-bot.svg'),
+                'ratio' => '16:10 · Drop-In Image Area',
                 'summary' => 'Local daily check-in ledger with automated grace-window math, leave balance sync, and AI overtime flagging ready for monthly PKR payroll.',
             ],
             [
@@ -19,7 +19,7 @@
                 'num' => '02',
                 'title' => 'Check-In with Image Verification Bot',
                 'tag' => 'Local Photo Verification',
-                'src' => asset_v('img/software/render-02-image-checkin-bot.svg'),
+                'ratio' => '16:10 · Drop-In Image Area',
                 'summary' => 'Verifies desk and remote shift check-ins with local photo-hash matching and AI liveness checks while keeping images 100% on your local machine.',
             ],
             [
@@ -27,7 +27,7 @@
                 'num' => '03',
                 'title' => 'Sales Performance Dashboard',
                 'tag' => 'Quota & Appraisal KPIs',
-                'src' => asset_v('img/software/render-03-sales-performance.svg'),
+                'ratio' => '16:10 · Drop-In Image Area',
                 'summary' => 'Tracks representative quota attainment, monthly closed PKR volume, and AI coaching insights directly tied to quarterly HR performance scorecards.',
             ],
             [
@@ -35,7 +35,7 @@
                 'num' => '04',
                 'title' => 'Sales Tracker',
                 'tag' => 'Local Deal Pipeline',
-                'src' => asset_v('img/software/render-04-sales-tracker.svg'),
+                'ratio' => '16:10 · Drop-In Image Area',
                 'summary' => 'Organizes qualified leads, proposals, contract reviews, and closed deals locally with AI follow-up reminders and zero per-seat CRM fees.',
             ],
             [
@@ -43,7 +43,7 @@
                 'num' => '05',
                 'title' => 'Interview Tracker Bot',
                 'tag' => 'Hiring Quota & Rubrics',
-                'src' => asset_v('img/software/render-05-interview-tracker-bot.svg'),
+                'ratio' => '16:10 · Drop-In Image Area',
                 'summary' => 'Manages candidate shortlists, structured interview scorecards, monthly hiring quotas, and AI panel summaries for Day-1 onboarding.',
             ],
         ];
@@ -85,18 +85,18 @@
         </div>
     </section>
 
-    {{-- Interactive 3-Image Slideshow Stage Showcasing All 5 Brand-Locked Renders --}}
+    {{-- Interactive 3-Slot Slideshow Stage Reserved for High-Resolution Client Renders --}}
     <section class="section section--alt sw-showcase-section" id="local-software-showcase">
         <div class="shell">
             <div class="sw-showcase-head">
                 <div>
                     <h2>Five Local Softwares With AI-Based Support</h2>
-                    <p>Preview three screens side-by-side and cycle through all five Emplowise Brand Kit 2026 workspace renders.</p>
+                    <p>Dedicated image showcase slots reserved across our three-panel slideshow for your high-resolution renders.</p>
                 </div>
                 <div class="sw-carousel-controls">
-                    <button type="button" class="btn btn--ghost btn--sm" id="sw-prev" aria-label="Previous software render">Prev</button>
+                    <button type="button" class="btn btn--ghost btn--sm" id="sw-prev" aria-label="Previous software slot">Prev</button>
                     <span class="sw-carousel-counter" id="sw-counter" aria-live="polite">01 / 05</span>
-                    <button type="button" class="btn btn--teal btn--sm" id="sw-next" aria-label="Next software render">
+                    <button type="button" class="btn btn--teal btn--sm" id="sw-next" aria-label="Next software slot">
                         Next
                         <x-icon name="arrow-right" :size="15" />
                     </button>
@@ -104,7 +104,7 @@
             </div>
 
             {{-- 5 Tool Selector Pills --}}
-            <div class="sw-selector-bar" aria-label="Select local software screen">
+            <div class="sw-selector-bar" aria-label="Select local software image slot">
                 @foreach ($renders as $idx => $render)
                     <button type="button"
                             class="sw-selector-pill {{ $idx === 0 ? 'is-active' : '' }}"
@@ -116,8 +116,8 @@
                 @endforeach
             </div>
 
-            {{-- 3-Image Simultaneous Slideshow Stage (Left Preview + Center Active Hero + Right Preview) --}}
-            <div class="sw-trio-stage" id="sw-trio-stage" tabindex="0" aria-label="Three-panel software render slideshow">
+            {{-- 3-Slot Simultaneous Slideshow Stage (Clean Empty Image Areas Ready for High-Quality Renders) --}}
+            <div class="sw-trio-stage" id="sw-trio-stage" tabindex="0" aria-label="Three-panel software image slot slideshow">
                 @foreach ($renders as $idx => $render)
                     @php
                         $posClass = match ($idx) {
@@ -132,13 +132,13 @@
                             data-sw-title="{{ $render['title'] }}"
                             data-sw-tag="{{ $render['tag'] }}"
                             data-sw-summary="{{ $render['summary'] }}">
-                        <div class="sw-slide-frame">
-                            <img src="{{ $render['src'] }}"
-                                 alt="{{ $render['title'] }} - Emplowise local software with AI-based support"
-                                 width="1200"
-                                 height="720"
-                                 loading="{{ $idx < 3 ? 'eager' : 'lazy' }}"
-                                 decoding="async">
+                        <div class="sw-slot-box" role="img" aria-label="{{ $render['title'] }} high-resolution image showcase area">
+                            <span class="sw-slot-corner">RENDER SLOT {{ $render['num'] }}</span>
+                            <div class="sw-slot-center">
+                                <img class="sw-slot-mark" src="{{ asset_v('img/logo-mark-reverse.svg') }}" alt="" width="34" height="39" decoding="async">
+                                <strong class="sw-slot-name">{{ $render['title'] }}</strong>
+                                <span class="sw-slot-ratio">{{ $render['ratio'] }}</span>
+                            </div>
                         </div>
                         <figcaption class="sw-slide-caption">
                             <div class="sw-slide-meta">

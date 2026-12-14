@@ -42,6 +42,7 @@ final class ExportStatic extends Command
         '/privacy' => 'privacy/index.html',
         '/pitch-deck' => 'pitch-deck/index.html',
         '/docs' => 'docs/index.html',
+        '/testimonials' => 'testimonials/index.html',
         '/our-partners' => 'our-partners/index.html',
         '/partners-wanted' => 'partners-wanted/index.html',
     ];

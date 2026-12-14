@@ -11,8 +11,10 @@
                 <span aria-hidden="true">/</span>
                 <span>{{ $copy['breadcrumb'] }}</span>
             </nav>
-            @php($h1Text = $seo['h1'] ?? '')
-            @php($h1Accent = $seo['h1_accent'] ?? null)
+            @php
+                $h1Text = $seo['h1'] ?? '';
+                $h1Accent = $seo['h1_accent'] ?? null;
+            @endphp
             <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
             <p class="lede">{{ $seo['intro'] }}</p>
             <div class="faq-head-meta">
@@ -27,29 +29,29 @@
 
     <section class="section section--tight">
         <div class="shell shell--narrow">
-            <div class="faq-toolbar faq-toolbar--sticky">
-                <div class="faq-search-row">
-                    <div class="search-box" id="faq-search-box">
-                        <x-icon name="search" :size="16" />
-                        <label class="sr-only" for="faq-search">{{ $copy['search_label'] }}</label>
-                        <input id="faq-search" type="search" placeholder="{{ $copy['search_placeholder'] }}" autocomplete="off">
-                        <button type="button" class="search-clear" id="faq-clear" aria-label="{{ $copy['clear_search'] }}" hidden>&times;</button>
-                    </div>
-                    <button type="button" class="btn btn--ghost btn--sm faq-expand-btn" id="faq-toggle-all" aria-pressed="false">
-                        Expand all
-                    </button>
+            {{-- Pinned Search Bar (Only search input sticks cleanly; category buttons stay below) --}}
+            <div class="faq-search-pinned" id="faq-search-pinned">
+                <div class="search-box" id="faq-search-box">
+                    <x-icon name="search" :size="16" />
+                    <label class="sr-only" for="faq-search">{{ $copy['search_label'] }}</label>
+                    <input id="faq-search" type="search" placeholder="{{ $copy['search_placeholder'] }}" autocomplete="off">
+                    <button type="button" class="search-clear" id="faq-clear" aria-label="{{ $copy['clear_search'] }}" hidden>&times;</button>
                 </div>
+                <button type="button" class="btn btn--ghost btn--sm faq-expand-btn" id="faq-toggle-all" aria-pressed="false">
+                    Expand all
+                </button>
+            </div>
 
-                <div class="filter-row" id="faq-filters" role="group" aria-label="Filter FAQ by topic">
-                    <button type="button" class="filter-btn is-active" data-faq-filter="all">
-                        {{ $copy['filter_all'] }} ({{ $total }})
+            {{-- Category Sort & Filter Buttons (Scroll naturally above the FAQ items) --}}
+            <div class="filter-row faq-sort-row" id="faq-filters" role="group" aria-label="Filter and sort FAQ by category">
+                <button type="button" class="filter-btn is-active" data-faq-filter="all">
+                    {{ $copy['filter_all'] }} ({{ $total }})
+                </button>
+                @foreach ($groups as $group)
+                    <button type="button" class="filter-btn" data-faq-filter="{{ $group['category'] }}">
+                        {{ $group['category'] }} ({{ count($group['items']) }})
                     </button>
-                    @foreach ($groups as $group)
-                        <button type="button" class="filter-btn" data-faq-filter="{{ $group['category'] }}">
-                            {{ $group['category'] }} ({{ count($group['items']) }})
-                        </button>
-                    @endforeach
-                </div>
+                @endforeach
             </div>
 
             <div id="faq-list">
@@ -101,6 +103,11 @@
             <p class="small muted s1">{{ $note }}</p>
         </div>
     </section>
+
+    <button type="button" class="faq-jump-search" id="faq-jump-search" aria-label="Jump to FAQ search bar" hidden>
+        <x-icon name="search" :size="15" />
+        <span>Search FAQ</span>
+    </button>
 
 @push('scripts')
     <script src="{{ asset_v('js/faq.js') }}" defer></script>

@@ -87,39 +87,83 @@
                     </div>
                 </div>
 
-                {{-- Right: Compact Emplowise Visiting Card ("In a rush?") --}}
+                {{-- Right: 3D Flippable Emplowise Visiting Card (Front: Company Desk | Back: Founder Email) --}}
                 <aside class="contact-visiting-wrap">
-                    <div class="contact-visiting-card" id="direct-email" aria-labelledby="visiting-card-title">
-                        <div class="visiting-card-top">
-                            <img src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="136" height="29" decoding="async">
-                            <span class="visiting-card-rush">{{ $copy['rush_kicker'] }}</span>
-                        </div>
+                    <div class="visiting-flip-stage" id="direct-email">
+                        <div class="visiting-flip-inner" id="visiting-flip-inner">
+                            {{-- FRONT: Emplowise Official Visiting Card --}}
+                            <div class="visiting-face visiting-face--front" aria-labelledby="visiting-card-title">
+                                <div class="visiting-card-top">
+                                    <img src="{{ asset_v('img/emplowise-reverse.svg') }}" alt="Emplowise" width="136" height="29" decoding="async">
+                                    <button type="button" class="visiting-flip-btn" id="visiting-flip-to-founder" aria-controls="visiting-flip-inner">
+                                        Flip to Founder &rarr;
+                                    </button>
+                                </div>
 
-                        <div class="visiting-card-mid">
-                            <p class="visiting-card-org" id="visiting-card-title">{{ config('emplowise.brand.legal_name') }}</p>
-                            <a class="visiting-card-email" href="mailto:{{ $copy['email'] }}">{{ $copy['email'] }}</a>
-                        </div>
+                                <div class="visiting-card-mid">
+                                    <p class="visiting-card-org" id="visiting-card-title">{{ config('emplowise.brand.legal_name') }} · {{ $copy['rush_kicker'] }}</p>
+                                    <a class="visiting-card-email" href="mailto:{{ $copy['email'] }}">{{ $copy['email'] }}</a>
+                                </div>
 
-                        <div class="visiting-card-actions">
-                            <a class="btn btn--light btn--sm" href="mailto:{{ $copy['email'] }}">
-                                <x-icon name="mail" :size="15" />
-                                <span>{{ $copy['email_write'] }}</span>
-                            </a>
-                            <button class="btn btn--outline-light btn--sm"
-                                    type="button"
-                                    id="copy-email"
-                                    data-email="{{ $copy['email'] }}"
-                                    data-done="{{ $copy['copy_done'] }}"
-                                    data-fail="{{ $copy['copy_fail'] }}">
-                                <x-icon name="copy" :size="14" />
-                                <span class="copy-label">{{ $copy['copy_label'] }}</span>
-                            </button>
-                        </div>
-                        <p class="contact-copy-status contact-copy-status--light" id="copy-feedback" role="status" aria-live="polite"></p>
+                                <div class="visiting-card-actions">
+                                    <a class="btn btn--light btn--sm" href="mailto:{{ $copy['email'] }}">
+                                        <x-icon name="mail" :size="15" />
+                                        <span>{{ $copy['email_write'] }}</span>
+                                    </a>
+                                    <button class="btn btn--outline-light btn--sm"
+                                            type="button"
+                                            id="copy-email"
+                                            data-email="{{ $copy['email'] }}"
+                                            data-done="{{ $copy['copy_done'] }}"
+                                            data-fail="{{ $copy['copy_fail'] }}">
+                                        <x-icon name="copy" :size="14" />
+                                        <span class="copy-label">{{ $copy['copy_label'] }}</span>
+                                    </button>
+                                </div>
+                                <p class="contact-copy-status contact-copy-status--light" id="copy-feedback" role="status" aria-live="polite"></p>
 
-                        <div class="visiting-card-foot">
-                            <span>{{ $copy['fact_base'] }}</span>
-                            <span>{{ $copy['fact_hours'] }}</span>
+                                <div class="visiting-card-foot">
+                                    <span>{{ $copy['fact_base'] }}</span>
+                                    <span>{{ $copy['fact_hours'] }}</span>
+                                </div>
+                            </div>
+
+                            {{-- BACK: Founder Direct Visiting Side --}}
+                            <div class="visiting-face visiting-face--back" aria-labelledby="founder-card-title">
+                                <div class="visiting-card-top">
+                                    <span class="visiting-card-rush">Founder Direct</span>
+                                    <button type="button" class="visiting-flip-btn" id="visiting-flip-to-front" aria-controls="visiting-flip-inner">
+                                        &larr; Front of Card
+                                    </button>
+                                </div>
+
+                                <div class="visiting-card-mid">
+                                    <p class="visiting-card-org" id="founder-card-title">{{ $copy['founder_name'] }} · #10 Strategic Lead</p>
+                                    <a class="visiting-card-email" href="mailto:{{ $copy['founder_email'] }}">{{ $copy['founder_email'] }}</a>
+                                </div>
+
+                                <div class="visiting-card-actions">
+                                    <a class="btn btn--light btn--sm" href="mailto:{{ $copy['founder_email'] }}">
+                                        <x-icon name="mail" :size="15" />
+                                        <span>Email Founder</span>
+                                    </a>
+                                    <button class="btn btn--outline-light btn--sm"
+                                            type="button"
+                                            id="copy-founder-email"
+                                            data-email="{{ $copy['founder_email'] }}"
+                                            data-done="{{ $copy['founder_done'] }}"
+                                            data-fail="{{ $copy['copy_fail'] }}">
+                                        <x-icon name="copy" :size="14" />
+                                        <span>Copy Email</span>
+                                    </button>
+                                </div>
+                                <p class="contact-copy-status contact-copy-status--light" id="copy-founder-feedback" role="status" aria-live="polite"></p>
+
+                                <div class="visiting-card-foot">
+                                    <span>Direct Strategic Escalation</span>
+                                    <span>Reply in 1 business day</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

@@ -26,6 +26,7 @@ final class EmplowiseSeoAudit extends Command
         'free-hr-audit',
         'pitch-deck',
         'docs',
+        'testimonials',
         'our-partners',
         'partners-wanted',
         'terms',

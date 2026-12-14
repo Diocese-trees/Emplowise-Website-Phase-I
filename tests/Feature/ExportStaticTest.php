@@ -48,6 +48,7 @@ final class ExportStaticTest extends TestCase
             'privacy/index.html',
             'pitch-deck/index.html',
             'docs/index.html',
+            'testimonials/index.html',
             'our-partners/index.html',
             'partners-wanted/index.html',
         ];
@@ -290,7 +291,7 @@ final class ExportStaticTest extends TestCase
             '--audit-key' => 'test-key',
         ])->assertSuccessful();
 
-        foreach (['index.html', 'emplostart/index.html', 'what-we-are/index.html', 'team/index.html', 'what-we-are-building/index.html', 'our-partners/index.html', 'partners-wanted/index.html', 'free-hr-audit/index.html', '404.html'] as $page) {
+        foreach (['index.html', 'emplostart/index.html', 'what-we-are/index.html', 'team/index.html', 'what-we-are-building/index.html', 'testimonials/index.html', 'our-partners/index.html', 'partners-wanted/index.html', 'free-hr-audit/index.html', '404.html'] as $page) {
             $html = (string) File::get($this->target.'/'.$page);
 
             $this->assertStringNotContainsString('style="', $html, $page.' has an inline style');

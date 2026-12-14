@@ -153,6 +153,14 @@ final class SiteController extends Controller
         ]);
     }
 
+    public function testimonials(): View
+    {
+        return view('pages.testimonials', [
+            'seo' => config('emplowise.seo.testimonials'),
+            'copy' => config('emplowise.copy.testimonials'),
+        ]);
+    }
+
     public function partnersWanted(): View
     {
         return view('pages.partners-wanted', [

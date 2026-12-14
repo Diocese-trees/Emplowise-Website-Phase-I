@@ -226,6 +226,7 @@ return [
             'intro' => 'The upgraded Emplowise pitch deck: what Emplowise is, what it solves with three examples, case benchmarks, EmploStart, GTM, differentiation, and contact.',
         ],
 
+        // === PAGE: TESTIMONIALS ===
         // === PAGE: OUR PARTNERS ===
         'our-partners' => [
             'primary_keyword' => 'Emplowise partners',
@@ -248,6 +249,18 @@ return [
             'h1_accent' => 'partner with Emplowise',
             'h2' => 'Target companies invited to partner with Emplowise.',
             'intro' => 'Explore who Emplowise wants to build alongside next, led by Software Partner target Softiqo, and apply directly to partner with Emplowise.',
+        ],
+
+        // === PAGE: TESTIMONIALS ===
+        'testimonials' => [
+            'primary_keyword' => 'Emplowise client feedback',
+            'secondary_keywords' => ['HR outsourcing benchmarks', 'client results Pakistan'],
+            'title' => 'Emplowise Client Feedback & Verified Benchmarks | Emplowise',
+            'description' => 'Review Emplowise client feedback spaces and verified HR operational benchmarks across output, monthly cost spreads, and 30-day team onboarding.',
+            'h1' => 'Verified benchmarks and Emplowise client feedback.',
+            'h1_accent' => 'Emplowise client feedback',
+            'h2' => 'Operational results backing Emplowise client feedback.',
+            'intro' => 'We separate verified industry benchmarks from verified Emplowise client feedback so founders can audit every outcome clearly.',
         ],
     ],
 
@@ -828,6 +841,9 @@ return [
             'form_note' => 'Emplowise does not collect data passively. Your details are used only to reply to this query.',
             'rush_kicker' => 'In a rush?',
             'rush_heading' => 'Emplowise Visiting Card',
+            'founder_name' => 'Abdul Hadi',
+            'founder_email' => 'abdulhadi.45879@gmail.com',
+            'founder_done' => 'Founder email copied.',
             'desk_label' => 'Official HR Desk',
             'email' => 'hello@emplowise.com',
             'email_write' => 'Email Emplowise',
@@ -990,13 +1006,13 @@ return [
         'team' => [
             'breadcrumb' => 'Meet The Team',
             'kicker' => 'Starting lineup',
-            'showcase_lede' => 'Click any jersey below to open their live player card. Led by Founder Abdul Hadi (#10), with Co-Founders Muhammad Farooq (#07) and Umama Jamal (#08) alongside Coach & Advisor Muhammad Ali (#01).',
-            'live_badge' => 'Live Player Card',
+            'showcase_lede' => 'Click any card below to flip between photo front and football jersey. Led by Abdul Hadi (#10), with Muhammad Farooq (#11), Umama Jamal (#03), and Coach & Advisor Muhammad Ali (#09).',
+            'live_badge' => 'Squad Card',
             'focus_label' => 'Position',
-            'chart_label' => 'Leadership & coaching squad',
+            'chart_label' => 'Leadership structure',
             'chart_aria' => 'Team structure: co-founders and coach & advisor alongside the founder',
-            'panel_note' => 'Squad jerseys represent core leadership roles; click any card to inspect full matchday profile.',
-            'photo_todo' => 'TODO: replace this placeholder portrait with the confirmed team photo at the same 4:5 ratio.',
+            'panel_note' => 'Click any card to rotate between front profile and numbered jersey back.',
+            'photo_todo' => 'TODO: replace portrait slot with confirmed team headshot.',
             'profiles' => [
                 [
                     'id' => 'hadi',
@@ -1015,7 +1031,7 @@ return [
                 ],
                 [
                     'id' => 'farooq',
-                    'num' => '07',
+                    'num' => '11',
                     'jersey_name' => 'FAROOQ',
                     'name' => 'Muhammad Farooq',
                     'role' => 'Co-Founder',
@@ -1023,13 +1039,13 @@ return [
                     'portrait' => 'img/team/placeholder-farooq.png',
                     'portrait_webp' => 'img/team/placeholder-farooq-840.webp',
                     'portrait_webp_small' => 'img/team/placeholder-farooq-420.webp',
-                    'alt' => 'Football jersey number 07 for Muhammad Farooq',
+                    'alt' => 'Football jersey number 11 for Muhammad Farooq',
                     'bio' => 'Co-leads Emplowise management, policy drafting, employment contracts, and compliance structure as client headcounts scale.',
                     'bio_todo' => null,
                 ],
                 [
                     'id' => 'umama',
-                    'num' => '08',
+                    'num' => '03',
                     'jersey_name' => 'JAMAL',
                     'name' => 'Umama Jamal',
                     'role' => 'Co-Founder',
@@ -1037,13 +1053,13 @@ return [
                     'portrait' => 'img/team/placeholder-umama.png',
                     'portrait_webp' => 'img/team/placeholder-umama-840.webp',
                     'portrait_webp_small' => 'img/team/placeholder-umama-420.webp',
-                    'alt' => 'Football jersey number 08 for Umama Jamal',
+                    'alt' => 'Football jersey number 03 for Umama Jamal',
                     'bio' => 'Co-leads Emplowise management, workplace research, assessments, and team wellbeing systems that managers can act on directly.',
                     'bio_todo' => null,
                 ],
                 [
                     'id' => 'ali',
-                    'num' => '01',
+                    'num' => '09',
                     'jersey_name' => 'ALI',
                     'name' => 'Muhammad Ali',
                     'role' => 'Coach & Advisor',
@@ -1051,7 +1067,7 @@ return [
                     'portrait' => 'img/team/placeholder-ali.png',
                     'portrait_webp' => 'img/team/placeholder-ali-840.webp',
                     'portrait_webp_small' => 'img/team/placeholder-ali-420.webp',
-                    'alt' => 'Football jersey number 01 for Muhammad Ali',
+                    'alt' => 'Football jersey number 09 for Muhammad Ali',
                     'bio' => 'Coaches leadership on brand coherence, product design, and long-term governance across Emplowise and EmploStart.',
                     'bio_todo' => null,
                 ],
@@ -1572,6 +1588,54 @@ return [
             ],
         ],
 
+        // === PAGE: TESTIMONIALS ===
+        'testimonials' => [
+            'breadcrumb' => 'Testimonials',
+            'lede' => 'Published benchmarks verify how structured HR performs, paired with verified client testimonial slots as written reviews are cleared for release.',
+            'benchmarks' => [
+                [
+                    'tag' => 'Benchmark · Operational Lift',
+                    'stat' => '+25% Output',
+                    'title' => 'Consolidated HR Operations Study',
+                    'detail' => 'Replacing 7+ disconnected attendance, spreadsheet, and hiring tools with one accountable schedule lifts operational output by 25% (Urban\'s Group AI-First Operations benchmark).',
+                ],
+                [
+                    'tag' => 'Benchmark · Unit Cost',
+                    'stat' => '50-70% Spread',
+                    'title' => 'Fixed Retainers vs. In-House + Agency Fees',
+                    'detail' => 'Published US BLS vs. Pakistan operational benchmarks show a 50-70% operational cost spread when core HR and hiring run on predictable monthly retainers.',
+                ],
+                [
+                    'tag' => 'Benchmark · Stabilization',
+                    'stat' => '30-Day Rollout',
+                    'title' => 'From Verbal Habits to Written KPIs',
+                    'detail' => 'Week 1 file audit, Week 2 payroll calendar and written contract suite, and Week 4 live scorecards backed by a 5-day trial charter.',
+                ],
+            ],
+            'slots_heading' => 'Published Client Testimonial Slots',
+            'slots_note' => 'Emplowise publishes only written, signed client reviews. Verified client stories drop directly into these slots upon written sign-off.',
+            'slots' => [
+                [
+                    'code' => 'CLIENT REVIEW · 01',
+                    'segment' => 'Early-Stage SaaS / Product Studio (Starter Tier · 12-20 Staff)',
+                    'quote' => 'Verified client quote slot reserved for confirmed Starter retainer partner upon written release sign-off.',
+                    'scope' => 'Payroll Reconciliation · Contracts · 3 Monthly Hires',
+                ],
+                [
+                    'code' => 'CLIENT REVIEW · 02',
+                    'segment' => 'Scaling B2B Agency / Operations SME (Business Tier · 25-50 Staff)',
+                    'quote' => 'Verified client quote slot reserved for confirmed Business retainer partner upon written release sign-off.',
+                    'scope' => 'Quarterly KPI Appraisals · Handbook & SOPs · 5-7 Monthly Hires',
+                ],
+                [
+                    'code' => 'CLIENT REVIEW · 03',
+                    'segment' => 'Multi-Team Enterprise (Custom AI ERP + Retainer)',
+                    'quote' => 'Verified client quote slot reserved for custom HR + local software deployment upon written release sign-off.',
+                    'scope' => 'Custom Retainer · Local AI Check-In & Sales Scorecards · 5-Day Trial',
+                ],
+            ],
+        ],
+
         // === PAGE: OUR PARTNERS ===
         'our-partners' => [
             'breadcrumb' => 'What Made Emplowise Possible?',
@@ -1915,6 +1979,7 @@ return [
         ['label' => 'Pricing', 'route' => 'why-emplowise'],
         ['label' => 'Our Story', 'route' => 'what-we-are'],
         ['label' => 'Team', 'route' => 'team'],
+        ['label' => 'Testimonials', 'route' => 'testimonials'],
         ['label' => 'Our Partners', 'route' => 'our-partners'],
         ['label' => 'Partners Wanted', 'route' => 'partners-wanted'],
     ],

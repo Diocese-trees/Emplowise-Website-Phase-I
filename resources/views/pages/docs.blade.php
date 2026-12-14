@@ -8,24 +8,25 @@
 @endpush
 
 @section('content')
-    @php($h1Text = $seo['h1'] ?? '')
-    @php($h1Accent = $seo['h1_accent'] ?? null)
+    @php
+        $h1Text = $seo['h1'] ?? '';
+        $h1Accent = $seo['h1_accent'] ?? null;
+    @endphp
 
     <section class="page-head show-head">
-        <div class="shell shell--narrow">
+        <div class="shell">
             <nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">{{ config('emplowise.copy.layout.breadcrumb_home') }}</a>
                 <span aria-hidden="true">/</span>
                 <span>Documentation</span>
             </nav>
-            <p class="kicker">Documentation</p>
             <h1>@if ($h1Accent && str_contains($h1Text, $h1Accent)){!! str_replace(e($h1Accent), '<em>'.e($h1Accent).'</em>', e($h1Text)) !!}@else{{ $h1Text }}@endif</h1>
             <p class="lede">{{ $seo['intro'] }}</p>
         </div>
     </section>
 
     <nav class="show-jump" aria-label="On this page">
-        <div class="shell shell--narrow show-jump-inner">
+        <div class="shell show-jump-inner">
             <span class="show-jump-label">On this page</span>
             <ul>
                 @foreach ($index['groups'] as $group)
@@ -37,17 +38,15 @@
     </nav>
 
     <section class="section section--tight">
-        <div class="shell shell--narrow docs-index-head">
-            <p class="kicker">Index</p>
+        <div class="shell docs-index-head">
             <h2>{{ $seo['h2'] }}</h2>
             <p class="lede">{{ $index['intro'] }}</p>
         </div>
     </section>
 
     @foreach ($index['groups'] as $group)
-        <section class="section{{ $loop->even ? ' section--alt' : '' }}" id="{{ $group['id'] }}">
-            <div class="shell shell--narrow">
-                <p class="kicker">{{ $group['kicker'] }}</p>
+        <section class="section section--tight{{ $loop->even ? ' section--alt' : '' }}" id="{{ $group['id'] }}">
+            <div class="shell">
                 <h2>{{ $group['heading'] }}</h2>
                 <p class="lede show-lede">{{ $group['intro'] }}</p>
                 <div class="show-grid show-grid--3 docs-grid">
@@ -68,9 +67,8 @@
         </section>
     @endforeach
 
-    <section class="section" id="notes">
-        <div class="shell shell--narrow">
-            <p class="kicker">{{ $index['notes']['kicker'] }}</p>
+    <section class="section section--tight section--alt" id="notes">
+        <div class="shell">
             <h2>{{ $index['notes']['heading'] }}</h2>
             <p class="lede show-lede">{{ $index['notes']['body'] }}</p>
             <ul class="docs-notes">
