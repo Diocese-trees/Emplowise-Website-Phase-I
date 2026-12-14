@@ -568,15 +568,19 @@
             ['ATS Tool', 'How does the ATS resume score work?'],
             ['Pricing', 'What do the packages cost?']
         ],
+        payroll: [
+            ['Policy & SOPs', 'Do you write company handbooks and contracts?'],
+            ['Free HR Audit', 'How do we start a Free HR Audit?']
+        ],
         general: [
-            ['Pricing', 'What do the packages cost?'],
+            ['HR Triage', 'Help me choose the right HR package for my team'],
             ['4 HR Pillars', 'What are your four HR pillars?'],
-            ['EmploStart', 'What is EmploStart?']
+            ['Custom AI ERP', 'How do Emplowise Custom AI ERPs work?']
         ]
     };
 
     function localSuggestions(intent) {
-        return LOCAL_SUGGESTIONS[intent] || LOCAL_SUGGESTIONS.general.slice(0, 2);
+        return LOCAL_SUGGESTIONS[intent] || LOCAL_SUGGESTIONS.general.slice(0, 3);
     }
 
     function clamp(text) {

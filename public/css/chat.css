@@ -39,6 +39,21 @@
     transition: transform 0.7s var(--ease-out);
 }
 
+.chat-launcher--icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.chat-settings-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+}
+
 .chat-launcher:hover {
     transform: translateY(-1px);
     background: var(--emerald-signal);
@@ -65,9 +80,9 @@
 .chat-panel {
     position: absolute;
     right: 0;
-    bottom: 44px;
-    width: min(400px, calc(100vw - 2rem));
-    height: min(580px, calc(100vh - 140px));
+    bottom: 48px;
+    width: min(340px, calc(100vw - 1.5rem));
+    height: min(450px, calc(100vh - 110px));
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(18px) saturate(140%);
     overscroll-behavior: contain;
