@@ -47,7 +47,7 @@
 - **Grounded Assistant (`Emplobot`)**: Compact chat toggle with optional Groq API key layer and deterministic local SLM-style fallback (`bot-dataset.js`) delivering concise answers with inline links.
 - **EmploStart Career Launcher (`/emplostart`)**: Dedicated bridge to the live standalone `EmploStart` platform (`https://emplostart.vercel.app`) for early-career candidates and pivoters.
 - **Dedicated Our Story (`/what-we-are`) & Squad Slider Team (`/team`) Pages**: Separated Story beat (`Why Emplowise`, `How We Started`, `What We Do Different`) and a top squad slider above a spacious rotating portrait/jersey FIFA card (`#10` Abdul Hadi, `#11` Muhammad Farooq, `#03` Umama Jamal, `#09` Muhammad Ali) with bottom bio and links panel.
-- **Partner Walls & Testimonials (`/our-partners`, `/partners-wanted`, `/testimonials`)**: Landscape partner showcase cards (`Advegen`, `Arch`, `Ark Media`, `Softiqo`) and client testimonial reserve slots.
+- **Partner Walls & Testimonials (`/our-partners`, `/partners-wanted`, `/testimonials`)**: Horizontal-scroll partner cards showing a 4-pillar breakdown, crest, and company links (`Advegen`, `Arch`, `Ark Media`, `Softiqo`), alongside client testimonial slots.
 - **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based presentation deck alongside downloadable Word (`.docx`), PowerPoint (`.pptx`), and PDF deliverables.
 - **Fast Navigation & Viewport-Locked FAQ (`/faq`)**: Home splash reveal, top route loader, hover prefetching, reduced-motion support, and a viewport-locked FAQ search bar.
 

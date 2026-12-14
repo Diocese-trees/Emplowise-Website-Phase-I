@@ -17,78 +17,56 @@
         </div>
 
         <div class="partner-carousel-nav">
-            <button type="button" class="btn btn--ghost btn--sm" data-partner-prev aria-label="Previous partner card">Prev</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-partner-prev aria-label="Previous partner">&larr; Prev</button>
             <span class="partner-carousel-count" data-partner-count aria-live="polite">01 / 0{{ count($cards) }}</span>
-            <button type="button" class="btn btn--teal btn--sm" data-partner-next aria-label="Next partner card">
-                Next
+            <button type="button" class="btn btn--teal btn--sm" data-partner-next aria-label="Next partner">
+                <span>Next</span>
                 <x-icon name="arrow-right" :size="15" />
             </button>
         </div>
     </div>
 
-    <div class="partner-widescreen-stage" tabindex="0" aria-label="{{ $copy['stage_aria'] }}">
+    <div class="partner-scroll-track" tabindex="0" role="region" aria-label="{{ $copy['stage_aria'] }}" data-partner-track>
         @foreach ($cards as $idx => $card)
-            @php
-                $total = count($cards);
-                $stateClass = 'is-queued';
-                if ($idx === 0) {
-                    $stateClass = 'is-active';
-                } elseif ($idx === 1) {
-                    $stateClass = 'is-next';
-                } elseif ($idx === $total - 1 && $total > 2) {
-                    $stateClass = 'is-prev';
-                }
-            @endphp
-            <article class="partner-game-card {{ $stateClass }} {{ ! empty($card['is_open_slot']) ? 'partner-game-card--slot' : '' }}"
+            <article class="partner-card-clean {{ $idx === 0 ? 'is-active' : '' }} {{ ! empty($card['is_open_slot']) ? 'partner-card-clean--slot' : '' }}"
                      data-partner-card="{{ $idx }}">
-                {{-- Left Widescreen Console Artwork / Crest Plate --}}
-                <div class="partner-game-art">
-                    <div class="partner-game-art-top">
-                        <span class="partner-edition-tag">{{ $card['edition'] }}</span>
-                        <span class="partner-status-pill">{{ $card['status'] }}</span>
+                <header class="partner-card-head">
+                    <div class="partner-crest-box" aria-label="{{ $card['crest_label'] }}">
+                        <span class="partner-crest-mono">{{ $card['monogram'] }}</span>
                     </div>
 
-                    <div class="partner-crest-stage">
-                        <div class="partner-crest-shield" aria-hidden="true">
-                            <span class="partner-crest-code">{{ $card['monogram'] }}</span>
+                    <div class="partner-head-meta">
+                        <span class="partner-role-pill">{{ $card['role'] }}</span>
+                        <h3 class="partner-company-title">{{ $card['company'] }}</h3>
+                        <p class="partner-company-summary">{{ $card['summary'] }}</p>
+                    </div>
+                </header>
+
+                <div class="partner-pillars-grid" aria-label="{{ $card['company'] }} four pillars">
+                    @foreach (($card['pillars'] ?? []) as $pillar)
+                        <div class="partner-pillar-cell">
+                            <span class="partner-pillar-label">{{ $pillar['num'] }} · {{ $pillar['label'] }}</span>
+                            <p>{{ $pillar['detail'] }}</p>
                         </div>
-                        <p class="partner-crest-caption">{{ $card['logo_slot'] }}</p>
-                    </div>
-
-                    <div class="partner-game-art-foot">
-                        <span>EMPLOWISE ALLIANCE ROSTER</span>
-                        <span>CARD #{{ $card['num'] }}</span>
-                    </div>
+                    @endforeach
                 </div>
 
-                {{-- Right Widescreen Company Details Dossier --}}
-                <div class="partner-game-body">
-                    <div class="partner-role-bar">
-                        <span class="partner-role-badge">{{ $card['role'] }}</span>
-                        <span class="partner-tier-label">{{ $card['tier'] }}</span>
+                <footer class="partner-card-foot">
+                    <div class="partner-links-row" aria-label="{{ $card['company'] }} website and links">
+                        @if (! empty($card['website']))
+                            <a href="{{ $card['website'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Company Website</a>
+                        @else
+                            <span class="partner-link-slot">[Company Website URL Slot]</span>
+                        @endif
+
+                        @if (! empty($card['links']))
+                            @foreach ($card['links'] as $link)
+                                <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">{{ $link['label'] }}</a>
+                            @endforeach
+                        @else
+                            <span class="partner-link-slot">[Company Links Slot]</span>
+                        @endif
                     </div>
-
-                    <h3 class="partner-company-title">{{ $card['company'] }}</h3>
-                    <p class="partner-company-summary">{{ $card['summary'] }}</p>
-
-                    <dl class="partner-details-grid">
-                        <div class="partner-detail-cell">
-                            <dt>Partnership Role</dt>
-                            <dd>{{ $card['role'] }}</dd>
-                        </div>
-                        <div class="partner-detail-cell">
-                            <dt>Core Specialty</dt>
-                            <dd>{{ $card['specialty'] }}</dd>
-                        </div>
-                        <div class="partner-detail-cell">
-                            <dt>Collaboration Scope</dt>
-                            <dd>{{ $card['scope'] }}</dd>
-                        </div>
-                        <div class="partner-detail-cell">
-                            <dt>Company Profile &amp; Links</dt>
-                            <dd>{{ $card['details_note'] }}</dd>
-                        </div>
-                    </dl>
 
                     <div class="partner-card-actions">
                         <a href="{{ route('contact') }}?topic=Partnership&amp;partner={{ rawurlencode($card['company']) }}" class="btn btn--teal btn--sm">
@@ -99,7 +77,7 @@
                             {{ $copy['cross_label'] }}
                         </a>
                     </div>
-                </div>
+                </footer>
             </article>
         @endforeach
     </div>
