@@ -20,7 +20,7 @@
         pricing: 'Starter is PKR 40,000/mo (20 staff, 3 hires), Business is PKR 75,000/mo (50 staff, 5-7 hires), and Custom slides PKR 40k-120k. See [Pricing tiers](/why-emplowise).',
         audit: 'Start with a Free HR Audit at /free-hr-audit to map payroll, performance, and policy gaps before quoting anything.',
         emplostart: 'EmploStart is a free browser career toolkit with 6 local modules and 14 prompts, zero account needed. See [EmploStart](/emplostart).',
-        tools: 'EmploStart scores your resume locally out of 100 and rewrites weak bullets without sending personal data. See [EmploStart](/emplostart).',
+        tools: 'EmploStart scores your resume locally out of 100 and offers 14 ready prompts without sending personal data. See [EmploStart](/emplostart).',
         payroll: 'Payroll, leave and attendance, onboarding, and employee records run on a fixed monthly cutoff. See [Payroll](/what-we-do#payroll).',
         performance: 'Performance appraisals, KPI scorecards, PIPs, and monthly management reporting run every cycle. See [Performance Management](/what-we-do#performance).',
         policy: 'Written employee handbooks, employment contracts, NDAs, and indexed personnel records keep compliance clear. See [Policy & Documentation](/what-we-do#policy).',
