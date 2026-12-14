@@ -13,7 +13,10 @@
 
 <p align="center">
   <a href="https://emplowise.vercel.app/">
-    <img src="https://img.shields.io/badge/Live%20Website-Open-065f46?style=flat-square" alt="Live Website">
+    <img src="https://img.shields.io/badge/Emplowise%20Vercel-Live-065f46?style=flat-square" alt="Emplowise Vercel Live">
+  </a>
+  <a href="https://emplostart.vercel.app/">
+    <img src="https://img.shields.io/badge/EmploStart%20Vercel-Live-065f46?style=flat-square" alt="EmploStart Vercel Live">
   </a>
   <a href="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml">
     <img src="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml/badge.svg" alt="CI Status">
@@ -22,6 +25,17 @@
     <img src="https://img.shields.io/badge/Locked%20Release-v2026.12.14-059669?style=flat-square" alt="Locked Release v2026.12.14">
   </a>
 </p>
+
+---
+
+## Live Deployments & Ecosystem Repositories
+
+| Project | Role | Live URL (Vercel / Pages) | GitHub Repository |
+| :--- | :--- | :--- | :--- |
+| **Emplowise Main Website** | Corporate HR outsourcing platform, Services, Pricing, Emplobot, Team & Docs | [emplowise.vercel.app](https://emplowise.vercel.app/) ([GitHub Pages](https://diocese-trees.github.io/Emplowise-Website-Phase-I/)) | [`Diocese-trees/Emplowise-Website-Phase-I`](https://github.com/Diocese-trees/Emplowise-Website-Phase-I) |
+| **EmploStart Platform** | Standalone browser-local career & CV readiness app (Non-AI default, AI opt-in) | [emplostart.vercel.app](https://emplostart.vercel.app/) | [`Diocese-trees/EmploStart`](https://github.com/Diocese-trees/EmploStart) |
+| **Emplowise Docs** | Brand kit source of truth, design tokens, DOCX/PPTX & PDF generators | N/A | [`Diocese-trees/Emplowise-Docs`](https://github.com/Diocese-trees/Emplowise-Docs) |
+| **Private 1:1 Shadow Mirror** | Exact read-only 1:1 mirror of `Emplowise-Website-Phase-I` (branches, tags, `gh-pages`) | N/A | [`Diocese-trees/Emplowise-repo-qodar-ai-work-in-progress`](https://github.com/Diocese-trees/Emplowise-repo-qodar-ai-work-in-progress) *(private)* |
 
 ---
 
