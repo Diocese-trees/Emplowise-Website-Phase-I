@@ -9,6 +9,11 @@ Backup sets live **outside** this repository, under
 history, not source, and committing them would double the repo. This file is
 the index of those sets and the instructions for using them.
 
+**Google Drive Hard Rule:** Push all Emplowise and EmploStart `.zip` archives,
+`.md` files, and documents (`.pdf`, `.docx`, `.pptx`) straight to the Google
+Drive folder `Emplowise - Managing People Strategically` on every release or
+backup pass.
+
 ## Layout of a set
 
 | Item | What it is |

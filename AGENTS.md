@@ -50,6 +50,10 @@ node tools/parity/check-chat-routing.mjs
   unlocks them.
 - **Dual deployment.** A change is done only when `php artisan test` and the static
   export both pass with no console or CSP errors.
+- **Google Drive hard rule.** Push all Emplowise and EmploStart `.zip` archives,
+  `.md` files, and documents (`.pdf`, `.docx`, `.pptx`) straight to the Google
+  Drive folder `Emplowise - Managing People Strategically` on every release or
+  backup pass.
 
 ## Global denylist
 
