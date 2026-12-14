@@ -416,17 +416,50 @@
         return ROUTE_LABELS[path] || fallbackTitle || 'Learn more';
     }
 
-    // Condense responses strictly to 1-2 concise corporate lines (<= 26 words).
+    function getMaxReplyLines() {
+        try {
+            const raw = parseInt(window.localStorage.getItem('emplobot_max_lines') || '2', 10);
+            if (raw >= 2 && raw <= 4) return raw;
+        } catch (_e) {}
+        return 2;
+    }
+
+    // Condense responses strictly to 2-4 concise corporate lines (user-configurable in Settings).
     function condenseAnswer(text) {
+        const maxLines = getMaxReplyLines();
         const clean = String(text || '').replace(/\s+/g, ' ').trim();
         if (!clean) return '';
-        const sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
-        let out = sentences[0].trim();
-        const words = out.split(/\s+/);
-        if (words.length > 24) {
-            out = words.slice(0, 24).join(' ').replace(/[,;:\-]+$/, '') + '.';
+        const sentences = (clean.match(/[^.!?]+[.!?]+/g) || [clean]).map(function (s) { return s.trim(); });
+        const picked = sentences.slice(0, maxLines);
+        return picked.join('\n');
+    }
+
+    const PILLAR_QUESTIONS = [
+        {
+            text: 'Emplowise structures SME HR across Payroll, Performance Management, Policy & Documentation, and Recruitment.\nWhich pillar is slowing your team down most right now?',
+            next: ['PILLAR_01_PAYROLL', 'PILLAR_02_PERFORMANCE']
+        },
+        {
+            text: 'Most founders lose hours to manual attendance, unclear KPIs, or unsigned policies. See [Services overview](/what-we-do).\nHow many staff do you manage, and which HR bottleneck should we inspect first?',
+            next: ['FAQ_TIERS', 'FAQ_PILOT_START']
+        },
+        {
+            text: 'We replace 9-to-5 HR bloat with written SOPs, monthly hiring quotas, and lean Custom AI ERPs. See [Pricing tiers](/why-emplowise).\nWould you like to calculate monthly savings or book a Free HR Audit?',
+            next: ['PILLAR_03_POLICY', 'FAQ_PILOT_START']
         }
-        return out;
+    ];
+
+    function buildPillarQuestionFallback(query, kbMap) {
+        const lower = String(query || '').toLowerCase();
+        let idx = 0;
+        if (/save|cost|price|budget|team|staff/.test(lower)) idx = 1;
+        else if (/ai|erp|auto|tool|hire/.test(lower)) idx = 2;
+        else idx = Math.abs(lower.length) % PILLAR_QUESTIONS.length;
+        const chosen = PILLAR_QUESTIONS[idx];
+        return {
+            text: condenseAnswer(chosen.text),
+            next: chosen.next.map(function (id) { return kbMap[id]; }).filter(Boolean).slice(0, 2)
+        };
     }
 
     function appendInlineUrl(text, url, label) {
@@ -504,8 +537,18 @@
             };
         }
 
-        // Clean KB parity fallback.
+        // Content-pillar diagnostic fallback when dataset matches weakly or is general.
         const intent = localIntent(trimmed, '');
+        if (intent === 'general') {
+            const pillarFallback = buildPillarQuestionFallback(trimmed, kb.map);
+            return {
+                mode: 'pillar-strategy-fallback',
+                node: null,
+                intent: intent,
+                text: pillarFallback.text,
+                next: pillarFallback.next
+            };
+        }
         const fallback = localReply(trimmed, '');
         return {
             mode: 'fallback',
@@ -537,8 +580,9 @@
     }
 
     function clamp(text) {
+        const maxLines = getMaxReplyLines();
         const lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
-        return lines.slice(0, 5).join('\n');
+        return lines.slice(0, maxLines).join('\n');
     }
 
     function readSession() {
@@ -807,13 +851,25 @@
             }
             if (aiLabelEl) aiLabelEl.textContent = active ? 'AI On' : 'AI Off';
             if (modeStatusEl) {
+                const linesCount = getMaxReplyLines();
                 modeStatusEl.textContent = active
-                    ? 'Groq AI · Free key active'
-                    : 'Dataset SLM · 1-2 line answers';
+                    ? ('Groq AI · ' + linesCount + ' line max')
+                    : ('Dataset SLM · ' + linesCount + ' line max');
             }
+            const maxLinesEl = document.getElementById('chat-max-lines');
+            if (maxLinesEl) maxLinesEl.value = String(getMaxReplyLines());
             if (keyInput && st.key && !keyInput.value) {
                 keyInput.value = st.key;
             }
+        }
+
+        const maxLinesSelect = document.getElementById('chat-max-lines');
+        if (maxLinesSelect) {
+            maxLinesSelect.addEventListener('change', function () {
+                const v = Math.min(4, Math.max(2, parseInt(maxLinesSelect.value, 10) || 2));
+                try { window.localStorage.setItem('emplobot_max_lines', String(v)); } catch (_e) {}
+                syncGroqUi();
+            });
         }
 
         if (keyBtn && keyDrawer) {
