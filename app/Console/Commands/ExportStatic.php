@@ -45,6 +45,7 @@ final class ExportStatic extends Command
         '/testimonials' => 'testimonials/index.html',
         '/our-partners' => 'our-partners/index.html',
         '/partners-wanted' => 'partners-wanted/index.html',
+        '/join-the-team' => 'join-the-team/index.html',
     ];
 
     /**
@@ -241,7 +242,7 @@ final class ExportStatic extends Command
             .'<input type="hidden" name="from_name" value="Emplowise website">'
             .'<input type="checkbox" name="botcheck" hidden>';
 
-        return preg_replace('/(<form[^>]*id="(?:audit|contact)-form"[^>]*>)/', '$1'.$hidden, $html, 1) ?? $html;
+        return preg_replace('/(<form[^>]*id="(?:audit|contact|join)-form"[^>]*>)/', '$1'.$hidden, $html, 1) ?? $html;
     }
 
     private function redirectPage(string $base, string $destination): string
@@ -289,7 +290,7 @@ final class ExportStatic extends Command
     {
         return '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
             .'script-src \'self\' '.ThemeBootstrap::hash().'; style-src \'self\'; img-src \'self\' data:; font-src \'self\'; '
-            .'connect-src \'self\' https://api.web3forms.com; '
+            .'connect-src \'self\' https://api.web3forms.com https://api.groq.com; '
             .'form-action \'self\' https://api.web3forms.com; base-uri \'self\'; object-src \'none\'">';
     }
 

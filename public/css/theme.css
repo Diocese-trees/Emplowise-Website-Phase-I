@@ -998,31 +998,51 @@ html[data-theme="dark"] .case-dl div {
 
 /* =====================================================================
    TRUE AMOLED BLACK THEME (data-theme="dark" + data-amoled="1")
-   Pure #000000 canvas + subtle #040806 hairline cards + Forest Emerald
+   100% pure #000000 AMOLED canvas + crisp Emerald hairlines
    ===================================================================== */
 html[data-theme="dark"][data-amoled="1"] {
     --d-page: #000000;
-    --d-surface: #040806;
-    --d-surface-2: #080f0c;
-    --d-surface-3: #0d1813;
+    --d-surface: #000000;
+    --d-surface-1: #000000;
+    --d-surface-2: #050505;
+    --d-surface-3: #0a0a0a;
     --d-ink: #ffffff;
-    --d-ink-soft: #b8c9c1;
-    --d-ink-dim: #7f948a;
-    --d-line: rgba(52, 211, 153, 0.2);
+    --d-ink-soft: #cbd5d1;
+    --d-ink-dim: #8a9992;
+    --d-line: rgba(52, 211, 153, 0.18);
     --d-line-strong: rgba(52, 211, 153, 0.34);
     --d-accent: #34d399;
-    --glass: rgba(0, 0, 0, 0.92);
+    --glass: rgba(0, 0, 0, 0.96);
 }
 
 html[data-theme="dark"][data-amoled="1"] body,
 html[data-theme="dark"][data-amoled="1"] .page-bg,
+html[data-theme="dark"][data-amoled="1"] .page-head,
 html[data-theme="dark"][data-amoled="1"] .hero,
 html[data-theme="dark"][data-amoled="1"] .hero--editorial,
+html[data-theme="dark"][data-amoled="1"] .section,
+html[data-theme="dark"][data-amoled="1"] .section--alt,
+html[data-theme="dark"][data-amoled="1"] .section--ice,
 html[data-theme="dark"][data-amoled="1"] .site-footer,
 html[data-theme="dark"][data-amoled="1"] .section--navy,
 html[data-theme="dark"][data-amoled="1"] .cta-band,
-html[data-theme="dark"][data-amoled="1"] .case-cta-bar {
+html[data-theme="dark"][data-amoled="1"] .case-cta-bar,
+html[data-theme="dark"][data-amoled="1"] .card,
+html[data-theme="dark"][data-amoled="1"] .price-card,
+html[data-theme="dark"][data-amoled="1"] .price-card--featured,
+html[data-theme="dark"][data-amoled="1"] .price-card--custom,
+html[data-theme="dark"][data-amoled="1"] .service-stack-card,
+html[data-theme="dark"][data-amoled="1"] .service-concise-head,
+html[data-theme="dark"][data-amoled="1"] .service-bullet-card,
+html[data-theme="dark"][data-amoled="1"] .service-detail-item,
+html[data-theme="dark"][data-amoled="1"] .team-slider-arrow,
+html[data-theme="dark"][data-amoled="1"] .team-bottom-detail,
+html[data-theme="dark"][data-amoled="1"] .partner-card-clean,
+html[data-theme="dark"][data-amoled="1"] .faq-search-pinned,
+html[data-theme="dark"][data-amoled="1"] .chat-key-drawer,
+html[data-theme="dark"][data-amoled="1"] .hero-panel {
     background: #000000;
+    border-color: var(--d-line);
 }
 
 html[data-theme="dark"][data-amoled="1"] .hero--editorial,
@@ -1031,10 +1051,6 @@ html[data-theme="dark"][data-amoled="1"] .section--navy,
 html[data-theme="dark"][data-amoled="1"] .cta-band,
 html[data-theme="dark"][data-amoled="1"] .case-cta-bar {
     border-color: var(--d-line);
-}
-
-html[data-theme="dark"][data-amoled="1"] .section--alt {
-    background: #030605;
 }
 
 html[data-theme="dark"][data-amoled="1"] .site-header,
@@ -1047,28 +1063,19 @@ html[data-theme="dark"][data-amoled="1"] .app-splash,
 html[data-theme="dark"][data-amoled="1"] .chat-panel,
 html[data-theme="dark"][data-amoled="1"] .chat-form,
 html[data-theme="dark"][data-amoled="1"] .chat-note,
-html[data-theme="dark"][data-amoled="1"] .consent {
-    background: #000000;
-}
-
 html[data-theme="dark"][data-amoled="1"] .chat-log,
 html[data-theme="dark"][data-amoled="1"] .chat-quick,
-html[data-theme="dark"][data-amoled="1"] .chat-suggestions {
-    background: #040806;
-}
-
-html[data-theme="dark"][data-amoled="1"] .hero-panel,
-html[data-theme="dark"][data-amoled="1"] .price-card--featured {
-    background: #040907;
-    border-color: var(--d-line-strong);
-    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.22);
+html[data-theme="dark"][data-amoled="1"] .chat-suggestions,
+html[data-theme="dark"][data-amoled="1"] .consent {
+    background: #000000;
 }
 
 html[data-theme="dark"][data-amoled="1"] .cta-band::before,
 html[data-theme="dark"][data-amoled="1"] .section--navy::before,
 html[data-theme="dark"][data-amoled="1"] .section--navy::after,
+html[data-theme="dark"][data-amoled="1"] .page-head::before,
 html[data-theme="dark"][data-amoled="1"] .site-footer::after {
-    opacity: 0.28;
+    display: none;
 }
 
 html[data-theme="dark"] .hero-mvp-title,
@@ -1343,6 +1350,50 @@ html[data-theme="dark"] .custom-slider-scale {
     color: var(--d-ink-soft);
 }
 
+html[data-theme="dark"] .pricing-hr-quote,
+html[data-theme="dark"] .docs-tldr-box,
+html[data-theme="dark"] .story-origin-clean,
+html[data-theme="dark"] .story-diff-row,
+html[data-theme="dark"] .join-matcher-card,
+html[data-theme="dark"] .doc-reader-summary {
+    background: var(--d-surface-2);
+    border-color: var(--d-line-strong);
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .doc-reader-sheet,
+html[data-theme="dark"] .join-match-result {
+    background: var(--d-surface-1);
+    border-color: var(--d-line-strong);
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .pricing-hr-quote p,
+html[data-theme="dark"] .story-etymology-row dt,
+html[data-theme="dark"] .story-value-item h3,
+html[data-theme="dark"] .join-match-result h3 {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .story-etymology-row dd,
+html[data-theme="dark"] .story-diff-row p,
+html[data-theme="dark"] .story-value-item p {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .pricing-hr-quote cite,
+html[data-theme="dark"] .docs-tldr-box strong {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"][data-amoled="1"] .pricing-hr-quote,
+html[data-theme="dark"][data-amoled="1"] .docs-tldr-box,
+html[data-theme="dark"][data-amoled="1"] .story-origin-clean,
+html[data-theme="dark"][data-amoled="1"] .story-diff-row,
+html[data-theme="dark"][data-amoled="1"] .join-matcher-card,
+html[data-theme="dark"][data-amoled="1"] .doc-reader-sheet,
+html[data-theme="dark"][data-amoled="1"] .doc-reader-summary,
+html[data-theme="dark"][data-amoled="1"] .join-match-result,
 html[data-theme="dark"][data-amoled="1"] .home-pain-banner,
 html[data-theme="dark"][data-amoled="1"] .home-pillar-node,
 html[data-theme="dark"][data-amoled="1"] .home-services-gateway,

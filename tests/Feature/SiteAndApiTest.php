@@ -280,7 +280,10 @@ final class SiteAndApiTest extends TestCase
         $this->assertCount(count($pages), array_unique($titles), 'Showcase titles must stay unique');
 
         $footer = (string) $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('href="'.route('pitch-deck', [], false).'"', $footer);
+        $this->assertStringContainsString('href="'.route('faq', [], false).'"', $footer);
+        $this->assertStringContainsString('href="'.route('contact', [], false).'"', $footer);
+        $this->assertStringContainsString('href="'.route('our-partners', [], false).'"', $footer);
+        $this->assertStringNotContainsString('href="'.route('pitch-deck', [], false).'"', $footer);
     }
 
     public function test_seo_audit_command_passes_for_the_shipped_config(): void

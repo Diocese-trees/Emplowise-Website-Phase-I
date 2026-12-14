@@ -169,6 +169,14 @@ final class SiteController extends Controller
         ]);
     }
 
+    public function joinTheTeam(): View
+    {
+        return view('pages.join-the-team', [
+            'seo' => config('emplowise.seo.join-the-team'),
+            'contact' => config('emplowise.copy.contact'),
+        ]);
+    }
+
     public function audit(): View
     {
         return view('pages.audit', [

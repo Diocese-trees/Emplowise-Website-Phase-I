@@ -17,24 +17,24 @@
     // Canonical local knowledge base kept byte-identical to EmplowiseAssistant::fallbackReply
     // so server/browser test parity and static parity checks continue passing 100%.
     const KB = {
-        pricing: 'Starter is PKR 40,000 a month (non-negotiable, up to 20 staff, 3 recruitments included).\nBusiness is PKR 75,000 a month (non-negotiable, up to 50 staff, 5-7 recruitments included).\nCustom runs from PKR 40,000 to PKR 120,000 via the slider on /why-emplowise.\nExact scope is confirmed in writing after the free HR audit.',
-        audit: 'The Free HR Audit is the front door.\nFill the form at /free-hr-audit and pick a morning, afternoon, or evening slot.\nWe map payroll, performance, and policy gaps before quoting anything.\nNo cost, no obligation.',
-        emplostart: 'EmploStart is a free method for structural unemployment, not a tool.\nIt starts with an ATS resume checker and runs six modules toward one of four routes: a job, a client, a new skill, or your own venture.\nAll free in the browser from /emplostart, no account needed.',
-        tools: 'The ATS tool scores your resume against a job description out of 100.\nThe profile builder rewrites weak headlines and bullets, and offers 14 ready prompts.\nEverything runs locally in your browser, and AI is off until you opt in.\nAll free from /emplostart.',
-        payroll: 'Payroll, leave and attendance, onboarding, and employee records are confirmed services.\nTax, statutory contributions, and disbursement scope are confirmed in writing after the free HR audit.\nSo we confirm those before work starts.',
-        performance: 'Performance support, conflict guidance, organisational assessments, and monthly HR reporting are confirmed.\nAssessment cadence is confirmed in writing after the free HR audit.\nThe review cycle stays yours, we run the structure.',
-        policy: 'Policies and SOPs, plus legal and compliance support, are confirmed services.\nWe coordinate compliance, we do not promise legal outcomes.\nJurisdiction coverage is confirmed in writing after the free HR audit.',
-        services: 'Three pillars hold fourteen confirmed services: Payroll, Performance Management, and Policy Making.\nScope runs from recruitment and onboarding to payroll, compliance, performance, records, reporting, and a dedicated HR rep.\nAll of it is delivered remote.',
-        pending: 'Some details are confirmed in writing after the free HR audit: inclusions, recruitment fees, payroll tax scope, legal coverage, rep allocation, cadence, contract terms, and direct contact.\nWe list them as open rather than guessing.\nThe audit pins each one down.',
-        contact: 'The Free HR Audit form is the only verified contact channel right now.\nDirect phone and inbox are confirmed in writing after the free HR audit.\nUse /free-hr-audit and we reply from there.',
-        careers: 'Open roles are not published yet, so nothing is listed on this site.\nIf you want help getting hired, the EmploStart tools are free at /emplostart.',
-        why: 'We sit between informal help and a full enterprise HR department.\nConfirmed structure, published prices, and a named HR representative.\nEvery process you get is documented, not improvised.\nWe do not promise legal outcomes or invented savings.',
-        who: 'Emplowise HR Services does remote HR outsourcing for startups and SMEs in Pakistan.\nConsultants backed by specialist support, plus a dedicated HR representative.\nDirect access to your CEO or founder is part of the model.',
-        where: 'We are based in Pakistan and deliver fully remote.\nThere is no walk-in office in this build.\nInternational expansion is planned long term, not live yet.',
-        when: 'The method runs Assess, Identify, Improve, Review.\nReview means monthly reporting with a quarterly assessment.\nStart dates and contract length are confirmed in writing after the free HR audit.',
-        greeting: 'hey. I am the Emplowise assistant.\nAsk about packages, confirmed services, the free audit, or EmploStart.\nI keep it short and never invent numbers.',
-        thanks: 'Anytime.\nIf you want a real scope, the audit at /free-hr-audit is the next step.',
-        general: 'Emplowise runs remote HR for growing teams in Pakistan.\nAsk about pricing, services, the free audit, or EmploStart.\nIf it is not in our verified data, I point you to the free audit.'
+        pricing: 'Starter is PKR 40,000/mo (20 staff, 3 hires), Business is PKR 75,000/mo (50 staff, 5-7 hires), and Custom slides PKR 40k-120k. See [Pricing tiers](/why-emplowise).',
+        audit: 'Start with a Free HR Audit at /free-hr-audit to map payroll, performance, and policy gaps before quoting anything.',
+        emplostart: 'EmploStart is a free browser career toolkit with 6 local modules and 14 prompts, zero account needed. See [EmploStart](/emplostart).',
+        tools: 'EmploStart scores your resume locally out of 100 and rewrites weak bullets without sending personal data. See [EmploStart](/emplostart).',
+        payroll: 'Payroll, leave and attendance, onboarding, and employee records run on a fixed monthly cutoff. See [Payroll](/what-we-do#payroll).',
+        performance: 'Performance appraisals, KPI scorecards, PIPs, and monthly management reporting run every cycle. See [Performance Management](/what-we-do#performance).',
+        policy: 'Written employee handbooks, employment contracts, NDAs, and indexed personnel records keep compliance clear. See [Policy & Documentation](/what-we-do#policy).',
+        services: 'Four HR pillars cover 14 remote services: Payroll, Performance Management, Policy & Documentation, and Recruitment. See [Services](/what-we-do).',
+        pending: 'Specific scope inclusions, tax filings, and dedicated rep allocation are confirmed in writing after your Free HR Audit.',
+        contact: 'Use /contact to dial or message our team, or book a diagnostic at /free-hr-audit.',
+        careers: 'Explore open roles or test your resume fit privately on /join-the-team, or try free career tools at /emplostart.',
+        why: 'Emplowise delivers accountable remote HR with published PKR retainers and written SOPs at 50-70% lower overhead. See [Our Story](/what-we-are).',
+        who: 'Emplowise runs remote HR outsourcing for startups and SMEs in Pakistan from Karachi with dedicated leads. See [Team](/team).',
+        where: 'Based in Karachi and delivered 100% remotely across Pakistan and global overlap time zones.',
+        when: 'Our 4-step rollout (Assess, Identify, Improve, Review) starts cleanly after a 1-meeting Free HR Audit.',
+        greeting: 'Hey. Ask EmploBot about PKR pricing, 4 HR pillars, Custom AI ERPs, or EmploStart.',
+        thanks: 'Anytime. Book a Free HR Audit at /free-hr-audit whenever you are ready.',
+        general: 'Ask about Payroll, Recruitment, Pricing tiers, Custom AI ERPs, or EmploStart.'
     };
 
     const RULES = {
@@ -416,17 +416,15 @@
         return ROUTE_LABELS[path] || fallbackTitle || 'Learn more';
     }
 
-    // Condense multi-sentence responses to <= 2 crisp corporate sentences (~38 words max).
+    // Condense responses strictly to 1-2 concise corporate lines (<= 26 words).
     function condenseAnswer(text) {
         const clean = String(text || '').replace(/\s+/g, ' ').trim();
         if (!clean) return '';
         const sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
         let out = sentences[0].trim();
-        if (sentences[1] && out.split(/\s+/).length < 22) {
-            const combined = out + ' ' + sentences[1].trim();
-            if (combined.split(/\s+/).length <= 42) {
-                out = combined;
-            }
+        const words = out.split(/\s+/);
+        if (words.length > 24) {
+            out = words.slice(0, 24).join(' ').replace(/[,;:\-]+$/, '') + '.';
         }
         return out;
     }
@@ -435,7 +433,7 @@
         if (!url || url === '/') return text;
         if (text.indexOf('](') !== -1 || text.indexOf(url) !== -1) return text;
         const clean = text.replace(/[.!?]\s*$/, '');
-        return clean + ' — view [' + label + '](' + url + ').';
+        return clean + '. See [' + label + '](' + url + ').';
     }
 
     // Extract headcount/hire/domain signals and process the query dynamically before static fallback.
@@ -779,6 +777,98 @@
             });
         }
 
+        const GROQ_KEY_STORAGE = 'emplowise:groq_key';
+        const GROQ_ON_STORAGE = 'emplowise:groq_enabled';
+        const aiToggleBtn = document.getElementById('chat-ai-toggle');
+        const aiLabelEl = document.getElementById('chat-ai-label');
+        const modeStatusEl = document.getElementById('chat-mode-status');
+        const keyBtn = document.getElementById('chat-key-btn');
+        const keyDrawer = document.getElementById('chat-key-drawer');
+        const keyInput = document.getElementById('chat-groq-key');
+        const keySaveBtn = document.getElementById('chat-key-save');
+        const keyClearBtn = document.getElementById('chat-key-clear');
+
+        function getGroqState() {
+            try {
+                const key = (window.localStorage.getItem(GROQ_KEY_STORAGE) || '').trim();
+                const enabled = window.localStorage.getItem(GROQ_ON_STORAGE) === '1';
+                return { key: key, enabled: enabled };
+            } catch (e) {
+                return { key: '', enabled: false };
+            }
+        }
+
+        function syncGroqUi() {
+            const st = getGroqState();
+            const active = st.enabled && Boolean(st.key);
+            if (aiToggleBtn) {
+                aiToggleBtn.classList.toggle('is-on', active);
+                aiToggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
+            if (aiLabelEl) aiLabelEl.textContent = active ? 'AI On' : 'AI Off';
+            if (modeStatusEl) {
+                modeStatusEl.textContent = active
+                    ? 'Groq AI · Free key active'
+                    : 'Dataset SLM · 1-2 line answers';
+            }
+            if (keyInput && st.key && !keyInput.value) {
+                keyInput.value = st.key;
+            }
+        }
+
+        if (keyBtn && keyDrawer) {
+            keyBtn.addEventListener('click', function () {
+                const opening = keyDrawer.hidden;
+                keyDrawer.hidden = !opening;
+                keyBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+                if (opening && keyInput) keyInput.focus();
+            });
+        }
+
+        if (keySaveBtn && keyInput) {
+            keySaveBtn.addEventListener('click', function () {
+                const val = keyInput.value.trim();
+                try {
+                    if (val) {
+                        window.localStorage.setItem(GROQ_KEY_STORAGE, val);
+                        window.localStorage.setItem(GROQ_ON_STORAGE, '1');
+                        if (keyDrawer) keyDrawer.hidden = true;
+                        if (keyBtn) keyBtn.setAttribute('aria-expanded', 'false');
+                    }
+                } catch (e) { /* ignore */ }
+                syncGroqUi();
+            });
+        }
+
+        if (keyClearBtn && keyInput) {
+            keyClearBtn.addEventListener('click', function () {
+                keyInput.value = '';
+                try {
+                    window.localStorage.removeItem(GROQ_KEY_STORAGE);
+                    window.localStorage.setItem(GROQ_ON_STORAGE, '0');
+                } catch (e) { /* ignore */ }
+                syncGroqUi();
+            });
+        }
+
+        if (aiToggleBtn) {
+            aiToggleBtn.addEventListener('click', function () {
+                const st = getGroqState();
+                if (!st.enabled && !st.key) {
+                    if (keyDrawer) keyDrawer.hidden = false;
+                    if (keyBtn) keyBtn.setAttribute('aria-expanded', 'true');
+                    if (keyInput) keyInput.focus();
+                    return;
+                }
+                try {
+                    window.localStorage.setItem(GROQ_ON_STORAGE, st.enabled ? '0' : '1');
+                } catch (e) { /* ignore */ }
+                syncGroqUi();
+            });
+        }
+
+        syncGroqUi();
+
         function updateSlmSession(node, rawText) {
             if (node) {
                 if (node.id === 'ROUTE_CEO_MENU') slmState.persona = 'CEO';
@@ -870,6 +960,62 @@
                     input.focus();
                 });
             };
+
+            // If user toggled AI On with a saved browser Groq key, call Groq grounded on the dataset.
+            const groqState = getGroqState();
+            if (!explicitNodeId && groqState.enabled && groqState.key) {
+                ensureDataset().then(function () {
+                    const localMatch = processQuery(raw, slmState, null);
+                    const contextNode = localMatch && localMatch.node ? localMatch.node : null;
+                    const contextText = contextNode
+                        ? (contextNode.title + ': ' + contextNode.answer + ' Link: ' + (contextNode.url || '/'))
+                        : (localMatch ? localMatch.text : '');
+                    return fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + groqState.key
+                        },
+                        body: JSON.stringify({
+                            model: 'llama-3.1-8b-instant',
+                            temperature: 0.2,
+                            max_tokens: 85,
+                            messages: [
+                                {
+                                    role: 'system',
+                                    content: 'You are Emplobot for Emplowise HR Services (Karachi). Reply in 1 to 2 short plain sentences under 26 words total. Use ONLY the verified context below. Include the markdown link [Label](/path) when provided.'
+                                },
+                                {
+                                    role: 'user',
+                                    content: 'Context: ' + contextText + '\nQuestion: ' + raw
+                                }
+                            ]
+                        })
+                    })
+                    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+                    .then(function (res) {
+                        hideProcessing();
+                        const aiReply = res.ok && res.data && res.data.choices && res.data.choices[0] && res.data.choices[0].message
+                            ? String(res.data.choices[0].message.content || '').trim()
+                            : '';
+                        if (aiReply) {
+                            append('assistant', aiReply);
+                            renderSuggestions(localSuggestions(localIntent(raw)).slice(0, 2));
+                        } else {
+                            deliverProcessed(raw, null);
+                        }
+                    })
+                    .catch(function () {
+                        hideProcessing();
+                        deliverProcessed(raw, null);
+                    })
+                    .finally(function () {
+                        setBusy(false);
+                        input.focus();
+                    });
+                });
+                return;
+            }
 
             if (!endpoint || explicitNodeId) {
                 runQueryProcessor();

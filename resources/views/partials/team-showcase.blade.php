@@ -62,9 +62,9 @@
                             <span class="fifa-front-role">{{ $profile['role'] }}</span>
                         </div>
 
-                        <div class="fifa-photo-slot fifa-photo-slot--tall" aria-label="{{ $profile['name'] }} photo area">
+                        <div class="fifa-photo-slot fifa-photo-slot--tall fifa-photo-slot--cinematic" aria-label="{{ $profile['name'] }} cinematic portrait area">
                             <span class="fifa-photo-monogram">{{ $initials }}</span>
-                            <span class="fifa-photo-hint">Portrait Image Slot (4:5)</span>
+                            <span class="fifa-photo-hint">Cinematic Portrait Frame (16:10)</span>
                         </div>
 
                         <div class="fifa-front-foot">

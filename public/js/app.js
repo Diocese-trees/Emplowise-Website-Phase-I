@@ -231,6 +231,32 @@
     // Reveal on scroll (progressive enhancement: content is visible by
     // default and only hidden once JS has confirmed it can reveal it)
     // -----------------------------------------------------------------
+    // -----------------------------------------------------------------
+    // Desktop Web Animations + Scroll Reveal (PC / Desktop browsers)
+    // -----------------------------------------------------------------
+    if (!reducedMotion && 'IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+        const animTargets = document.querySelectorAll(
+            '.page-head h1, .section-head, .card, .service-stack-card, .price-card, .partner-card-clean, .docs-card, .team-slider-shell'
+        );
+        const animObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                animObserver.unobserve(el);
+                if (el.dataset.animated === '1') return;
+                el.dataset.animated = '1';
+                el.animate(
+                    [
+                        { opacity: 0, transform: 'translateY(12px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ],
+                    { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+                );
+            });
+        }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
+        animTargets.forEach(function (el) { animObserver.observe(el); });
+    }
+
     const revealItems = document.querySelectorAll('.reveal');
     if (revealItems.length) {
         if ('IntersectionObserver' in window && !reducedMotion) {

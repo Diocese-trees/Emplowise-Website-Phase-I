@@ -25,7 +25,7 @@ return [
             'style-src' => ["'self'"],
             'img-src' => ["'self'", 'data:'],
             'font-src' => ["'self'"],
-            'connect-src' => ["'self'"],
+            'connect-src' => ["'self'", 'https://api.groq.com'],
             'form-action' => ["'self'"],
             'frame-ancestors' => ["'none'"],
             'base-uri' => ["'self'"],

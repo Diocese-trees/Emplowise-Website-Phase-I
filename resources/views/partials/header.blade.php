@@ -50,7 +50,7 @@
                    title="{{ $item['label'] }}"
                    class="nav-link {{ $isHere ? 'is-current' : '' }}"
                    @if ($isHere) aria-current="page" @endif>
-                    <x-icon :name="$item['icon']" class="nav-icon" :size="17" />
+                    <x-icon :name="$item['icon']" class="nav-icon" :size="21" />
                     <span class="nav-label">{{ $item['label'] }}</span>
                 </a>
             @endforeach

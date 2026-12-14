@@ -29,6 +29,7 @@ final class EmplowiseSeoAudit extends Command
         'testimonials',
         'our-partners',
         'partners-wanted',
+        'join-the-team',
         'terms',
         'privacy',
     ];

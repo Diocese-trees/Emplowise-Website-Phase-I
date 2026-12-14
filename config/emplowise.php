@@ -75,11 +75,11 @@ return [
             'primary_keyword' => 'why Emplowise',
             'secondary_keywords' => ['remote HR partner in Pakistan', 'HR outsourcing pricing in Pakistan'],
             'title' => 'Why Emplowise Publishes HR Pricing in Pakistan | Emplowise',
-            'description' => 'Why Emplowise: remote HR for growing teams in Pakistan with pricing on the page. Starter PKR 40,000, Business PKR 75,000, Enterprise custom, audit first.',
+            'description' => 'Why Emplowise structures HR retainers by team headcount: predictable monthly packages, built-in hiring quotas, and written deliverables from Day 1.',
             'h1' => 'Why Emplowise is the remote HR partner for growing teams.',
             'h1_accent' => 'the remote HR partner',
-            'h2' => 'Why Emplowise publishes HR pricing by headcount.',
-            'intro' => 'Why Emplowise publishes HR outsourcing pricing in Pakistan by headcount: PKR 40,000 a month to 20 staff, PKR 75,000 to 50, and a custom quote above that.',
+            'h2' => 'Why Emplowise scales HR packages by headcount.',
+            'intro' => 'See why Emplowise avoids per-seat fees and maps corporate HR coverage directly to your team size.',
         ],
 
         // === PAGE: EMPLOSTART ===
@@ -212,6 +212,18 @@ return [
             'h1_accent' => 'Emplowise documentation',
             'h2' => 'Emplowise documentation index',
             'intro' => 'Emplowise documentation in one place: every public document with its current edition, downloadable and editable, each carrying a version stamp.',
+        ],
+
+        // === PAGE: JOIN THE TEAM ===
+        'join-the-team' => [
+            'primary_keyword' => 'join Emplowise',
+            'secondary_keywords' => ['Emplowise HR careers', 'remote HR roles Pakistan'],
+            'title' => 'Join Emplowise: Careers and Team Fit Checker | Emplowise',
+            'description' => 'Explore how to join Emplowise remotely in Pakistan, test your resume against our open disciplines, and submit your application without leaving the page.',
+            'h1' => 'Ready to join Emplowise and build structured HR?',
+            'h1_accent' => 'join Emplowise',
+            'h2' => 'Test your profile before you apply to join Emplowise.',
+            'intro' => 'Check how your experience maps to Emplowise roles locally in your browser before you apply to join Emplowise.',
         ],
 
         // === PAGE: PITCH DECK (showcase) ===
@@ -993,6 +1005,14 @@ return [
                         ],
                     ],
                     [
+                        'id' => 'ai-policy',
+                        'heading' => 'AI as a feature policy',
+                        'paragraphs' => [
+                            'Emplobot runs on a deterministic local dataset by default. When you toggle AI On and provide your own free Groq API key, that key stays strictly inside your browser storage and queries go directly from your browser to Groq.',
+                            'Emplowise never stores, logs, or collects your Groq API key, and your EmploStart CV or Join-the-Team resume check runs locally inside your browser.',
+                        ],
+                    ],
+                    [
                         'id' => 'contact-privacy',
                         'heading' => 'Contact and changes',
                         'paragraphs' => [
@@ -1405,7 +1425,7 @@ return [
             'tag' => 'Core tier',
             'pricing' => [
                 'kicker' => 'Monthly retainers',
-                'lede' => 'Fixed corporate retainers for teams up to 50 staff, plus a scaled Custom Retainer up to PKR 120,000.',
+                'lede' => 'Fixed corporate retainers tailored by team size, alongside a flexible custom package.',
                 'foot' => 'Services come from the confirmed catalogue. Deliverables per tier are confirmed in writing after your Free HR Audit.',
             ],
             'button_quote' => 'Book custom call',
@@ -1880,7 +1900,7 @@ return [
      * Office files; routes point at the HTML editions where one exists.
      */
     'docs_index' => [
-        'intro' => 'Eight downloadable documents and three live editions, grouped by the question they answer. Every file is editable and every figure is traceable to the site configuration.',
+        'intro' => 'The Why of Emplowise: eight downloadable documents and live in-browser editions grouped by the question they answer.',
         'groups' => [
             [
                 'id' => 'brand',
@@ -1891,14 +1911,16 @@ return [
                     [
                         'title' => 'Brand Kit 2026',
                         'desc' => 'Logo, colour, typography, and surface rules for every public asset.',
+                        'tldr' => 'Locks Outfit + Plus Jakarta Sans fonts, Paper White (#FAFAF8), Obsidian (#090E0C), Pure AMOLED (#000000), Forest Emerald (#065F46), and zero-line tonal minimalism.',
                         'path' => 'downloads/Emplowise-Brand-Kit-2026.docx',
-                        'download_label' => 'Download the brand kit',
+                        'download_label' => 'Download',
                     ],
                     [
                         'title' => 'Branding Guidelines 2026',
                         'desc' => 'Voice, evidence tiers, interface rules, and the naming lock.',
+                        'tldr' => 'Sets plain-English corporate tone, strict Zero Fabrication guardrails, exact naming (Emplowise, EmploStart, Emplobot), and dual light/dark contrast minimums.',
                         'path' => 'downloads/Emplowise-Branding-Guidelines-2026.docx',
-                        'download_label' => 'Download the guidelines',
+                        'download_label' => 'Download',
                     ],
                 ],
             ],
@@ -1906,27 +1928,30 @@ return [
                 'id' => 'commercial',
                 'kicker' => 'Commercial',
                 'heading' => 'What Emplowise sells, and the proof behind it.',
-                'intro' => 'The company profile, the shipped-work portfolio, and the eight-slide pitch deck. Each one has a live HTML edition and an editable Office file.',
+                'intro' => 'The company profile, the shipped-work portfolio, and the pitch deck. View any edition directly in your browser or download locally.',
                 'items' => [
                     [
                         'title' => 'Company Profile 2026',
                         'desc' => 'Category, market, services, pricing, and scope in one profile.',
+                        'tldr' => 'Summarizes Emplowise Karachi remote HR delivery across 4 HR pillars and 14 services, Starter/Business/Custom retainers, and leadership ownership.',
                         'path' => 'downloads/Emplowise-Company-Profile-2026.docx',
-                        'download_label' => 'Download the profile',
+                        'download_label' => 'Download',
                     ],
                     [
                         'title' => 'Portfolio 2026',
                         'desc' => 'Repo-evidenced shipped work, with no invented clients.',
+                        'tldr' => 'Documents live platform builds, EmploStart 6-engine browser suite, Free HR Audit workflow, and public benchmark standards without fake client logos.',
                         'path' => 'downloads/Emplowise-Portfolio-2026.docx',
-                        'download_label' => 'Download the portfolio',
+                        'download_label' => 'Download',
                     ],
                     [
                         'title' => 'Pitch Deck 2026',
                         'desc' => 'Eight slides, one buyer question each, with speaker notes.',
+                        'tldr' => 'Covers problem solved, 3 real SME examples, case benchmark, EmploStart, GTM strategy, competitive edge, and direct team contact in 7-8 concise slides.',
                         'path' => 'downloads/Emplowise-Pitch-Deck-2026.pptx',
-                        'download_label' => 'Download the deck',
+                        'download_label' => 'Download',
                         'route' => 'pitch-deck',
-                        'route_label' => 'Read the deck',
+                        'route_label' => 'View in browser',
                     ],
                 ],
             ],
@@ -1939,8 +1964,9 @@ return [
                     [
                         'title' => 'Letters Library 2026',
                         'desc' => 'Fourteen letters, one per move, plus the three intake lanes and the private vault rules.',
+                        'tldr' => 'Full 14-prompt EMPLOWISE x START sequence guiding CV parsing, LinkedIn rewrites, fair-wage checks, and pivot mapping locally in browser storage.',
                         'path' => 'downloads/Emplowise-Start-Prompt-Library-2026.docx',
-                        'download_label' => 'Download the letters',
+                        'download_label' => 'Download',
                     ],
                 ],
             ],
@@ -1953,14 +1979,16 @@ return [
                     [
                         'title' => 'Website Breakdown 2026',
                         'desc' => 'Routes, partials, engines, and the static export pipeline.',
+                        'tldr' => 'Maps all active Laravel Blade routes, static Vercel/GitHub Pages compilation, security headers (CSP/HSTS), and responsive layout breakpoints.',
                         'path' => 'downloads/Emplowise-Website-Breakdown-2026.docx',
-                        'download_label' => 'Download the breakdown',
+                        'download_label' => 'Download',
                     ],
                     [
                         'title' => 'Tool Stack 2026',
                         'desc' => 'Verified versions, commands, and the upgrade ledger.',
+                        'tldr' => 'Lists PHP 8.3, Laravel 13, Vanilla JS, Web Animations API, Python Office generators, Playwright checks, and Groq optional client key setup.',
                         'path' => 'downloads/Emplowise-Tool-Stack-2026.docx',
-                        'download_label' => 'Download the tool stack',
+                        'download_label' => 'Download',
                     ],
                 ],
             ],
@@ -1996,23 +2024,17 @@ return [
         ['label' => 'Contact Us', 'route' => 'contact'],
     ],
 
-    // Reduced, focused footer taper retaining required company & resource links.
+    // Compact corporate footer keeping only the approved links.
     'footer_company' => [
-        ['label' => 'Home', 'route' => 'home'],
-        ['label' => 'Services', 'route' => 'what-we-do'],
-        ['label' => 'Pricing', 'route' => 'why-emplowise'],
-        ['label' => 'Our Story', 'route' => 'what-we-are'],
-        ['label' => 'Team', 'route' => 'team'],
-        ['label' => 'Testimonials', 'route' => 'testimonials'],
-        ['label' => 'Our Partners', 'route' => 'our-partners'],
-        ['label' => 'Partners Wanted', 'route' => 'partners-wanted'],
+        ['label' => 'Our collaborators', 'route' => 'our-partners'],
+        ['label' => 'Support us', 'route' => 'partners-wanted'],
+        ['label' => 'What is EmploStart?', 'route' => 'emplostart'],
+        ['label' => 'Join the team at Emplowise', 'route' => 'join-the-team'],
     ],
 
     'footer_resources' => [
-        ['label' => 'EmploStart', 'route' => 'emplostart'],
-        ['label' => 'Pitch Deck', 'route' => 'pitch-deck'],
+        ['label' => 'Dial the team', 'route' => 'contact'],
         ['label' => 'FAQ', 'route' => 'faq'],
-        ['label' => 'Contact Us', 'route' => 'contact'],
-        ['label' => 'Free HR Audit', 'route' => 'free-hr-audit'],
+        ['label' => 'AI Policy', 'route' => 'privacy', 'hash' => 'ai-policy'],
     ],
 ];

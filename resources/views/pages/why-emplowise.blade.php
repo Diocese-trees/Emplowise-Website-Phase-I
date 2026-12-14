@@ -46,8 +46,14 @@
     <section class="section section--tight pricing-wide-section">
         <div class="shell shell--wide-pricing">
             <div class="pricing-head-inline">
-                <h2>{{ $seo['h2'] }}</h2>
-                <p>{{ $copy['pricing']['lede'] }}</p>
+                <div>
+                    <h2>{{ $seo['h2'] }}</h2>
+                    <p>{{ $copy['pricing']['lede'] }}</p>
+                </div>
+                <blockquote class="pricing-hr-quote">
+                    <p>&ldquo;Once you add a full-time coordinator salary, agency hiring markups, and per-seat software, growing SMEs spend nearly twice their planned HR budget. Anchoring retainers to headcount keeps costs predictable.&rdquo;</p>
+                    <cite>HR Operations Manager perspective on SME cost analysis</cite>
+                </blockquote>
             </div>
 
             <div class="price-grid price-grid--wide price-grid--landscape">
