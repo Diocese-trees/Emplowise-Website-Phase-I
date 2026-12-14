@@ -4745,27 +4745,17 @@ body.page-ai { background: var(--surface-canvas); }
 .typed-highlight-wrap {
     position: relative;
     display: inline;
-    padding: 0.08em 0.25em;
-    isolation: isolate;
+    padding: 0.04em 0.16em;
+    border-radius: 6px;
+    transition: background-color 0.35s ease;
+}
+
+.typed-highlight-wrap:has(.is-highlighted) {
+    background-color: rgba(6, 95, 70, 0.08);
 }
 
 .typed-highlight-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.04em;
-    height: 0.36em;
-    z-index: -1;
-    border-radius: 3px;
-    background: rgba(6, 95, 70, 0.18);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-
-.typed-highlight-bar.is-highlighted {
-    transform: scaleX(1);
+    display: none;
 }
 
 @keyframes emplowiseCursorPulse {
@@ -6796,7 +6786,7 @@ body.page-ai { background: var(--surface-canvas); }
 .visiting-flip-inner {
     position: relative;
     width: 100%;
-    min-height: 220px;
+    min-height: 272px;
     transform-style: preserve-3d;
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -6996,6 +6986,6 @@ body.page-ai { background: var(--surface-canvas); }
         align-items: stretch;
     }
     .visiting-flip-inner {
-        min-height: 245px;
+        min-height: 286px;
     }
 }
