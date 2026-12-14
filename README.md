@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://diocese-trees.github.io/Emplowise-Website-Phase-I/">
+  <a href="https://emplowise.vercel.app/">
     <img src="https://img.shields.io/badge/Live%20Website-Open-065f46?style=flat-square" alt="Live Website">
   </a>
   <a href="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml">
@@ -40,15 +40,16 @@
 
 ## Website Features
 
-- **2026 Brand Identity & Dual Theme**: Warm Alabaster (`#FAF9F6`) light mode and Midnight Ink (`#050F26`) dark mode with instant toggle persistence, Authority Navy (`#081B3E`) headings, and high-contrast Forest Emerald (`#065F46`) calls to action.
-- **Collapsible Sidebar & Responsive Drawer**: Streamlined desktop left-rail navigation (`Home`, `Services`, `Pricing`, `Where's AI?`, `Our Story`, `Team`, `EmploStart`, `Resources`, `FAQ`, `Contact`) with `236px` expanded / `72px` collapsed modes and generous whitespace.
-- **Three Core HR Pillars**: Clear service structure covering **Payroll & HR Operations**, **Performance & People Insight**, and **Policy, Compliance & Documentation**, backed by published PKR monthly retainers.
-- **Free HR Audit Wizard (`/free-hr-audit`)**: Guided multi-step intake with inline validation, draft saving, and instant booking confirmation or reference tracking.
-- **Grounded AI Assistant (`Emplobot`)**: Built-in chat widget answering service, pricing, and EmploStart questions using verified business facts.
-- **EmploStart Career Launcher (`/emplostart`)**: Entry hub connecting early-career candidates and career pivoters to EmploStart's career-readiness platform.
-- **Dedicated Our Story (`/what-we-are`) & Animated Team (`/team`) Pages**: Focused Story beat (`Why Emplowise`, `How We Started`, `What We Do Different`) separated from interactive live animated football player cards (`#10` Abdul Hadi, `#07` Muhammad Farooq, `#08` Umama Jamal, `#01` Muhammad Ali).
-- **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based 7-slide deck alongside downloadable Word (`.docx`) and PowerPoint (`.pptx`) brand documents.
-- **Fast Navigation & Motion**: Always-on Home splash reveal before entering the landing page, top navigation progress bar, hover/focus page prefetching, and reduced-motion accessibility support.
+- **2026 Brand Identity & Tri-Theme Polarity**: Paper White (`#FAFAF8`) light mode, Obsidian Dark (`#090E0C`), and True AMOLED (`#000000`) display modes with zero-delay theme switching and high-contrast Forest Emerald (`#065F46`) / Emerald (`#34D399`) accents.
+- **Collapsible Sidebar & Responsive Drawer**: Desktop left-rail navigation (`236px` expanded / `72px` collapsed) and mobile slide drawer covering `Home`, `Services`, `Pricing`, `Custom AI ERPs`, `Our Story`, `Team`, `Partners`, `Testimonials`, `EmploStart`, `Resources`, `FAQ`, and `Contact`.
+- **Four Core HR Pillars & 14 Services (`/what-we-do`)**: Dedicated tabs across **Payroll**, **Performance Management**, **Policy & Documentation**, and **Recruitment** displaying concise service bullet cards, a `Full details` breakdown trigger, cost calculator, and published PKR retainers.
+- **Free HR Audit & Interactive Contact (`/free-hr-audit`, `/contact`)**: Guided diagnostic intake plus a simplified contact form paired with a flippable Emplowise visiting card.
+- **Grounded Assistant (`Emplobot`)**: Compact chat toggle with optional Groq API key layer and deterministic local SLM-style fallback (`bot-dataset.js`) delivering concise answers with inline links.
+- **EmploStart Career Launcher (`/emplostart`)**: Dedicated bridge to the live standalone `EmploStart` platform (`https://emplostart.vercel.app`) for early-career candidates and pivoters.
+- **Dedicated Our Story (`/what-we-are`) & Squad Slider Team (`/team`) Pages**: Separated Story beat (`Why Emplowise`, `How We Started`, `What We Do Different`) and a top squad slider above a spacious rotating portrait/jersey FIFA card (`#10` Abdul Hadi, `#11` Muhammad Farooq, `#03` Umama Jamal, `#09` Muhammad Ali) with bottom bio and links panel.
+- **Partner Walls & Testimonials (`/our-partners`, `/partners-wanted`, `/testimonials`)**: Landscape partner showcase cards (`Advegen`, `Arch`, `Ark Media`, `Softiqo`) and client testimonial reserve slots.
+- **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based presentation deck alongside downloadable Word (`.docx`), PowerPoint (`.pptx`), and PDF deliverables.
+- **Fast Navigation & Viewport-Locked FAQ (`/faq`)**: Home splash reveal, top route loader, hover prefetching, reduced-motion support, and a viewport-locked FAQ search bar.
 
 ---
 
@@ -57,53 +58,52 @@
 ```mermaid
 flowchart TD
     Home["/ (Home)"] --> Core["Core Buyer Journey"]
-    Home --> Company["Company & Trust"]
+    Home --> Company["Company, Team & Partners"]
     Home --> Resources["Tools, Docs & Legal"]
 
-    Core --> WhatWeDo["/what-we-do — Services & 3 Pillars"]
-    Core --> WhyUs["/why-emplowise — Pricing & Comparison"]
-    Core --> Audit["/free-hr-audit — Free HR Audit Wizard"]
+    Core --> WhatWeDo["/what-we-do : 4 Pillars & 14 Services"]
+    Core --> WhyUs["/why-emplowise : Pricing & Comparison"]
+    Core --> Audit["/free-hr-audit : Free HR Audit"]
 
-    Company --> Story["/what-we-are — Our Story"]
-    Company --> Team["/team — Team Player Cards"]
-    Company --> Profile["/company-profile — Company Profile"]
-    Company --> Portfolio["/portfolio — Portfolio"]
-    Company --> AI["/what-we-are-building — Where's AI"]
-    Company --> Pitch["/pitch-deck — 7-Slide Pitch Deck"]
+    Company --> Story["/what-we-are : Our Story"]
+    Company --> Team["/team : Squad Slider & Bio Cards"]
+    Company --> Testimonials["/testimonials : Client Outcomes"]
+    Company --> Partners["/our-partners & /partners-wanted"]
+    Company --> AI["/what-we-are-building : Custom AI ERPs"]
+    Company --> Pitch["/pitch-deck : Pitch Deck"]
 
-    Resources --> EmploStart["/emplostart — EmploStart Launcher"]
-    Resources --> Docs["/docs — Documentation & Downloads"]
-    Resources --> FAQ["/faq — Frequently Asked Questions"]
-    Resources --> Contact["/contact — Contact Us"]
+    Resources --> EmploStart["/emplostart : EmploStart Bridge"]
+    Resources --> Docs["/docs : Documentation & Downloads"]
+    Resources --> FAQ["/faq : Locked-Search FAQ"]
+    Resources --> Contact["/contact : Contact & Visiting Card"]
     Resources --> Legal["/terms & /privacy"]
 ```
 
 | Section | Live Routes | Legacy Redirects (`301`) |
 | :--- | :--- | :--- |
-| **Core Buyer Pages** | `/`, `/what-we-do`, `/why-emplowise`, `/free-hr-audit` | `/pricing` → `/why-emplowise` |
-| **Company & Proof** | `/what-we-are`, `/team`, `/what-we-are-building`, `/pitch-deck` | `/company-profile` → `/what-we-are`, `/portfolio` → `/what-we-do`, `/ai-automation` → `/what-we-are-building` |
-| **Toolkit & Support** | `/emplostart`, `/docs`, `/faq`, `/contact`, `/terms`, `/privacy` | `/career-hub` → `/emplostart`, `/student-hub` → `/emplostart` |
+| **Core Buyer Pages** | `/`, `/what-we-do`, `/why-emplowise`, `/free-hr-audit` | `/pricing` -> `/why-emplowise` |
+| **Company & Proof** | `/what-we-are`, `/team`, `/testimonials`, `/our-partners`, `/partners-wanted`, `/what-we-are-building`, `/pitch-deck` | `/company-profile` -> `/what-we-are`, `/portfolio` -> `/what-we-do`, `/ai-automation` -> `/what-we-are-building` |
+| **Toolkit & Support** | `/emplostart`, `/docs`, `/faq`, `/contact`, `/terms`, `/privacy` | `/career-hub` -> `/emplostart`, `/student-hub` -> `/emplostart` |
 
 ---
 
 ## Tool Stack
 
 - **Backend & Rendering**: PHP 8.3, Laravel 13, Blade Templates, SQLite
-- **Frontend & Motion**: Custom CSS Design Tokens (`Outfit` + `Plus Jakarta Sans`), Vanilla JavaScript, Vite 6, GSAP 3 (`ScrollTrigger`)
-- **AI & Forms**: Alibaba Cloud Model Studio (`qwen-max` / `kimi`) with deterministic local fallback; Web3Forms for static audit submissions
-- **Brand & Quality Tooling**: Python (`python-docx`, `python-pptx`, `Pillow`) for Office deliverables; PHPUnit, GitHub Actions, and SonarQube-ready configuration
-- **Hosting Targets**: GitHub Pages (current demo) and Vercel (configured for production custom domain)
+- **Frontend & Motion**: Custom CSS Design Tokens (`Outfit` + `Plus Jakarta Sans`), Vanilla JavaScript, Native Web Animations API & IntersectionObserver
+- **AI & Forms**: Groq API translation/query layer with deterministic local SLM-style fallback (`Emplobot`), plus Web3Forms for static audit & contact delivery
+- **Brand & Quality Tooling**: Python (`python-docx`, `python-pptx`, `Pillow`) + Chromium headless PDF compilation, PHPUnit, Playwright checks, GitHub Actions, and SonarQube configuration
+- **Hosting Targets**: Vercel Production (`https://emplowise.vercel.app`, dual-linked to `https://emplostart.vercel.app`) alongside GitHub Pages static fallback
 
 ---
 
 ## What Is Planned Ahead (Future Roadmap)
 
-- **Vercel Production Launch & Custom Domain**: Cut over from the GitHub Pages preview to Vercel with a custom domain, edge caching, and live Web3Forms audit delivery.
-- **UX & Navigation Consolidation**: Streamline the sidebar from 12+ links down to 5 core destinations, reduce audit form friction, and trim overlapping brochure sections.
-- **EmploStart Standalone Integration**: Deep-link the 6 live career utility modules from the standalone `EmploStart` product repository.
+- **Custom Domain Cutover on Vercel**: Point the custom domain to Vercel production with edge caching and live `WEB3FORMS_ACCESS_KEY` / `GROQ_API_KEY` secrets.
+- **Sequential Final Documentation Sync**: Execute a 4-batch sequential update across all `docs/*.md`, `public/downloads/*.docx/.pptx`, and `deliverables/emplowise-manual/` PDFs so every artifact matches production UI.
+- **Official Portraits, Renders & Partner Details**: Swap portrait placeholders, custom software reserve frames (`Attendance Bot`, `Check-in Bot`, `Performance Dashboard`, `Sales Tracker`, `Interview Tracker`), and partner details as high-resolution assets arrive.
 - **Client Portal & Reporting (Phase II)**: Authenticated client workspaces for monthly HR reporting packs, payroll calendars, and audit tracking.
 - **SonarQube Cloud Quality Gate**: Connect automated PR scanning via `sonar-project.properties` for continuous code, duplication, and security monitoring.
-- **Official Team Photography & Vector Signage**: Replace placeholder initials with official leadership portraits and roll out the 2026 `.svg` logo masters across print collateral.
 
 ---
 
@@ -130,11 +130,11 @@ flowchart TD
 
 | Layer | Technology / Mechanism | Role on the Site |
 | :--- | :--- | :--- |
-| **Application Core** | Laravel 13 (PHP 8.3) | Routes all 15 pages, validates inputs, manages security headers, and generates static exports |
-| **Templates & Copy** | Blade + `config/emplowise.php` | Single source of truth for SEO metadata, pricing, services, and shared UI layouts |
-| **Styling System** | Custom CSS Tokens (`public/css/site.css`) | Enforces the 12 Brand Kit 2026 swatches, dark mode, and collapsible sidebar without frameworks |
-| **Interactivity & Motion** | Vanilla JS + Vite / GSAP 3 | Drives the sidebar toggle, theme switch, audit wizard, chat widget, splash screen, and loader |
-| **Static Delivery** | `emplowise:export-static` + `vercel.json` | Compiles pages to static HTML with subpath/domain URLs, caching rules, and security headers |
+| **Application Core** | Laravel 13 (PHP 8.3) | Routes all active pages, validates inputs, manages security headers, and builds static exports |
+| **Templates & Copy** | Blade + `config/emplowise.php` | Single source of truth for SEO metadata, pricing, services, team, partners, and layouts |
+| **Styling System** | Custom CSS Tokens (`public/css/site.css`) | Enforces the 12 Brand Kit 2026 tokens across Light, Obsidian Dark, and AMOLED themes |
+| **Interactivity & Motion** | Vanilla JS + Native Web Animations | Drives collapsible sidebar, instant theme switch, FAQ viewport lock, team slider, and Emplobot |
+| **Static Delivery** | `emplowise:export-static` + `vercel.json` | Compiles static HTML pages with caching rules, clean URLs, and CSP security headers |
 | **Security Posture** | Enforced CSP, HSTS, UUID validation | Blocks unauthorized scripts/frames, sanitizes violation reports, and protects form endpoints |
 | **Database (Server Mode)** | SQLite (`audit_requests`, `chat_messages`) | Stores audit submissions and chat transcripts when hosted on a live PHP server |
 
@@ -142,11 +142,11 @@ flowchart TD
 
 ## Known Limitations
 
-- **Static Host Constraints (GitHub Pages)**: GitHub Pages serves static HTML only, so server-side SQLite persistence, live Model Studio AI calls, and HTTP response headers (`HSTS`, server `CSP`) are unavailable there; the static build falls back to a `<meta>` CSP, browser-side chat rules, and Web3Forms (or `mailto:` when unconfigured).
-- **Web3Forms Key Required for Live Static Forms**: Online booking on static exports (GitHub Pages / Vercel) requires `WEB3FORMS_ACCESS_KEY` to be configured in repository secrets.
-- **Unresolved Commercial & Team Assets**: Official leadership portrait photography, signed client references, and final recruitment/legal fee schedules remain pending confirmation after Free HR Audits.
-- **Standalone EmploStart Runtime**: The 6 interactive career modules live in the separate `EmploStart` repository; `/emplostart` on this site functions as the launcher and method overview.
-- **Monolithic Content Config**: Site copy currently resides in a single large configuration file (`config/emplowise.php`), planned for modular splitting in Phase II.
+- **Static Host Constraints (Vercel Static / GitHub Pages)**: Static builds serve compiled HTML, so server-side SQLite persistence relies on browser storage, static fallback rules, and Web3Forms (or `mailto:` when unconfigured).
+- **API Keys Required for Live Cloud Features**: Static form delivery requires `WEB3FORMS_ACCESS_KEY`, and live LLM responses on Emplobot require `GROQ_API_KEY`; without keys, local deterministic fallback runs cleanly.
+- **Unresolved Visual & Partner Assets**: Official leadership portrait photography, custom software UI renders, partner writeups, and signed client testimonials sit in labeled slot containers awaiting final supply.
+- **Standalone EmploStart Runtime**: The full browser-local career app lives in the separate `EmploStart` repository (`https://emplostart.vercel.app`), linked from `/emplostart`.
+- **Monolithic Content Config**: Site copy currently resides in `config/emplowise.php`, planned for modular splitting in Phase II.
 
 ---
 

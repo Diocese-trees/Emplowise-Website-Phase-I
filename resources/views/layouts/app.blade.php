@@ -194,6 +194,7 @@
         request()->routeIs('contact') => 'page-contact',
         request()->routeIs('what-we-are') => 'page-team',
         request()->routeIs('what-we-are-building') => 'page-ai',
+        request()->routeIs('faq') => 'page-faq',
         request()->routeIs('pitch-deck') => 'page-showcase page-deck',
         request()->routeIs('docs') => 'page-showcase',
         default => '',

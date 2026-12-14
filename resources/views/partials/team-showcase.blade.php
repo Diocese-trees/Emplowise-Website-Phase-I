@@ -19,59 +19,113 @@
     };
 @endphp
 
-{{-- 1. Rotating 3D FIFA Cards (Front: Portrait Image Frame + Full Name + Number | Back: Jersey + Number) --}}
-<div class="team-fifa-roster team-fifa-roster--clean">
-    @foreach ($profiles as $profile)
-        @php
-            $isCaptain = ! empty($profile['lead']);
-            $initials = $initialsFor($profile['name']);
-        @endphp
-        <article class="fifa-flip-wrap" id="fifa-panel-{{ $profile['id'] }}" data-fifa-panel="{{ $profile['id'] }}">
-            <div class="fifa-flip-card {{ $isCaptain ? 'fifa-flip-card--captain' : '' }}"
-                 tabindex="0"
-                 role="button"
-                 aria-pressed="false"
-                 aria-label="{{ $profile['name'] }} card. Press to flip to football jersey."
-                 data-fifa-flip="{{ $profile['id'] }}">
-                {{-- FRONT FACE: Photo Container + Full Name + Squad Number --}}
-                <div class="fifa-face fifa-face--front">
-                    <div class="fifa-front-top">
-                        <span class="fifa-front-num">{{ $profile['num'] }}</span>
-                        <span class="fifa-front-role">{{ $profile['role'] }}</span>
+{{-- 1. Top Slider Controls Above Active Rotating FIFA Card & Bottom Detail Space --}}
+<div class="team-slider-shell" id="team-slider-shell">
+    <div class="team-slider-bar" role="region" aria-label="Squad selector">
+        <button type="button" class="team-slider-arrow" data-team-prev aria-label="Previous team member">&larr;</button>
+
+        <div class="team-slider-pills">
+            @foreach ($profiles as $idx => $profile)
+                <button type="button"
+                        class="team-slider-pill {{ $idx === 0 ? 'is-active-player' : '' }}"
+                        data-player-select="{{ $profile['id'] }}"
+                        aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}">
+                    <span class="team-slider-num">#{{ $profile['num'] }}</span>
+                    <span>{{ $profile['name'] }}</span>
+                </button>
+            @endforeach
+        </div>
+
+        <button type="button" class="team-slider-arrow" data-team-next aria-label="Next team member">&rarr;</button>
+    </div>
+
+    <div class="team-slider-stage">
+        @foreach ($profiles as $idx => $profile)
+            @php
+                $isCaptain = ! empty($profile['lead']);
+                $initials = $initialsFor($profile['name']);
+            @endphp
+            <article class="fifa-flip-wrap team-slide {{ $idx === 0 ? 'is-active-slide is-focused-panel' : '' }}"
+                     id="fifa-panel-{{ $profile['id'] }}"
+                     data-fifa-panel="{{ $profile['id'] }}"
+                     @if ($idx !== 0) hidden @endif>
+                <div class="fifa-flip-card fifa-flip-card--showcase {{ $isCaptain ? 'fifa-flip-card--captain' : '' }}"
+                     tabindex="0"
+                     role="button"
+                     aria-pressed="false"
+                     aria-label="{{ $profile['name'] }} card. Press to flip to football jersey."
+                     data-fifa-flip="{{ $profile['id'] }}">
+                    {{-- FRONT FACE: Spacious Portrait Image Container + Full Name + Squad Number --}}
+                    <div class="fifa-face fifa-face--front">
+                        <div class="fifa-front-top">
+                            <span class="fifa-front-num">{{ $profile['num'] }}</span>
+                            <span class="fifa-front-role">{{ $profile['role'] }}</span>
+                        </div>
+
+                        <div class="fifa-photo-slot fifa-photo-slot--tall" aria-label="{{ $profile['name'] }} photo area">
+                            <span class="fifa-photo-monogram">{{ $initials }}</span>
+                            <span class="fifa-photo-hint">Portrait Image Slot (4:5)</span>
+                        </div>
+
+                        <div class="fifa-front-foot">
+                            <h3 class="fifa-front-name">{{ $profile['name'] }}</h3>
+                            <p class="fifa-front-focus">{{ $profile['focus'] }}</p>
+                            <span class="fifa-flip-cue">Click to flip for #{{ $profile['num'] }} Jersey &rarr;</span>
+                        </div>
                     </div>
 
-                    <div class="fifa-photo-slot" aria-label="{{ $profile['name'] }} photo area">
-                        <span class="fifa-photo-monogram">{{ $initials }}</span>
-                        <span class="fifa-photo-hint">Portrait Image Slot</span>
-                    </div>
+                    {{-- BACK FACE: Football Jersey + Number + Role --}}
+                    <div class="fifa-face fifa-face--back">
+                        <div class="fifa-back-top">
+                            <span class="fifa-back-num">#{{ $profile['num'] }}</span>
+                            <span class="fifa-back-role">{{ $profile['role'] }}</span>
+                        </div>
 
-                    <div class="fifa-front-foot">
-                        <h3 class="fifa-front-name">{{ $profile['name'] }}</h3>
-                        <p class="fifa-front-focus">{{ $profile['focus'] }}</p>
-                        <span class="fifa-flip-cue">Flip for #{{ $profile['num'] }} Jersey &rarr;</span>
+                        <div class="fifa-back-jersey">
+                            @include('partials.team-portrait', ['profile' => $profile, 'size' => 'fifa'])
+                        </div>
+
+                        <div class="fifa-back-foot">
+                            <h3 class="fifa-back-name">{{ $profile['name'] }}</h3>
+                            <p class="fifa-back-role-line">{{ $profile['focus'] }}</p>
+                            <span class="fifa-flip-cue">&larr; Flip to Portrait Front</span>
+                        </div>
                     </div>
                 </div>
 
-                {{-- BACK FACE: Football Jersey + Number + Role --}}
-                <div class="fifa-face fifa-face--back">
-                    <div class="fifa-back-top">
-                        <span class="fifa-back-num">#{{ $profile['num'] }}</span>
-                        <span class="fifa-back-role">{{ $profile['role'] }}</span>
+                {{-- Bottom Detail Space: Bio & Official Links --}}
+                <div class="team-bottom-detail" data-team-detail="{{ $profile['id'] }}">
+                    <div class="team-detail-header">
+                        <span class="team-detail-badge">Squad #{{ $profile['num'] }} · {{ $profile['role'] }}</span>
+                        <h4>{{ $profile['name'] }}</h4>
+                        <p class="team-detail-focus">{{ $profile['focus'] }}</p>
                     </div>
 
-                    <div class="fifa-back-jersey">
-                        @include('partials.team-portrait', ['profile' => $profile, 'size' => 'fifa'])
-                    </div>
+                    <p class="team-detail-bio">{{ $profile['bio'] }}</p>
 
-                    <div class="fifa-back-foot">
-                        <h3 class="fifa-back-name">{{ $profile['name'] }}</h3>
-                        <p class="fifa-back-bio">{{ $profile['bio'] }}</p>
-                        <span class="fifa-flip-cue">&larr; Flip to Front</span>
+                    <div class="team-detail-links" aria-label="{{ $profile['name'] }} links">
+                        @if (! empty($profile['email']))
+                            <a href="mailto:{{ $profile['email'] }}" class="btn btn--teal btn--sm">Email {{ $profile['name'] }}</a>
+                        @else
+                            <a href="{{ route('contact') }}" class="btn btn--teal btn--sm">Contact Desk</a>
+                        @endif
+
+                        @if (! empty($profile['linkedin']))
+                            <a href="{{ $profile['linkedin'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">LinkedIn</a>
+                        @else
+                            <span class="team-link-slot">[LinkedIn URL Slot]</span>
+                        @endif
+
+                        @if (! empty($profile['portfolio']))
+                            <a href="{{ $profile['portfolio'] }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Profile</a>
+                        @else
+                            <span class="team-link-slot">[Profile URL Slot]</span>
+                        @endif
                     </div>
                 </div>
-            </div>
-        </article>
-    @endforeach
+            </article>
+        @endforeach
+    </div>
 </div>
 
 {{-- 2. Reduced-Geometry Reporting Hierarchy Map Placed Below the Cards --}}

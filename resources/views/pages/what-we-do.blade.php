@@ -86,46 +86,45 @@
             </div>
 
             @foreach ($pillars as $index => $pillar)
+                @php
+                    $pillarNotes = collect($servicesByPillar[$pillar['name']] ?? [])->pluck('note', 'name');
+                @endphp
                 <div role="tabpanel"
                      id="{{ $pillar['slug'] }}"
                      aria-labelledby="tab-{{ $pillar['slug'] }}"
                      class="service-tabpanel {{ $index === 0 ? 'is-active' : '' }}"
                      @if ($index !== 0) hidden @endif>
-                    <article class="pillar-deep pillar-deep--tab">
-                        <div>
-                            <span class="pillar-deep-idx">{{ $copy['pillar_label'] }} {{ $pillar['number'] }}</span>
-                            <h3>{{ $pillar['name'] }}</h3>
-                            <p class="s37">{{ $pillar['summary'] }}</p>
-                            <h4 class="s39">{{ $copy['checks'] }}</h4>
-                            <div class="auto-list">
-                                @foreach ($pillar['automation'] as $item)
-                                    <div class="auto-item"><span>{{ $item }}</span></div>
-                                @endforeach
+                    <article class="service-concise-shell">
+                        <div class="service-concise-head">
+                            <div>
+                                <span class="pillar-deep-idx">{{ $copy['pillar_label'] }} {{ $pillar['number'] }} · {{ $pillar['name'] }}</span>
+                                <h3>{{ $pillar['name'] }}</h3>
+                                <p class="s37">{{ $pillar['summary'] }}</p>
                             </div>
-                            <a href="#cost-calculation" class="btn btn--teal btn--sm s1">{{ $copy['pillar_link'] }}</a>
+                            <a href="#cost-calculation" class="btn btn--teal btn--sm">{{ $copy['pillar_link'] }}</a>
                         </div>
 
-                        <div class="service-tab-table">
-                            <div class="table-wrap" role="region" tabindex="0" aria-label="{{ $pillar['name'] }}">
-                                <table class="data">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">{{ $copy['tabs']['cols'][0] }}</th>
-                                            <th scope="col">{{ $copy['tabs']['cols'][1] }}</th>
-                                            <th scope="col">{{ $copy['tabs']['cols'][2] }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($pillar['table'] as $row)
-                                            <tr>
-                                                <td><strong>{{ $row['service'] }}</strong></td>
-                                                <td>{{ $row['practice'] }}</td>
-                                                <td>{{ $row['deliverable'] }}</td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
+                        <div class="service-bullet-grid">
+                            @foreach ($pillar['table'] as $row)
+                                @php
+                                    $serviceSlug = \Illuminate\Support\Str::slug($row['service']);
+                                    $bulletNote = $pillarNotes->get($row['service']) ?? $row['practice'];
+                                @endphp
+                                <div class="service-bullet-card">
+                                    <div class="service-bullet-meta">
+                                        <span class="service-bullet-pillar">{{ $pillar['name'] }}</span>
+                                        <h4>{{ $row['service'] }}</h4>
+                                        <ul class="service-bullet-points">
+                                            <li>{{ $bulletNote }}</li>
+                                        </ul>
+                                    </div>
+                                    <button type="button"
+                                            class="btn btn--ghost btn--sm service-detail-trigger"
+                                            data-service-detail="detail-{{ $serviceSlug }}">
+                                        Full details
+                                    </button>
+                                </div>
+                            @endforeach
                         </div>
                     </article>
                 </div>
@@ -136,28 +135,79 @@
                  aria-labelledby="tab-all"
                  class="service-tabpanel"
                  hidden>
-                <div class="table-wrap" role="region" tabindex="0" aria-label="{{ $seo['h2'] }}">
-                    <table class="data">
-                        <thead>
-                            <tr>
-                                <th scope="col">{{ $copy['catalogue']['table'][0] }}</th>
-                                <th scope="col">{{ $copy['catalogue']['table'][1] }}</th>
-                                <th scope="col">{{ $copy['catalogue']['table'][2] }}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($servicesByPillar as $family => $items)
-                                @foreach ($items as $service)
-                                    <tr>
-                                        <td>{{ $family }}</td>
-                                        <td><strong>{{ $service['name'] }}</strong></td>
-                                        <td>{{ $service['note'] }}</td>
-                                    </tr>
-                                @endforeach
-                            @endforeach
-                        </tbody>
-                    </table>
+                <div class="service-bullet-grid service-bullet-grid--all">
+                    @foreach ($servicesByPillar as $family => $items)
+                        @foreach ($items as $service)
+                            @php
+                                $serviceSlug = \Illuminate\Support\Str::slug($service['name']);
+                            @endphp
+                            <div class="service-bullet-card">
+                                <div class="service-bullet-meta">
+                                    <span class="service-bullet-pillar">{{ $family }}</span>
+                                    <h4>{{ $service['name'] }}</h4>
+                                    <ul class="service-bullet-points">
+                                        <li>{{ $service['note'] }}</li>
+                                    </ul>
+                                </div>
+                                <button type="button"
+                                        class="btn btn--ghost btn--sm service-detail-trigger"
+                                        data-service-detail="detail-{{ $serviceSlug }}">
+                                    Full details
+                                </button>
+                            </div>
+                        @endforeach
+                    @endforeach
                 </div>
+            </div>
+
+            <div class="service-breakdown-wrap" id="detailed-breakdown">
+                <div class="service-breakdown-head">
+                    <span class="kicker">Detailed Breakdown</span>
+                    <h3>Full operational scope by pillar</h3>
+                    <p class="lede">Select any service above or open a row below to inspect exact execution and formal deliverables.</p>
+                </div>
+
+                @foreach ($pillars as $pillar)
+                    <div class="service-breakdown-group">
+                        <h4 class="service-breakdown-pillar-title">{{ $copy['pillar_label'] }} {{ $pillar['number'] }} · {{ $pillar['name'] }}</h4>
+                        <div class="service-breakdown-list">
+                            @foreach ($pillar['table'] as $row)
+                                @php
+                                    $serviceSlug = \Illuminate\Support\Str::slug($row['service']);
+                                @endphp
+                                <details class="service-detail-item" id="detail-{{ $serviceSlug }}" data-detail-pillar="{{ $pillar['slug'] }}">
+                                    <summary class="service-detail-summary">
+                                        <span class="service-detail-summary-main">
+                                            <span class="service-bullet-pillar">{{ $pillar['name'] }}</span>
+                                            <strong>{{ $row['service'] }}</strong>
+                                        </span>
+                                        <span class="service-detail-deliverable-tag">{{ $row['deliverable'] }}</span>
+                                    </summary>
+                                    <div class="service-detail-body">
+                                        <dl class="service-detail-dl">
+                                            <div>
+                                                <dt>{{ $copy['tabs']['cols'][1] }}</dt>
+                                                <dd>{{ $row['practice'] }}</dd>
+                                            </div>
+                                            <div>
+                                                <dt>{{ $copy['tabs']['cols'][2] }}</dt>
+                                                <dd>{{ $row['deliverable'] }}</dd>
+                                            </div>
+                                            <div>
+                                                <dt>Operating cadence</dt>
+                                                <dd>{{ $pillar['status'] }}</dd>
+                                            </div>
+                                        </dl>
+                                        <div class="service-detail-actions">
+                                            <a href="#cost-calculation" class="btn btn--teal btn--sm">{{ $copy['pillar_link'] }}</a>
+                                            <a href="#services-tabs" class="btn btn--ghost btn--sm">Back to pillars</a>
+                                        </div>
+                                    </div>
+                                </details>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
             </div>
 
             <p class="service-table-note">{{ $copy['catalogue']['note'] }}</p>
