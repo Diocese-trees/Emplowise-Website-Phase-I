@@ -351,7 +351,7 @@
     position: relative;
     background: var(--grad-navy);
     color: var(--text-on-dark-soft);
-    padding: clamp(1.35rem, 2.5vw, 1.85rem) 0 clamp(0.85rem, 1.5vw, 1.1rem);
+    padding: 0.95rem 0 0.75rem;
     overflow: hidden;
     isolation: isolate;
 }
@@ -381,6 +381,46 @@
     gap: var(--s-4);
     padding-bottom: var(--s-4);
     border-bottom: 1px solid var(--hairline-dark);
+}
+
+.footer-top--compact {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 0.75rem;
+}
+
+.footer-links--inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.15rem;
+}
+
+.footer-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.footer-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(167, 243, 208, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    color: #edf5f1;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.footer-icon-btn:hover {
+    background: #065f46;
+    border-color: #34d399;
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
 .footer-brand img { height: 26px; width: auto; }
@@ -538,7 +578,12 @@ a.footer-meta { display: inline-flex; align-items: center; }
     transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease-spring), background-color var(--dur-fast) var(--ease);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
+    .footer-top--compact {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+}
     .to-top { display: none !important; }
 }
 
@@ -1304,7 +1349,7 @@ h1, h2, h3 { text-wrap: balance; }
 ------------------------------------------------------------------- */
 
 @media (min-width: 1200px) {
-    :root { --rail-w: 236px; }
+    :root { --rail-w: 252px; }
 
     html.is-sidebar-collapsed { --rail-w: 72px; }
 
@@ -1412,8 +1457,9 @@ h1, h2, h3 { text-wrap: balance; }
     }
 
     .nav-link {
-        padding: clamp(0.28rem, 0.55vh, 0.44rem) 0.68rem;
-        font-size: 0.82rem;
+        gap: 0.75rem;
+        padding: clamp(0.4rem, 0.75vh, 0.54rem) 0.85rem;
+        font-size: 0.86rem;
         border-radius: var(--radius-xs);
     }
 
