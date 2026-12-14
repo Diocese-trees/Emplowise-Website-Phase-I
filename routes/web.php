@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Api\AiRouterController;
 use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\CspReportController;
 use App\Http\Controllers\Api\VaultSyncController;
@@ -79,4 +80,8 @@ Route::prefix('api')->name('api.')->group(function (): void {
     Route::put('/vault/{clientId}', [VaultSyncController::class, 'upsert'])
         ->middleware('throttle:30,1')
         ->name('vault.upsert');
+
+    Route::post('/ai-route', [AiRouterController::class, 'route'])
+        ->middleware('throttle:20,1')
+        ->name('ai.route');
 });
