@@ -1,0 +1,12 @@
+title = "Emplowise Secret Guardrails"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow sanitized example placeholders and test fixtures"
+paths = [
+  '''^\.env\.example$''',
+  '''^docs/.*\.md$''',
+  '''^README\.md$''',
+]

@@ -1,8 +1,12 @@
 *.log
 .DS_Store
 .env
+.env.local
 .env.backup
 .env.production
+*.pem
+*.p12
+/backups/
 .phpactor.json
 .phpunit.result.cache
 /.codex
