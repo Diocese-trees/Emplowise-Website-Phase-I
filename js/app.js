@@ -69,10 +69,10 @@
     // link is rendered with href="#" and this handler explains why it does not
     // navigate instead of sending anyone to a dead profile.
     document.addEventListener('click', function (event) {
-        const link = event.target.closest('[data-social-pending]');
+        const link = event.target.closest('[data-social-pending], [data-social-slot]');
         if (!link) return;
         event.preventDefault();
-        toast(link.getAttribute('data-social-pending'));
+        toast(link.getAttribute('data-social-slot') || link.getAttribute('data-social-pending'));
     });
 
     window.Emplowise = window.Emplowise || {};
