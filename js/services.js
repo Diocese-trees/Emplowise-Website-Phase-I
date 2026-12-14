@@ -69,6 +69,27 @@
             }
         });
     });
+
+    const detailTriggers = Array.from(document.querySelectorAll('[data-service-detail]'));
+    if (detailTriggers.length) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        detailTriggers.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const detailId = btn.getAttribute('data-service-detail');
+                if (!detailId) return;
+                const detailEl = document.getElementById(detailId);
+                if (!detailEl) return;
+                document.querySelectorAll('.service-detail-item.is-highlighted').forEach((el) => {
+                    el.classList.remove('is-highlighted');
+                });
+                detailEl.open = true;
+                detailEl.classList.add('is-highlighted');
+                detailEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+                const summary = detailEl.querySelector('summary');
+                if (summary) summary.focus({ preventScroll: true });
+            });
+        });
+    }
 })();
 
 (() => {

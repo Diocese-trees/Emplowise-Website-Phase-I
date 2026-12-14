@@ -573,9 +573,10 @@ html[data-theme="dark"] .aside-list { color: var(--d-ink-soft); }
 
 /* FAQ: the sticky toolbar is a white slab on light; the questions themselves
    are navy text that disappears on a dark card. */
-html[data-theme="dark"] .faq-toolbar {
-    background: rgba(10, 10, 11, 0.94);
-    border-color: var(--d-line);
+html[data-theme="dark"] .faq-toolbar,
+html[data-theme="dark"] .faq-search-pinned {
+    background: rgba(11, 19, 16, 0.96);
+    border-color: var(--d-line-strong);
 }
 
 html[data-theme="dark"] .acc-trigger { color: var(--d-ink); }
@@ -1179,6 +1180,24 @@ html[data-theme="dark"][data-amoled="1"] .contact-form-card {
     background: #040907;
 }
 
+html[data-theme="dark"] .service-concise-head,
+html[data-theme="dark"] .service-bullet-card,
+html[data-theme="dark"] .service-detail-item {
+    background: var(--d-surface-1);
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"] .service-bullet-meta h4,
+html[data-theme="dark"] .service-detail-summary-main strong,
+html[data-theme="dark"] .service-detail-dl dd {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .service-bullet-points,
+html[data-theme="dark"] .service-detail-deliverable-tag {
+    color: var(--d-ink-soft);
+}
+
 html[data-theme="dark"] .service-stack-grid > :nth-child(even),
 html[data-theme="dark"] .case-study-grid > :nth-child(even),
 html[data-theme="dark"] .method-grid > :nth-child(even),
@@ -1187,6 +1206,8 @@ html[data-theme="dark"] .etymology-grid > :nth-child(even),
 html[data-theme="dark"] .grid-2 > .card:nth-child(even),
 html[data-theme="dark"] .grid-3 > .card:nth-child(even),
 html[data-theme="dark"] .contact-grid > .contact-card:nth-child(even),
+html[data-theme="dark"] .service-bullet-grid > :nth-child(even),
+html[data-theme="dark"] .service-detail-item:nth-child(even),
 html[data-theme="dark"] .auto-list > .auto-item:nth-child(even),
 html[data-theme="dark"] .calc-grid > .calc-output,
 html[data-theme="dark"] .price-card--custom {
@@ -1194,6 +1215,14 @@ html[data-theme="dark"] .price-card--custom {
     border-color: var(--d-line-strong);
 }
 
+html[data-theme="dark"][data-amoled="1"] .service-concise-head,
+html[data-theme="dark"][data-amoled="1"] .service-bullet-card,
+html[data-theme="dark"][data-amoled="1"] .service-detail-item {
+    background: #040907;
+}
+
+html[data-theme="dark"][data-amoled="1"] .service-bullet-grid > :nth-child(even),
+html[data-theme="dark"][data-amoled="1"] .service-detail-item:nth-child(even),
 html[data-theme="dark"][data-amoled="1"] .service-stack-grid > :nth-child(even),
 html[data-theme="dark"][data-amoled="1"] .case-study-grid > :nth-child(even),
 html[data-theme="dark"][data-amoled="1"] .method-grid > :nth-child(even),
@@ -1274,11 +1303,48 @@ html[data-theme="dark"] .home-open-logo-pin .hero-brand-logo--dark {
     display: block;
 }
 
+html[data-theme="dark"] .service-bullet-pillar,
+html[data-theme="dark"] .service-breakdown-pillar-title,
+html[data-theme="dark"] .service-detail-dl dt,
 html[data-theme="dark"] .home-why-eyebrow,
 html[data-theme="dark"] .home-why-pillars-brief strong,
 html[data-theme="dark"] .home-build-student-tag,
 html[data-theme="dark"] .testimonial-slot-code {
     color: var(--d-accent);
+}
+
+html[data-theme="dark"] .team-slider-arrow,
+html[data-theme="dark"] .team-slider-pill,
+html[data-theme="dark"] .team-bottom-detail {
+    background: var(--d-surface-1);
+    border-color: var(--d-line-strong);
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .team-slider-pill.is-active-player {
+    background: #065f46;
+    border-color: #34d399;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .team-detail-header h4,
+html[data-theme="dark"] .team-detail-bio {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .team-detail-focus,
+html[data-theme="dark"] .team-link-slot {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .team-detail-badge {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"][data-amoled="1"] .team-slider-arrow,
+html[data-theme="dark"][data-amoled="1"] .team-slider-pill:not(.is-active-player),
+html[data-theme="dark"][data-amoled="1"] .team-bottom-detail {
+    background: #040907;
 }
 
 html[data-theme="dark"][data-amoled="1"] .home-roadmap-body,
