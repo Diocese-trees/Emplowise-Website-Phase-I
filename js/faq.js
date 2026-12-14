@@ -42,6 +42,23 @@
     const faqSearchBox = document.getElementById('faq-search-box');
     const faqClear = document.getElementById('faq-clear');
     const faqToggleAll = document.getElementById('faq-toggle-all');
+    const faqJumpBtn = document.getElementById('faq-jump-search');
+    const faqPinned = document.getElementById('faq-search-pinned');
+
+    if (faqJumpBtn && faqPinned && faqSearch) {
+        const updateJump = function () {
+            const rect = faqPinned.getBoundingClientRect();
+            const show = rect.top < 0 && window.scrollY > 360;
+            faqJumpBtn.hidden = !show;
+        };
+        window.addEventListener('scroll', updateJump, { passive: true });
+        faqJumpBtn.addEventListener('click', function () {
+            faqPinned.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.setTimeout(function () {
+                faqSearch.focus();
+            }, 260);
+        });
+    }
 
     if (faqToggleAll && faqList) {
         let allExpanded = false;
