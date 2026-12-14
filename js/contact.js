@@ -1,4 +1,4 @@
-/* Emplowise Contact: simplified dropdown query form, visiting-card email copy & URL prefill. */
+/* Emplowise Contact: simplified dropdown query form, flippable visiting card & email copy. */
 (function () {
     'use strict';
 
@@ -13,20 +13,40 @@
         return Promise.resolve(false);
     }
 
-    const copyEmailBtn = document.getElementById('copy-email');
-    const copyEmailStatus = document.getElementById('copy-feedback');
-
-    if (copyEmailBtn) {
-        copyEmailBtn.addEventListener('click', function () {
-            const email = copyEmailBtn.getAttribute('data-email') || '';
+    function wireCopy(btnId, statusId) {
+        const btn = document.getElementById(btnId);
+        const statusEl = document.getElementById(statusId);
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            const email = btn.getAttribute('data-email') || '';
             writeClipboard(email).then(function (ok) {
-                if (!copyEmailStatus) return;
-                copyEmailStatus.textContent = ok
-                    ? (copyEmailBtn.getAttribute('data-done') || 'Email copied.')
-                    : (copyEmailBtn.getAttribute('data-fail') || 'Copy failed.');
-                copyEmailStatus.classList.toggle('is-error', !ok);
+                if (!statusEl) return;
+                statusEl.textContent = ok
+                    ? (btn.getAttribute('data-done') || 'Email copied.')
+                    : (btn.getAttribute('data-fail') || 'Copy failed.');
+                statusEl.classList.toggle('is-error', !ok);
             });
         });
+    }
+
+    wireCopy('copy-email', 'copy-feedback');
+    wireCopy('copy-founder-email', 'copy-founder-feedback');
+
+    // Visiting Card 3D Flip
+    const flipInner = document.getElementById('visiting-flip-inner');
+    const flipToFounder = document.getElementById('visiting-flip-to-founder');
+    const flipToFront = document.getElementById('visiting-flip-to-front');
+    if (flipInner) {
+        if (flipToFounder) {
+            flipToFounder.addEventListener('click', function () {
+                flipInner.classList.add('is-flipped');
+            });
+        }
+        if (flipToFront) {
+            flipToFront.addEventListener('click', function () {
+                flipInner.classList.remove('is-flipped');
+            });
+        }
     }
 
     const form = document.getElementById('contact-form');
@@ -51,7 +71,6 @@
     const deskEmail = form.getAttribute('data-desk-email') || 'hello@emplowise.com';
     let lastFormattedText = '';
 
-    // Preselect dropdown topic from URL query (?topic=Partnership or ?plan=... or ?budget=...)
     try {
         const params = new URLSearchParams(window.location.search);
         const topicParam = (params.get('topic') || '').toLowerCase();

@@ -1262,3 +1262,29 @@ html[data-theme="dark"][data-amoled="1"] .faq-help-strip,
 html[data-theme="dark"][data-amoled="1"] .contact-quick-card {
     background: #08110d;
 }
+
+
+html[data-theme="dark"] .home-stage-logo .hero-brand-logo--light,
+html[data-theme="dark"] .home-open-logo-pin .hero-brand-logo--light {
+    display: none;
+}
+
+html[data-theme="dark"] .home-stage-logo .hero-brand-logo--dark,
+html[data-theme="dark"] .home-open-logo-pin .hero-brand-logo--dark {
+    display: block;
+}
+
+html[data-theme="dark"] .home-why-eyebrow,
+html[data-theme="dark"] .home-why-pillars-brief strong,
+html[data-theme="dark"] .home-build-student-tag,
+html[data-theme="dark"] .testimonial-slot-code {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"][data-amoled="1"] .home-roadmap-body,
+html[data-theme="dark"][data-amoled="1"] .home-why-pillars-brief > div,
+html[data-theme="dark"][data-amoled="1"] .home-build-strip--students,
+html[data-theme="dark"][data-amoled="1"] .team-node-clean,
+html[data-theme="dark"][data-amoled="1"] .faq-search-pinned {
+    background: #08110d;
+}
