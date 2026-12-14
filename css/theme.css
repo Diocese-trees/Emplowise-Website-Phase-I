@@ -1266,19 +1266,57 @@ html[data-theme="dark"] .local-ai-callout strong,
 html[data-theme="dark"] .sw-pill-num,
 html[data-theme="dark"] .sw-slide-badge,
 html[data-theme="dark"] .partner-tab-num,
-html[data-theme="dark"] .partner-detail-cell dt,
+html[data-theme="dark"] .partner-role-pill,
+html[data-theme="dark"] .partner-pillar-label,
+html[data-theme="dark"] .partner-crest-mono,
 html[data-theme="dark"] .faq-count-pill {
     color: var(--d-accent);
+}
+
+html[data-theme="dark"] .partner-card-clean {
+    background: var(--d-surface-1);
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"] .partner-card-clean:nth-child(even) {
+    background: var(--d-surface-2);
+}
+
+html[data-theme="dark"] .partner-crest-box,
+html[data-theme="dark"] .partner-pillar-cell {
+    background: var(--d-surface-2);
+    border-color: var(--d-line-strong);
+}
+
+html[data-theme="dark"] .partner-card-clean:nth-child(even) .partner-crest-box,
+html[data-theme="dark"] .partner-card-clean:nth-child(even) .partner-pillar-cell {
+    background: var(--d-surface-1);
+}
+
+html[data-theme="dark"] .partner-company-title,
+html[data-theme="dark"] .partner-pillar-cell p {
+    color: var(--d-ink);
+}
+
+html[data-theme="dark"] .partner-company-summary,
+html[data-theme="dark"] .partner-link-slot {
+    color: var(--d-ink-soft);
 }
 
 html[data-theme="dark"][data-amoled="1"] .home-connected-hub,
 html[data-theme="dark"][data-amoled="1"] .home-action-card,
 html[data-theme="dark"][data-amoled="1"] .team-fifa-panel,
 html[data-theme="dark"][data-amoled="1"] .sw-slide,
-html[data-theme="dark"][data-amoled="1"] .partner-game-card,
+html[data-theme="dark"][data-amoled="1"] .partner-card-clean,
 html[data-theme="dark"][data-amoled="1"] .faq-toolbar--sticky,
 html[data-theme="dark"][data-amoled="1"] .contact-visiting-card {
     background: #040907;
+}
+
+html[data-theme="dark"][data-amoled="1"] .partner-card-clean:nth-child(even),
+html[data-theme="dark"][data-amoled="1"] .partner-crest-box,
+html[data-theme="dark"][data-amoled="1"] .partner-pillar-cell {
+    background: #08110d;
 }
 
 html[data-theme="dark"][data-amoled="1"] .home-pain-banner,
@@ -1286,7 +1324,6 @@ html[data-theme="dark"][data-amoled="1"] .home-pillar-node,
 html[data-theme="dark"][data-amoled="1"] .home-services-gateway,
 html[data-theme="dark"][data-amoled="1"] .pricing-writing-bar,
 html[data-theme="dark"][data-amoled="1"] .price-pillar-cell,
-html[data-theme="dark"][data-amoled="1"] .partner-detail-cell,
 html[data-theme="dark"][data-amoled="1"] .faq-help-strip,
 html[data-theme="dark"][data-amoled="1"] .contact-quick-card {
     background: #08110d;

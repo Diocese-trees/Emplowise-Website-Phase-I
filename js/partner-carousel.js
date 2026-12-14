@@ -1,42 +1,34 @@
-/* Widescreen Console-Style Partner Card Carousel (GPU transform + opacity). */
+/* Corporate Horizontal Partner Scroll Track (Crest, 4 Pillars, Links & Website + Navigation Buttons). */
 (function () {
     'use strict';
 
     const roots = Array.prototype.slice.call(document.querySelectorAll('[data-partner-carousel]'));
     if (!roots.length) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     roots.forEach(function (root) {
+        const track = root.querySelector('[data-partner-track]');
         const cards = Array.prototype.slice.call(root.querySelectorAll('[data-partner-card]'));
         const tabs = Array.prototype.slice.call(root.querySelectorAll('[data-partner-tab]'));
         const prevBtn = root.querySelector('[data-partner-prev]');
         const nextBtn = root.querySelector('[data-partner-next]');
         const countEl = root.querySelector('[data-partner-count]');
-        const stage = root.querySelector('.partner-widescreen-stage');
         const total = cards.length;
-        if (!total) return;
+        if (!track || !total) return;
 
         let active = 0;
+        let scrollTimer = null;
 
         function pad(n) {
             return n < 10 ? '0' + n : String(n);
         }
 
-        function activate(index) {
+        function setUI(index) {
             active = ((index % total) + total) % total;
-            const prevIdx = (active - 1 + total) % total;
-            const nextIdx = (active + 1) % total;
 
             cards.forEach(function (card, idx) {
-                card.classList.remove('is-active', 'is-prev', 'is-next', 'is-queued');
-                if (idx === active) {
-                    card.classList.add('is-active');
-                } else if (idx === nextIdx) {
-                    card.classList.add('is-next');
-                } else if (idx === prevIdx && total > 2) {
-                    card.classList.add('is-prev');
-                } else {
-                    card.classList.add('is-queued');
-                }
+                card.classList.toggle('is-active', idx === active);
             });
 
             tabs.forEach(function (tab, idx) {
@@ -50,44 +42,63 @@
             }
         }
 
+        function goTo(index) {
+            const targetIdx = ((index % total) + total) % total;
+            setUI(targetIdx);
+            const targetCard = cards[targetIdx];
+            if (targetCard) {
+                track.scrollTo({
+                    left: targetCard.offsetLeft - track.offsetLeft,
+                    behavior: reducedMotion ? 'auto' : 'smooth'
+                });
+            }
+        }
+
         tabs.forEach(function (tab) {
             tab.addEventListener('click', function () {
-                activate(parseInt(tab.getAttribute('data-partner-tab') || '0', 10));
-            });
-        });
-
-        cards.forEach(function (card) {
-            card.addEventListener('click', function (event) {
-                if (event.target.closest('a, button')) return;
-                const idx = parseInt(card.getAttribute('data-partner-card') || '0', 10);
-                if (idx !== active) activate(idx);
+                goTo(parseInt(tab.getAttribute('data-partner-tab') || '0', 10));
             });
         });
 
         if (prevBtn) {
             prevBtn.addEventListener('click', function () {
-                activate(active - 1);
+                goTo(active - 1);
             });
         }
 
         if (nextBtn) {
             nextBtn.addEventListener('click', function () {
-                activate(active + 1);
+                goTo(active + 1);
             });
         }
 
-        if (stage) {
-            stage.addEventListener('keydown', function (event) {
-                if (event.key === 'ArrowLeft') {
-                    event.preventDefault();
-                    activate(active - 1);
-                } else if (event.key === 'ArrowRight') {
-                    event.preventDefault();
-                    activate(active + 1);
-                }
-            });
-        }
+        track.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                goTo(active - 1);
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                goTo(active + 1);
+            }
+        });
 
-        activate(0);
+        track.addEventListener('scroll', function () {
+            if (scrollTimer) window.clearTimeout(scrollTimer);
+            scrollTimer = window.setTimeout(function () {
+                const trackLeft = track.scrollLeft;
+                let closestIdx = 0;
+                let closestDist = Infinity;
+                cards.forEach(function (card, idx) {
+                    const dist = Math.abs((card.offsetLeft - track.offsetLeft) - trackLeft);
+                    if (dist < closestDist) {
+                        closestDist = dist;
+                        closestIdx = idx;
+                    }
+                });
+                setUI(closestIdx);
+            }, 60);
+        }, { passive: true });
+
+        setUI(0);
     });
 })();
