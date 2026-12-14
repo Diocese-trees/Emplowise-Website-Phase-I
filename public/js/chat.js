@@ -840,8 +840,6 @@
         const aiToggleBtn = document.getElementById('chat-ai-toggle');
         const aiLabelEl = document.getElementById('chat-ai-label');
         const modeStatusEl = document.getElementById('chat-mode-status');
-        const keyBtn = document.getElementById('chat-key-btn');
-        const keyDrawer = document.getElementById('chat-key-drawer');
         const keyInput = document.getElementById('chat-groq-key');
         const keySaveBtn = document.getElementById('chat-key-save');
         const keyClearBtn = document.getElementById('chat-key-clear');
@@ -923,15 +921,6 @@
             });
         }
 
-        if (keyBtn && keyDrawer) {
-            keyBtn.addEventListener('click', function () {
-                const opening = keyDrawer.hidden;
-                keyDrawer.hidden = !opening;
-                keyBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
-                if (opening && keyInput) keyInput.focus();
-            });
-        }
-
         if (keySaveBtn && keyInput) {
             keySaveBtn.addEventListener('click', function () {
                 const val = keyInput.value.trim();
@@ -939,8 +928,7 @@
                     if (val) {
                         window.localStorage.setItem(GROQ_KEY_STORAGE, val);
                         window.localStorage.setItem(GROQ_ON_STORAGE, '1');
-                        if (keyDrawer) keyDrawer.hidden = true;
-                        if (keyBtn) keyBtn.setAttribute('aria-expanded', 'false');
+                        switchChatTab('converse');
                     }
                 } catch (e) { /* ignore */ }
                 syncGroqUi();
@@ -962,8 +950,7 @@
             aiToggleBtn.addEventListener('click', function () {
                 const st = getGroqState();
                 if (!st.enabled && !st.key) {
-                    if (keyDrawer) keyDrawer.hidden = false;
-                    if (keyBtn) keyBtn.setAttribute('aria-expanded', 'true');
+                    switchChatTab('settings');
                     if (keyInput) keyInput.focus();
                     return;
                 }
