@@ -40,16 +40,16 @@
 
 ## Website Features
 
-- **2026 Brand Identity & Tri-Theme Polarity**: Paper White (`#FAFAF8`) light mode, Obsidian Dark (`#090E0C`), and True AMOLED (`#000000`) display modes with zero-delay theme switching and high-contrast Forest Emerald (`#065F46`) / Emerald (`#34D399`) accents.
-- **Collapsible Sidebar & Responsive Drawer**: Desktop left-rail navigation (`236px` expanded / `72px` collapsed) and mobile slide drawer covering `Home`, `Services`, `Pricing`, `Custom AI ERPs`, `Our Story`, `Team`, `Partners`, `Testimonials`, `EmploStart`, `Resources`, `FAQ`, and `Contact`.
-- **Four Core HR Pillars & 14 Services (`/what-we-do`)**: Dedicated tabs across **Payroll**, **Performance Management**, **Policy & Documentation**, and **Recruitment** displaying concise service bullet cards, a `Full details` breakdown trigger, cost calculator, and published PKR retainers.
-- **Free HR Audit & Interactive Contact (`/free-hr-audit`, `/contact`)**: Guided diagnostic intake plus a simplified contact form paired with a flippable Emplowise visiting card.
-- **Grounded Assistant (`Emplobot`)**: Compact chat toggle with optional Groq API key layer and deterministic local SLM-style fallback (`bot-dataset.js`) delivering concise answers with inline links.
+- **2026 Brand Identity & Tri-Theme Polarity**: Paper White (`#FAFAF8`) light mode, Obsidian Dark (`#090E0C`), and 100% pure `#000000` AMOLED black mode with zero-delay theme switching and Forest Emerald (`#065F46`) / Emerald (`#34D399`) accents.
+- **Spacious Collapsible Sidebar & Desktop Web Animations**: Desktop left-rail navigation (`252px` expanded / `72px` collapsed) with `21px` icons and native Web Animations API + IntersectionObserver entrance transitions across desktop browsers.
+- **Landscape HR Pillars & Concise Tabs (`/what-we-do`)**: Four core HR pillars (**Payroll**, **Performance Management**, **Policy & Documentation**, **Recruitment**) displayed in landscape stack cards with single-line main services, concise bullet tabs, a `Full details` breakdown drawer, and the HR Cost Calculator.
+- **Landscape Pricing & `"Do you want to negotiate?"` Custom Slider (`/why-emplowise`)**: Full-width landscape pricing cards pairing each tier with its 4 single-line HR pillar rows, an HR Manager cost-analysis quote, and the interactive `PKR 40k - 120k` custom negotiate slider.
+- **Upgraded Assistant (`Emplobot`)**: Compact drawer delivering `1-2` line replies with inline links, an **AI On / Off toggle**, and optional browser-only Free Groq API key support (`localStorage`) alongside local deterministic SLM fallback (`bot-dataset.js`).
 - **EmploStart Career Launcher (`/emplostart`)**: Dedicated bridge to the live standalone `EmploStart` platform (`https://emplostart.vercel.app`) for early-career candidates and pivoters.
-- **Dedicated Our Story (`/what-we-are`) & Squad Slider Team (`/team`) Pages**: Separated Story beat (`Why Emplowise`, `How We Started`, `What We Do Different`) and a top squad slider above a spacious rotating portrait/jersey FIFA card (`#10` Abdul Hadi, `#11` Muhammad Farooq, `#03` Umama Jamal, `#09` Muhammad Ali) with bottom bio and links panel.
-- **Partner Walls & Testimonials (`/our-partners`, `/partners-wanted`, `/testimonials`)**: Horizontal-scroll partner cards showing a 4-pillar breakdown, crest, and company links (`Advegen`, `Arch`, `Ark Media`, `Softiqo`), alongside client testimonial slots.
-- **Interactive Pitch Deck & Brand Downloads (`/pitch-deck`, `/docs`)**: Browser-based presentation deck alongside downloadable Word (`.docx`), PowerPoint (`.pptx`), and PDF deliverables.
-- **Fast Navigation & Viewport-Locked FAQ (`/faq`)**: Home splash reveal, top route loader, hover prefetching, reduced-motion support, and a viewport-locked FAQ search bar.
+- **Editorial Our Story (`/what-we-are`) & Cinematic Team (`/team`)**: Reduced-box Story layout with an interactive 3-part Leadership Video Stage (`Founder's`, `Co-Founders'`, `Advisor's Message`) and a top squad slider above cinematic `16:10` portrait/jersey FIFA cards (`#10` Hadi, `#11` Farooq, `#03` Jamal, `#09` Ali) with bottom bio and links.
+- **Corporate Partner Scroll (`/our-partners`, `/partners-wanted`) & Testimonials (`/testimonials`)**: Horizontal scroll showcase displaying each partner's crest, 4-pillar breakdown, and website/social link slots (`Advegen`, `Arch`, `Ark Media`, `Softiqo`).
+- **The Why of Emplowise Docs Hub (`/docs`) & Hidden Join-the-Team (`/join-the-team`)**: In-browser document reader modal, `Download` buttons, and `TL;DR` executive summaries on `/docs`, plus a footer-linked `/join-the-team` page with a local browser Resume & Profile Role Matcher.
+- **Compact Icon Footer & Locked FAQ Search (`/faq`)**: Compact footer with Email, Dial, and Social icons, exact legal/AI Policy links, and a viewport-locked FAQ search bar (`0px` drift on scroll).
 
 ---
 
@@ -73,17 +73,18 @@ flowchart TD
     Company --> Pitch["/pitch-deck : Pitch Deck"]
 
     Resources --> EmploStart["/emplostart : EmploStart Bridge"]
-    Resources --> Docs["/docs : Documentation & Downloads"]
+    Resources --> Docs["/docs : The Why of Emplowise"]
     Resources --> FAQ["/faq : Locked-Search FAQ"]
-    Resources --> Contact["/contact : Contact & Visiting Card"]
-    Resources --> Legal["/terms & /privacy"]
+    Resources --> Contact["/contact : Dial the Team & Contact"]
+    Resources --> Join["/join-the-team : Join & Role Matcher"]
+    Resources --> Legal["/terms & /privacy#ai-policy"]
 ```
 
 | Section | Live Routes | Legacy Redirects (`301`) |
 | :--- | :--- | :--- |
 | **Core Buyer Pages** | `/`, `/what-we-do`, `/why-emplowise`, `/free-hr-audit` | `/pricing` -> `/why-emplowise` |
 | **Company & Proof** | `/what-we-are`, `/team`, `/testimonials`, `/our-partners`, `/partners-wanted`, `/what-we-are-building`, `/pitch-deck` | `/company-profile` -> `/what-we-are`, `/portfolio` -> `/what-we-do`, `/ai-automation` -> `/what-we-are-building` |
-| **Toolkit & Support** | `/emplostart`, `/docs`, `/faq`, `/contact`, `/terms`, `/privacy` | `/career-hub` -> `/emplostart`, `/student-hub` -> `/emplostart` |
+| **Toolkit & Support** | `/emplostart`, `/docs`, `/faq`, `/contact`, `/join-the-team`, `/terms`, `/privacy` | `/career-hub` -> `/emplostart`, `/student-hub` -> `/emplostart` |
 
 ---
 
@@ -97,13 +98,13 @@ flowchart TD
 
 ---
 
-## What Is Planned Ahead (Future Roadmap)
+## What Is Planned Ahead (Strategic Plan)
 
-- **Custom Domain Cutover on Vercel**: Point the custom domain to Vercel production with edge caching and live `WEB3FORMS_ACCESS_KEY` / `GROQ_API_KEY` secrets.
-- **Sequential Final Documentation Sync**: Execute a 4-batch sequential update across all `docs/*.md`, `public/downloads/*.docx/.pptx`, and `deliverables/emplowise-manual/` PDFs so every artifact matches production UI.
-- **Official Portraits, Renders & Partner Details**: Swap portrait placeholders, custom software reserve frames (`Attendance Bot`, `Check-in Bot`, `Performance Dashboard`, `Sales Tracker`, `Interview Tracker`), and partner details as high-resolution assets arrive.
-- **Client Portal & Reporting (Phase II)**: Authenticated client workspaces for monthly HR reporting packs, payroll calendars, and audit tracking.
-- **SonarQube Cloud Quality Gate**: Connect automated PR scanning via `sonar-project.properties` for continuous code, duplication, and security monitoring.
+- **Emplobot Deep Research Expansion**: Research and verify 2026 FBR salary tax slabs, provincial SESSI/PESSI/EOBI rates, Karachi role-wise SME salary bands, Pakistan labour law checklists, and signed client rollout timelines to enrich the local SLM dataset.
+- **Custom Domain Cutover on Vercel**: Connect the production custom domain on Vercel with edge caching and live `WEB3FORMS_ACCESS_KEY` / `GROQ_API_KEY` secrets.
+- **Sequential 4-Batch Documentation Sync**: Execute the one-by-one documentation update plan across all `docs/*.md`, `public/downloads/*.docx`/`.pptx`, and `deliverables/emplowise-manual/` PDFs so every artifact matches production UI.
+- **Official Portraits, Video Briefings & Partner Assets**: Replace placeholder slots with cinematic team portraits, Founder/Co-Founders/Advisor video recordings, custom software renders, and verified partner websites (`Advegen`, `Arch`, `Ark Media`, `Softiqo`).
+- **Client Portal, QoL & SonarQube Quality Gate (Phase II)**: Authenticated client portals for monthly HR packs, full WCAG 2.2 AA touch-target standardization, and automated SonarQube Cloud scanning.
 
 ---
 
@@ -122,6 +123,7 @@ flowchart TD
 | [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md) | Code quality, repo cleanup, and Vercel custom-domain rollout ([PDF](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf)) |
 | [`docs/HOME_TEAM_STORY_STRATEGIC_PLAN.md`](docs/HOME_TEAM_STORY_STRATEGIC_PLAN.md) | Home hero/splash/curiosity CTA, Emplobot, sidebar cleanup & Story/Team split plan |
 | [`docs/AUDIT_AND_STRATEGIC_PLAN.md`](docs/AUDIT_AND_STRATEGIC_PLAN.md) | UX, UI, cybersecurity, and structural audit report |
+| [`docs/proposals/PROPOSAL-2026-12-14-emplobot-groq-amoled-footer-story-join.md`](docs/proposals/PROPOSAL-2026-12-14-emplobot-groq-amoled-footer-story-join.md) | Strategic upgrade plan for Emplobot Groq, pure AMOLED, Story video stage, Join-the-Team & QA/QC |
 | [`CHANGELOG.md`](CHANGELOG.md) | Chronological record of shipped website releases |
 
 ---

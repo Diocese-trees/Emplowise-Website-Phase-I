@@ -62,13 +62,13 @@
                         <a class="footer-icon-btn" href="{{ route('contact') }}" aria-label="Dial the team" title="Dial the team">
                             <x-icon name="phone" :size="19" />
                         </a>
-                        <a class="footer-icon-btn" href="#" data-social-pending="LinkedIn profile link slot ready for live account." aria-label="LinkedIn" title="LinkedIn">
+                        <a class="footer-icon-btn" href="#" data-social-slot="LinkedIn profile link slot ready for live account." aria-label="LinkedIn" title="LinkedIn">
                             <x-icon name="linkedin" :size="19" />
                         </a>
-                        <a class="footer-icon-btn" href="#" data-social-pending="Instagram profile link slot ready for live account." aria-label="Instagram" title="Instagram">
+                        <a class="footer-icon-btn" href="#" data-social-slot="Instagram profile link slot ready for live account." aria-label="Instagram" title="Instagram">
                             <x-icon name="instagram" :size="19" />
                         </a>
-                        <a class="footer-icon-btn" href="#" data-social-pending="X profile link slot ready for live account." aria-label="X" title="X">
+                        <a class="footer-icon-btn" href="#" data-social-slot="X profile link slot ready for live account." aria-label="X" title="X">
                             <x-icon name="x" :size="19" />
                         </a>
                     </div>

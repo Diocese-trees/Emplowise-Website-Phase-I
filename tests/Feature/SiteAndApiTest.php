@@ -300,7 +300,7 @@ final class SiteAndApiTest extends TestCase
         $this->assertNotFalse($xml);
 
         $locations = array_map(fn ($url): string => (string) $url->loc, iterator_to_array($xml->url, false));
-        $this->assertCount(16, $locations);
+        $this->assertCount(17, $locations);
 
         foreach ([
             '/', '/what-we-are', '/team', '/what-we-do', '/why-emplowise', '/emplostart', '/faq',
