@@ -96,7 +96,7 @@
             <span class="tree-h"></span>
         </div>
 
-        <ul class="team-chart team-chart--minimal" aria-label="{{ $team['chart_aria'] }}">
+        <ul class="team-chart" aria-label="{{ $team['chart_aria'] }}">
             @foreach ($reports as $profile)
                 <li class="team-report">
                     <div class="team-node-clean"

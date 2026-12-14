@@ -255,7 +255,7 @@ return [
         'testimonials' => [
             'primary_keyword' => 'Emplowise client feedback',
             'secondary_keywords' => ['HR outsourcing benchmarks', 'client results Pakistan'],
-            'title' => 'Emplowise Client Feedback & Verified Benchmarks | Emplowise',
+            'title' => 'Emplowise Client Feedback and Results | Emplowise',
             'description' => 'Review Emplowise client feedback spaces and verified HR operational benchmarks across output, monthly cost spreads, and 30-day team onboarding.',
             'h1' => 'Verified benchmarks and Emplowise client feedback.',
             'h1_accent' => 'Emplowise client feedback',
