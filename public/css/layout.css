@@ -1368,7 +1368,7 @@ h1, h2, h3 { text-wrap: balance; }
         border-right: 1px solid var(--border-subtle);
         border-bottom: 0;
         box-shadow: none;
-        transition: width var(--dur-fast) var(--ease), background-color var(--dur) var(--ease);
+        transition: width var(--dur-fast) var(--ease);
     }
 
     .site-header::after { display: none; }
