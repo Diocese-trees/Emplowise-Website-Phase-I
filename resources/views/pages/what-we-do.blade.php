@@ -225,7 +225,7 @@
             </div>
 
             <div class="calc-grid">
-                <form class="calc-inputs card" onsubmit="return false;" aria-label="HR cost calculator">
+                <form class="calc-inputs card" id="calc-inputs-form" aria-label="HR cost calculator">
                     <div class="calc-field">
                         <div class="calc-field-head">
                             <label for="calc-headcount">Active employees</label>
