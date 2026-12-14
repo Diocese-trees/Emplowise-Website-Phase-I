@@ -424,10 +424,20 @@
         return 2;
     }
 
+    function enforceCopyLaws(text) {
+        return String(text || '')
+            .replace(/\s*—\s*/g, ': ')
+            .replace(/!/g, '.')
+            .replace(/\bleverage\b/gi, 'use')
+            .replace(/\bsynergy\b/gi, 'alignment')
+            .replace(/\bdynamic\b/gi, 'adaptive')
+            .replace(/\bresults-driven\b/gi, 'measurable');
+    }
+
     // Condense responses strictly to 2-4 concise corporate lines (user-configurable in Settings).
     function condenseAnswer(text) {
         const maxLines = getMaxReplyLines();
-        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        const clean = enforceCopyLaws(text).replace(/\s+/g, ' ').trim();
         if (!clean) return '';
         const sentences = (clean.match(/[^.!?]+[.!?]+/g) || [clean]).map(function (s) { return s.trim(); });
         const picked = sentences.slice(0, maxLines);
@@ -853,18 +863,55 @@
                 aiToggleBtn.classList.toggle('is-on', active);
                 aiToggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
             }
-            if (aiLabelEl) aiLabelEl.textContent = active ? 'AI On' : 'AI Off';
+            if (aiLabelEl) aiLabelEl.textContent = active ? 'AI On (Groq Free Engine Active)' : 'AI Off (Local Pillar Engine Active)';
             if (modeStatusEl) {
                 const linesCount = getMaxReplyLines();
                 modeStatusEl.textContent = active
-                    ? ('Groq AI · ' + linesCount + ' line max')
-                    : ('Dataset SLM · ' + linesCount + ' line max');
+                    ? ('GROQ AI · ' + linesCount + ' LINE CLARITY')
+                    : ('PILLAR ENGINE · ' + linesCount + ' LINE CLARITY');
             }
             const maxLinesEl = document.getElementById('chat-max-lines');
             if (maxLinesEl) maxLinesEl.value = String(getMaxReplyLines());
             if (keyInput && st.key && !keyInput.value) {
                 keyInput.value = st.key;
             }
+        }
+
+        const tabConverse = document.getElementById('chat-tab-converse');
+        const tabSettings = document.getElementById('chat-tab-settings');
+        const viewConverse = document.getElementById('chat-view-converse');
+        const viewSettings = document.getElementById('chat-view-settings');
+
+        function switchChatTab(target) {
+            const isSettings = target === 'settings';
+            if (tabConverse) {
+                tabConverse.classList.toggle('is-active', !isSettings);
+                tabConverse.setAttribute('aria-selected', !isSettings ? 'true' : 'false');
+            }
+            if (tabSettings) {
+                tabSettings.classList.toggle('is-active', isSettings);
+                tabSettings.setAttribute('aria-selected', isSettings ? 'true' : 'false');
+            }
+            if (viewConverse) viewConverse.hidden = isSettings;
+            if (viewSettings) viewSettings.hidden = !isSettings;
+        }
+
+        if (tabConverse) tabConverse.addEventListener('click', function () { switchChatTab('converse'); });
+        if (tabSettings) tabSettings.addEventListener('click', function () { switchChatTab('settings'); });
+
+        const pillarFocusEl = document.getElementById('chat-pillar-focus');
+        if (pillarFocusEl) {
+            try {
+                const savedPillar = window.localStorage.getItem('emplobot_pillar_focus') || 'all';
+                pillarFocusEl.value = savedPillar;
+            } catch (_e) {}
+            pillarFocusEl.addEventListener('change', function () {
+                const val = pillarFocusEl.value || 'all';
+                try { window.localStorage.setItem('emplobot_pillar_focus', val); } catch (_e) {}
+                if (val !== 'all') {
+                    renderSuggestions(localSuggestions(val === 'recruitment' ? 'services' : val));
+                }
+            });
         }
 
         const maxLinesSelect = document.getElementById('chat-max-lines');
