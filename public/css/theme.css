@@ -944,6 +944,7 @@ html[data-theme="dark"] .case-study-card {
     color: var(--d-ink);
 }
 
+html[data-theme="dark"] .service-stack-oneline li,
 html[data-theme="dark"] .service-stack-card h3,
 html[data-theme="dark"] .calc-field-head,
 html[data-theme="dark"] .calc-select-label,
@@ -974,6 +975,19 @@ html[data-theme="dark"] .calc-field-head strong,
 html[data-theme="dark"] .calc-metric--accent strong,
 html[data-theme="dark"] .case-tag,
 html[data-theme="dark"] .case-dl dt,
+html[data-theme="dark"] .negotiate-head strong {
+    color: var(--d-accent);
+}
+
+html[data-theme="dark"] .negotiate-sub {
+    color: var(--d-ink-soft);
+}
+
+html[data-theme="dark"] .negotiate-head,
+html[data-theme="dark"] .price-landscape-left {
+    border-color: var(--d-line-strong);
+}
+
 html[data-theme="dark"] .price-quota-live {
     color: var(--d-accent);
 }
@@ -1319,11 +1333,22 @@ html[data-theme="dark"][data-amoled="1"] .partner-pillar-cell {
     background: #08110d;
 }
 
+html[data-theme="dark"] .custom-slider-wrap--compact {
+    background: var(--d-surface-2);
+    border: 1px solid var(--d-line-strong);
+}
+
+html[data-theme="dark"] .custom-slider-label,
+html[data-theme="dark"] .custom-slider-scale {
+    color: var(--d-ink-soft);
+}
+
 html[data-theme="dark"][data-amoled="1"] .home-pain-banner,
 html[data-theme="dark"][data-amoled="1"] .home-pillar-node,
 html[data-theme="dark"][data-amoled="1"] .home-services-gateway,
 html[data-theme="dark"][data-amoled="1"] .pricing-writing-bar,
 html[data-theme="dark"][data-amoled="1"] .price-pillar-cell,
+html[data-theme="dark"][data-amoled="1"] .custom-slider-wrap--compact,
 html[data-theme="dark"][data-amoled="1"] .faq-help-strip,
 html[data-theme="dark"][data-amoled="1"] .contact-quick-card {
     background: #08110d;

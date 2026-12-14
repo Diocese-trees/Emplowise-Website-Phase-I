@@ -40,12 +40,24 @@
                 </div>
             </div>
 
-            <div class="service-stack-grid">
-                @foreach ($copy['stack']['layers'] as $layer)
-                    <a href="#services-tabs" class="service-stack-card" data-stack-jump="{{ ltrim($layer['target'], '#') }}">
-                        <span class="pillar-num">{{ $layer['num'] }}</span>
-                        <h3>{{ $layer['title'] }}</h3>
-                        <p>{{ $layer['desc'] }}</p>
+            <div class="service-stack-grid service-stack-grid--landscape">
+                @foreach ($pillars as $pillar)
+                    <a href="#services-tabs" class="service-stack-card service-stack-card--landscape" data-stack-jump="{{ $pillar['slug'] }}">
+                        <div class="service-stack-lead">
+                            <span class="pillar-num">{{ $pillar['number'] }}</span>
+                            <h3>{{ $pillar['name'] }}</h3>
+                            <p class="service-stack-summary">{{ $pillar['summary'] }}</p>
+                        </div>
+
+                        <ul class="service-stack-oneline" aria-label="{{ $pillar['name'] }} main services">
+                            @foreach ($pillar['services'] as $serviceName)
+                                <li>{{ $serviceName }}</li>
+                            @endforeach
+                        </ul>
+
+                        <div class="service-stack-action">
+                            <span class="btn btn--ghost btn--sm">Inspect pillar &rarr;</span>
+                        </div>
                     </a>
                 @endforeach
             </div>
