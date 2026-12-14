@@ -18,6 +18,9 @@
   <a href="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml">
     <img src="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/actions/workflows/ci.yml/badge.svg" alt="CI Status">
   </a>
+  <a href="https://github.com/Diocese-trees/Emplowise-Website-Phase-I/releases/tag/v2026.12.14-locked">
+    <img src="https://img.shields.io/badge/Locked%20Release-v2026.12.14-059669?style=flat-square" alt="Locked Release v2026.12.14">
+  </a>
 </p>
 
 ---
