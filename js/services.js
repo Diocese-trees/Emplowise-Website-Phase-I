@@ -150,10 +150,21 @@
         if (planLabelEl) planLabelEl.textContent = 'Recommended: ' + planName;
         if (emplowiseCostEl) emplowiseCostEl.textContent = fmt(retainer) + ' / mo';
         if (savingsEl) {
+            const strong = document.createElement('strong');
             if (diff > 0) {
-                savingsEl.innerHTML = 'Estimated monthly saving: <strong>' + fmt(diff) + ' / mo</strong> while moving hiring, payroll, and policies under one accountable team.';
+                strong.textContent = fmt(diff) + ' / mo';
+                savingsEl.replaceChildren(
+                    document.createTextNode('Estimated monthly saving: '),
+                    strong,
+                    document.createTextNode(' while moving hiring, payroll, and policies under one accountable team.')
+                );
             } else {
-                savingsEl.innerHTML = 'Predictable fixed scope covering <strong>' + hires + ' monthly hires</strong>, payroll cycles, and policy governance with no hidden fees.';
+                strong.textContent = hires + ' monthly hires';
+                savingsEl.replaceChildren(
+                    document.createTextNode('Predictable fixed scope covering '),
+                    strong,
+                    document.createTextNode(', payroll cycles, and policy governance with no hidden fees.')
+                );
             }
         }
     };

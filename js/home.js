@@ -53,18 +53,6 @@
         }, 260);
     }
 
-    const rotator = document.getElementById('hero-rotator');
-    if (rotator && !reducedMotion) {
-        const words = ['payroll inputs', 'review cycles', 'policy versions', 'onboarding flows', 'people reports'];
-        let wordIndex = 0;
-        window.setInterval(function () {
-            wordIndex = (wordIndex + 1) % words.length;
-            const next = document.createElement('b');
-            next.textContent = words[wordIndex];
-            rotator.replaceChildren(next);
-        }, 3800);
-    }
-
     const heroPanel = document.getElementById('hero-panel');
     if (heroPanel && !reducedMotion && window.matchMedia('(hover: hover) and (min-width: 981px)').matches) {
         const hero = heroPanel.closest('.hero');
