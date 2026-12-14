@@ -96,6 +96,10 @@
     const headcountEl = document.getElementById('calc-headcount');
     const hiresEl = document.getElementById('calc-hires');
     const setupEl = document.getElementById('calc-setup');
+    const calcForm = document.getElementById('calc-inputs-form');
+    if (calcForm) {
+        calcForm.addEventListener('submit', (event) => event.preventDefault());
+    }
     if (!headcountEl || !hiresEl || !setupEl) {
         return;
     }

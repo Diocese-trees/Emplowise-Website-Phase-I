@@ -6787,6 +6787,15 @@ body.page-ai { background: var(--surface-canvas); }
     margin: 0 auto;
 }
 
+.fifa-flip-wrap .fifa-photo-slot--tall {
+    height: 270px;
+}
+
+.fifa-flip-card--showcase .fifa-back-jersey .team-portrait--fifa {
+    width: 148px;
+    height: 164px;
+}
+
 .fifa-back-bio {
     margin: 0 0 0.55rem;
     font-size: 0.78rem;
