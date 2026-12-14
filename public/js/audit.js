@@ -300,7 +300,7 @@
 
         function buildReview() {
             if (!reviewList) return;
-            reviewList.innerHTML = '';
+            reviewList.replaceChildren();
             const name = fieldValue('contact_name');
             const company = fieldValue('company_name');
             const email = fieldValue('email');

@@ -800,7 +800,7 @@
 
         function renderSuggestions(items) {
             if (!suggestionsEl) return;
-            suggestionsEl.innerHTML = '';
+            suggestionsEl.replaceChildren();
             (items || []).slice(0, 3).forEach(function (item) {
                 const button = document.createElement('button');
                 button.type = 'button';
@@ -1167,7 +1167,7 @@
 
         if (resetBtn) {
             resetBtn.addEventListener('click', function () {
-                log.innerHTML = '';
+                log.replaceChildren();
                 if (introText) {
                     const intro = document.createElement('div');
                     intro.className = 'msg';

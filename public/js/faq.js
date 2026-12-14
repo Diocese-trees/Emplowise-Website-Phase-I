@@ -110,17 +110,31 @@
             });
         }
 
-        function mark(text, term) {
-            if (!term) return escapeHtml(text);
-            const safe = escapeHtml(text);
-            const tokens = term.split(/\s+/).filter(Boolean).map(function (token) {
+        function renderHighlighted(el, text, term) {
+            if (!el) return;
+            const tokens = term ? term.split(/\s+/).filter(Boolean).map(function (token) {
                 return token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            });
-            if (!tokens.length) return safe;
+            }) : [];
+            if (!tokens.length) {
+                el.textContent = text;
+                return;
+            }
             try {
-                return safe.replace(new RegExp('(' + tokens.join('|') + ')', 'gi'), '<mark>$1</mark>');
-            } catch (error) {
-                return safe;
+                const re = new RegExp('(' + tokens.join('|') + ')', 'gi');
+                const parts = String(text).split(re);
+                const nodes = parts.filter(Boolean).map(function (part) {
+                    if (re.test(part)) {
+                        const m = document.createElement('mark');
+                        m.textContent = part;
+                        re.lastIndex = 0;
+                        return m;
+                    }
+                    re.lastIndex = 0;
+                    return document.createTextNode(part);
+                });
+                el.replaceChildren.apply(el, nodes);
+            } catch (_error) {
+                el.textContent = text;
             }
         }
 
@@ -138,8 +152,8 @@
                 row.item.hidden = !visible;
                 if (visible) totalVisible += 1;
 
-                if (row.qEl) row.qEl.innerHTML = mark(row.q, term);
-                if (row.aEl) row.aEl.innerHTML = mark(row.a, term);
+                renderHighlighted(row.qEl, row.q, term);
+                renderHighlighted(row.aEl, row.a, term);
 
                 if (!visible) {
                     row.item.classList.remove('is-open');
