@@ -6779,7 +6779,7 @@ body.page-ai { background: var(--surface-canvas); }
     background: var(--border-subtle);
 }
 
-.team-chart--minimal {
+.team-hierarchy-clean .team-chart {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.8rem;
@@ -6984,7 +6984,7 @@ body.page-ai { background: var(--surface-canvas); }
     .home-why-pillars-brief,
     .home-roadmap,
     .team-fifa-roster--clean,
-    .team-chart--minimal {
+    .team-hierarchy-clean .team-chart {
         grid-template-columns: 1fr;
     }
     .home-roadmap-rail,
