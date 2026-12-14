@@ -21,12 +21,12 @@
             </div>
         </header>
 
-        <nav class="chat-tabs" role="tablist" aria-label="Emplobot views">
-            <button type="button" class="chat-tab is-active" id="chat-tab-converse" role="tab" aria-selected="true" aria-controls="chat-view-converse">Counsel</button>
-            <button type="button" class="chat-tab" id="chat-tab-settings" role="tab" aria-selected="false" aria-controls="chat-view-settings">Settings</button>
+        <nav class="chat-tabs" aria-label="Emplobot views">
+            <button type="button" class="chat-tab is-active" id="chat-tab-converse" aria-pressed="true" aria-controls="chat-view-converse">Counsel</button>
+            <button type="button" class="chat-tab" id="chat-tab-settings" aria-pressed="false" aria-controls="chat-view-settings">Settings</button>
         </nav>
 
-        <div class="chat-tab-panel" id="chat-view-converse" role="tabpanel" aria-labelledby="chat-tab-converse">
+        <div class="chat-tab-panel" id="chat-view-converse">
             <div class="chat-log" id="chat-log" role="log" aria-live="polite">
                 <div class="msg">{{ $chat['intro'] }}</div>
             </div>
@@ -40,7 +40,7 @@
             </form>
         </div>
 
-        <div class="chat-tab-panel chat-settings-panel" id="chat-view-settings" role="tabpanel" aria-labelledby="chat-tab-settings" hidden>
+        <div class="chat-tab-panel chat-settings-panel" id="chat-view-settings" hidden>
             <div class="chat-setting-group">
                 <span class="chat-setting-label">AI Intelligence Engine</span>
                 <button type="button" class="chat-ai-pill chat-ai-pill--full" id="chat-ai-toggle" aria-pressed="false">
