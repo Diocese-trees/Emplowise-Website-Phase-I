@@ -7874,3 +7874,43 @@ body.page-ai { background: var(--surface-canvas); }
         min-height: 286px;
     }
 }
+
+.partner-scroll-track {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+}
+
+.docs-card,
+.docs-card p,
+.docs-card h3,
+.show-card,
+.show-card a {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+@media (max-width: 560px) {
+    .partner-card-clean {
+        flex: 0 0 min(86vw, 340px);
+        max-width: min(86vw, 340px);
+        padding: 1.15rem;
+    }
+    .partner-card-head {
+        gap: 0.75rem;
+    }
+    .partner-crest-box {
+        flex: 0 0 54px;
+        width: 54px;
+        height: 54px;
+    }
+    .show-jump-inner {
+        max-width: 100%;
+    }
+}
+
+@media (max-height: 780px) and (min-width: 960px) {
+    .home-hero,
+    .hero-clean {
+        padding-block: clamp(1.5rem, 3vh, 2.5rem);
+    }
+}
