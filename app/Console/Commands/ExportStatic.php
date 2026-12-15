@@ -63,6 +63,10 @@ final class ExportStatic extends Command
      */
     private array $redirects = [
         '/pricing' => '/why-emplowise',
+        '/services' => '/what-we-do',
+        '/our-story' => '/what-we-are',
+        '/partners' => '/our-partners',
+        '/resources' => '/docs',
         '/career-hub' => '/emplostart',
         '/student-hub' => '/emplostart',
         '/ai-automation' => '/what-we-are-building',
