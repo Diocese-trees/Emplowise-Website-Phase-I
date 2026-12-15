@@ -54,6 +54,11 @@ node tools/parity/check-chat-routing.mjs
   `.md` files, and documents (`.pdf`, `.docx`, `.pptx`) straight to the Google
   Drive folder `Emplowise - Managing People Strategically` on every release or
   backup pass.
+- **Context-Heavy Gate & Ask-Twice Vercel rule.** Before any live Vercel production
+  deploy (`emplowise.vercel.app`), run full verification (`CI`, template/SEO audit,
+  Playwright mobile/desktop check, locked backup tag), present the complete context
+  summary for **Ask #1 (Readiness Approval)**, and then request **Ask #2 (Final Live
+  Trigger Confirmation)** naming `emplowise.vercel.app` before calling `create_deployment`.
 
 ## Global denylist
 
