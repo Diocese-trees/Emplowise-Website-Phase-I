@@ -644,15 +644,19 @@
 }
 
 @media (max-width: 640px) {
-    .chat-launcher--roman {
+    .chat-root {
         right: 0.75rem;
         bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-        z-index: 95;
+        z-index: 115;
     }
 
-    body:has(#consent:not([hidden])) .chat-launcher--roman,
-    body:has(.consent:not([hidden])) .chat-launcher--roman {
-        bottom: calc(7.75rem + env(safe-area-inset-bottom, 0px));
+    body.has-consent .chat-launcher--roman {
+        display: inline-flex;
+    }
+
+    body.has-consent .chat-root,
+    body:has(#consent:not([hidden])) .chat-root {
+        bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
     }
 }
 
