@@ -11,7 +11,7 @@
         $pageDescription = trim($__env->yieldContent('meta_description', 'Emplowise runs remote HR for startups and SMEs in Pakistan. Payroll, performance management, and policy making, plus a free career toolkit for early career candidates.'));
         $pageUrl = url()->current();
         $ogImage = trim($__env->yieldContent('og_image', ''));
-        $ogImage = $ogImage !== '' ? $ogImage : asset_v('img/emplowise-horiz-375.webp');
+        $ogImage = $ogImage !== '' ? $ogImage : asset_v('img/og-card-1200x630.png');
         if (! str_starts_with($ogImage, 'http://') && ! str_starts_with($ogImage, 'https://')) {
             $ogRoot = rtrim((string) \Illuminate\Support\Facades\URL::to('/'), '/');
             if (! str_starts_with($ogRoot, 'http://') && ! str_starts_with($ogRoot, 'https://')) {

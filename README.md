@@ -119,7 +119,7 @@ flowchart TD
 
 - **Emplobot Deep Research Expansion**: Research and verify 2026 FBR salary tax slabs, provincial SESSI/PESSI/EOBI rates, Karachi role-wise SME salary bands, Pakistan labour law checklists, and signed client rollout timelines to enrich the local SLM dataset.
 - **Custom Domain Cutover on Vercel**: Connect the production custom domain on Vercel with edge caching and live `WEB3FORMS_ACCESS_KEY` / `GROQ_API_KEY` secrets.
-- **Sequential 4-Batch Documentation Sync**: Execute the one-by-one documentation update plan across all `docs/*.md`, `public/downloads/*.docx`/`.pptx`, and `deliverables/emplowise-manual/` PDFs so every artifact matches production UI.
+- **Documentation Maintenance**: Synchronize future revisions via `Diocese-trees/Emplowise-Docs` (`19` DOCX, `19` PDF, and `7`-slide PPTX already compiled in `documents/`).
 - **Official Portraits, Video Briefings & Partner Assets**: Replace placeholder slots with cinematic team portraits, Founder/Co-Founders/Advisor video recordings, custom software renders, and verified partner websites (`Advegen`, `Arch`, `Ark Media`, `Softiqo`).
 - **Client Portal, QoL & SonarQube Quality Gate (Phase II)**: Authenticated client portals for monthly HR packs, full WCAG 2.2 AA touch-target standardization, and automated SonarQube Cloud scanning.
 
@@ -134,7 +134,7 @@ flowchart TD
 | [`docs/brand-kit/BRANDING_GUIDELINES.md`](docs/brand-kit/BRANDING_GUIDELINES.md) | Brand voice, positioning, evidence tiers, and evaluation rubric |
 | [`docs/brand-kit/COMPANY_PROFILE.md`](docs/brand-kit/COMPANY_PROFILE.md) | Company overview, retainers, and service model |
 | [`docs/brand-kit/PORTFOLIO.md`](docs/brand-kit/PORTFOLIO.md) | Evidenced deliverables and shipped work |
-| [`docs/brand-kit/PITCH_DECK.md`](docs/brand-kit/PITCH_DECK.md) | Eight-slide pitch deck narrative and speaker notes |
+| [`docs/brand-kit/PITCH_DECK.md`](docs/brand-kit/PITCH_DECK.md) | Seven-slide pitch deck narrative and speaker notes |
 | [`docs/brand-kit/WEBSITE_BREAKDOWN.md`](docs/brand-kit/WEBSITE_BREAKDOWN.md) | Route inventory, interactive modules, and URL structure |
 | [`docs/brand-kit/TOOL_STACK.md`](docs/brand-kit/TOOL_STACK.md) | Platform versions, quality gates, and Phase II upgrade ledger |
 | [`docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md`](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.md) | Code quality, repo cleanup, and Vercel custom-domain rollout ([PDF](docs/SONARQUBE_VERCEL_STRATEGIC_PLAN.pdf)) |

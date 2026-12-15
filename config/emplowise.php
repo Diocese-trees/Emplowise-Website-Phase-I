@@ -1114,7 +1114,7 @@ return [
             'banner' => 'These are all local softwares with AI-based support.',
             'hero_sub' => 'Enterprise ERPs cost tens of thousands of dollars and take months to set up. We build lean, custom AI ERP workflows around your actual payroll, leave, approvals, and staff data.',
             'cta' => 'Request a Custom AI ERP Audit',
-            'cta_note' => 'Included as an optional add-on or scoped directly after your Free HR Audit — zero bloated software licences.',
+            'cta_note' => 'Included as an optional add-on or scoped directly after your Free HR Audit with zero bloated software licences.',
             'modules_heading' => 'Three affordable custom AI ERP pillars.',
             'modules_lede' => 'Built to fit your exact workflows instead of forcing your team into rigid, overpriced enterprise software.',
             'module_status' => 'Custom build',
@@ -1122,7 +1122,7 @@ return [
                 [
                     'name' => 'Payroll & Attendance ERP',
                     'icon' => 'payroll',
-                    'body' => 'Connects attendance, leave approvals, and salary adjustments into one clean monthly run — flagging errors before payday.',
+                    'body' => 'Connects attendance, leave approvals, and salary adjustments into one clean monthly run, flagging errors before payday.',
                 ],
                 [
                     'name' => 'Performance & Team Insight ERP',
@@ -1140,7 +1140,7 @@ return [
                 'window' => 'Custom AI ERP desk',
                 'tab' => 'SME Edition',
                 'status' => 'Affordable build',
-                'caption' => 'Tailored to your company size and workflows — no expensive per-seat enterprise fees.',
+                'caption' => 'Tailored to your company size and workflows with no expensive per-seat enterprise fees.',
                 'kpis' => [
                     ['label' => 'Payroll & leave', 'value' => 'Automated'],
                     ['label' => 'Team check-ins', 'value' => 'Tracked'],

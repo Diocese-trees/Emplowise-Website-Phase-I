@@ -119,7 +119,7 @@
                     <ul class="deck-blocks deck-blocks--2">
                         <li class="deck-block"><b>What it is</b><span>Six free, no-account career readiness modules actively built by Emplowise for graduates, pivoters, and job seekers.</span></li>
                         <li class="deck-block"><b>Shipped modules</b><span>Free ATS Resume Analyzer, Career Pivot Planner, Market Assessment, Mock Interview Prep, and Profile Builder.</span></li>
-                        <li class="deck-block"><b>Zero paywalls</b><span>Funded sustainably by Emplowise client retainers—zero candidate fees, ad trackers, or pay-to-rank listings.</span></li>
+                        <li class="deck-block"><b>Zero paywalls</b><span>Funded sustainably by Emplowise client retainers with zero candidate fees, ad trackers, or pay-to-rank listings.</span></li>
                         <li class="deck-block"><b>Ecosystem tie</b><span>Raises applicant readiness across Pakistan while strengthening Emplowise active recruitment shortlists.</span></li>
                     </ul>
                 </li>
@@ -154,8 +154,8 @@
                     </div>
                     <h2>What Emplowise does differently from agencies and consultants.</h2>
                     <ul class="deck-blocks deck-blocks--4 deck-blocks--stepped">
-                        <li class="deck-block"><b>Hires included</b><span>Non-negotiable PKR 40k/75k rates include 3–7 monthly hires—no surprise commissions.</span></li>
-                        <li class="deck-block"><b>Full execution</b><span>We run Payroll, Appraisals, Contracts, and Recruitment monthly—not advisory decks.</span></li>
+                        <li class="deck-block"><b>Hires included</b><span>Non-negotiable PKR 40k/75k rates include 3–7 monthly hires with no surprise commissions.</span></li>
+                        <li class="deck-block"><b>Full execution</b><span>We run Payroll, Appraisals, Contracts, and Recruitment monthly rather than advisory decks.</span></li>
                         <li class="deck-block"><b>Lean AI ERPs</b><span>Custom automation scoped for SME workflows without heavy enterprise licensing.</span></li>
                         <li class="deck-block"><b>Zero data collection</b><span>Public tools collect zero tracking data; client records remain indexed and client-owned.</span></li>
                     </ul>
@@ -171,7 +171,7 @@
                     <h2>Direct contact: start with numbers or schedule a call.</h2>
                     <ul class="deck-blocks deck-blocks--2">
                         <li class="deck-block"><b>Operations hub</b><span>Karachi, Pakistan · Remote delivery nationwide (Mon–Fri, 09:00–18:00 PKT).</span></li>
-                        <li class="deck-block"><b>Direct email</b><span>hello@emplowise.com — Direct routing to operations leadership within one business day.</span></li>
+                        <li class="deck-block"><b>Direct email</b><span>hello@emplowise.com: Direct routing to operations leadership within one business day.</span></li>
                         <li class="deck-block"><b>Schedule online</b><span>Book via /contact or run /what-we-do#cost-calculation to benchmark your team cost first.</span></li>
                         <li class="deck-block"><b>Career platform</b><span>Explore all 6 free readiness modules built by Emplowise at /emplostart.</span></li>
                     </ul>
