@@ -528,7 +528,7 @@
             return {
                 mode: 'pillars-summary',
                 node: kb.map.PILLAR_01_PAYROLL || null,
-                text: 'Emplowise covers four HR pillars: Payroll, Performance Management, Policy & Documentation, and Recruitment — inspect all 14 services in [Services overview](/what-we-do) or [Cost Calculator](/what-we-do#cost-calculation).',
+                text: enforceCopyLaws('Emplowise covers four HR pillars: Payroll, Performance Management, Policy & Documentation, and Recruitment. Inspect all 14 services in [Services overview](/what-we-do) or [Cost Calculator](/what-we-do#cost-calculation).'),
                 next: [kb.map.COST_CALCULATOR, kb.map.FAQ_TIERS].filter(Boolean).slice(0, 2)
             };
         }
@@ -542,7 +542,7 @@
             return {
                 mode: resolved.mode,
                 node: resolved.node,
-                text: withLink,
+                text: enforceCopyLaws(withLink),
                 next: (resolved.nextNodes || []).slice(0, 2)
             };
         }
@@ -555,7 +555,7 @@
                 mode: 'pillar-strategy-fallback',
                 node: null,
                 intent: intent,
-                text: pillarFallback.text,
+                text: enforceCopyLaws(pillarFallback.text),
                 next: pillarFallback.next
             };
         }
@@ -595,7 +595,7 @@
 
     function clamp(text) {
         const maxLines = getMaxReplyLines();
-        const lines = String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+        const lines = enforceCopyLaws(text).split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
         return lines.slice(0, maxLines).join('\n');
     }
 
