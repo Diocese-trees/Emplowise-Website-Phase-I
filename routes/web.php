@@ -37,6 +37,10 @@ Route::get('/join-the-team', [SiteController::class, 'joinTheTeam'])->name('join
 
 // Legacy URLs stay reachable after the information architecture consolidation.
 Route::redirect('/pricing', '/why-emplowise', 301);
+Route::redirect('/services', '/what-we-do', 301);
+Route::redirect('/our-story', '/what-we-are', 301);
+Route::redirect('/partners', '/our-partners', 301);
+Route::redirect('/resources', '/docs', 301);
 Route::redirect('/career-hub', '/emplostart', 301);
 Route::redirect('/student-hub', '/emplostart', 301);
 Route::redirect('/ai-automation', '/what-we-are-building', 301);

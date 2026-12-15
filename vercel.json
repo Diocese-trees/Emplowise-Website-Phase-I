@@ -4,6 +4,10 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/pricing/", "destination": "/why-emplowise/", "permanent": true },
+    { "source": "/services/", "destination": "/what-we-do/", "permanent": true },
+    { "source": "/our-story/", "destination": "/what-we-are/", "permanent": true },
+    { "source": "/partners/", "destination": "/our-partners/", "permanent": true },
+    { "source": "/resources/", "destination": "/docs/", "permanent": true },
     { "source": "/career-hub/", "destination": "/emplostart/", "permanent": true },
     { "source": "/student-hub/", "destination": "/emplostart/", "permanent": true },
     { "source": "/ai-automation/", "destination": "/what-we-are-building/", "permanent": true },
