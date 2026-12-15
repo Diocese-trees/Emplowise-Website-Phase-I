@@ -193,7 +193,10 @@
             if (y > window.innerHeight * 0.6) reveal();
         }
 
-        function onIntent() { reveal(); }
+        function onIntent() {
+            cleanup();
+            window.setTimeout(reveal, 120);
+        }
 
         window.addEventListener('scroll', onScroll, { passive: true });
         document.addEventListener('pointerdown', onIntent, true);

@@ -654,8 +654,8 @@
         display: inline-flex;
     }
 
-    body.has-consent .chat-root,
-    body:has(#consent:not([hidden])) .chat-root {
+    body.has-consent:not(.chat-open) .chat-root,
+    body:has(#consent:not([hidden])):not(.chat-open) .chat-root {
         bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
     }
 }
