@@ -7914,3 +7914,65 @@ body.page-ai { background: var(--surface-canvas); }
         padding-block: clamp(1.5rem, 3vh, 2.5rem);
     }
 }
+
+/* EmploStart 2-Color SDG Flowchart (strictly #065F46 + #FFFFFF) & Compact Footer Geometry */
+.pledge-band {
+  background: #065f46;
+  color: #ffffff;
+}
+.pledge-flow {
+  list-style: none;
+  margin: 24px 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+.pledge-flow-step {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 16px 14px;
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pledge-flow-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.pledge-flow-num {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+@media (max-width: 960px) {
+  .pledge-flow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pledge-flow-step:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -14px;
+    transform: translateX(-50%);
+  }
+}
+.site-footer .footer-grid {
+  gap: 20px;
+  align-items: start;
+}
+.site-footer .footer-col p {
+  max-width: 28ch;
+  line-height: 1.5;
+}

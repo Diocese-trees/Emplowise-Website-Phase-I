@@ -72,10 +72,7 @@
                             <span class="badge">{{ $look['theme'] }}</span>
                         </div>
                         <div class="look-frame">
-                            <picture>
-                                <source srcset="{{ asset_v($look['webp']) }}" type="image/webp">
-                                <img src="{{ asset_v($look['png']) }}" width="{{ $look['width'] }}" height="{{ $look['height'] }}" alt="{{ $look['alt'] }}" loading="eager">
-                            </picture>
+                            <img src="{{ asset_v($look['png']) }}" width="{{ $look['width'] }}" height="{{ $look['height'] }}" alt="{{ $look['alt'] }}" loading="eager">
                         </div>
                     </figure>
                 @endforeach
@@ -245,11 +242,15 @@
             <p class="kicker">{{ $pledge['kicker'] }}</p>
             <h2 id="pledge-heading">{{ $pledge['heading'] }}</h2>
             <p class="pledge-body">{{ $pledge['body'] }}</p>
-            <ul class="pledge-points">
-                @foreach ($pledge['points'] as $point)
-                    <li><b>{{ $point['label'] }}</b><span>{{ $point['text'] }}</span></li>
+            <ol class="pledge-points pledge-flow" aria-label="SDG alignment flow">
+                @foreach ($pledge['points'] as $idx => $point)
+                    <li class="pledge-flow-step">
+                        <span class="pledge-flow-num">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <b>{{ $point['label'] }}</b>
+                        <span>{{ $point['text'] }}</span>
+                    </li>
                 @endforeach
-            </ul>
+            </ol>
             <p class="pledge-note">{{ $pledge['disclaimer'] }}</p>
         </div>
     </section>

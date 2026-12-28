@@ -1584,7 +1584,7 @@ return [
                 'secondary' => 'EmploStart FAQ',
             ],
             'footer_only' => [
-                'desc' => 'A free career readiness platform by Emplowise: survey-backed dashboard, six local tools, 14 guided prompts and five clean tabs with zero data collection.',
+                'desc' => 'Free, local-first career readiness by Emplowise. Zero data collection.',
                 'home_title' => 'Parent Platform',
                 'home_link' => 'Visit Emplowise HR Services',
                 'nav_title' => 'EmploStart Links',
