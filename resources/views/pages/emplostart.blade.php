@@ -64,18 +64,22 @@
                 <h2 id="app-looks-heading">{{ $copy['looks_heading'] }}</h2>
             </div>
 
-            <div class="looks-grid">
-                @foreach ($copy['looks'] as $look)
-                    <figure class="card look-card {{ $look['class'] }}">
-                        <div class="look-head">
-                            <span class="look-surface">{{ $look['surface'] }}</span>
-                            <span class="badge">{{ $look['theme'] }}</span>
-                        </div>
-                        <div class="look-frame">
-                            <img src="{{ asset_v($look['png']) }}" width="{{ $look['width'] }}" height="{{ $look['height'] }}" alt="{{ $look['alt'] }}" loading="eager">
-                        </div>
-                    </figure>
-                @endforeach
+            <div class="looks-carousel">
+                <button type="button" class="looks-nav looks-nav--prev" id="looks-prev" aria-label="Previous screenshot">‹</button>
+                <div class="looks-grid" id="looks-track">
+                    @foreach ($copy['looks'] as $look)
+                        <figure class="card look-card {{ $look['class'] }}">
+                            <div class="look-head">
+                                <span class="look-surface">{{ $look['surface'] }}</span>
+                                <span class="badge">{{ $look['theme'] }}</span>
+                            </div>
+                            <div class="look-frame">
+                                <img src="{{ asset_v($look['png']) }}" width="{{ $look['width'] }}" height="{{ $look['height'] }}" alt="{{ $look['alt'] }}" loading="eager">
+                            </div>
+                        </figure>
+                    @endforeach
+                </div>
+                <button type="button" class="looks-nav looks-nav--next" id="looks-next" aria-label="Next screenshot">›</button>
             </div>
         </div>
     </section>
@@ -84,7 +88,7 @@
     <section class="section section--tight" id="four-way-matrix">
         <div class="shell">
             <p class="launcher-paths-label">{{ $copy['paths_label'] }}</p>
-            @php $methodIcons = ['compass', 'target', 'book-open', 'shuffle']; @endphp
+            @php $methodIcons = ['sparkles', 'chart-line', 'book', 'briefcase']; @endphp
             <ol class="launcher-paths method-flow" aria-label="Four methods, one purpose">
                 @foreach ($copy['paths'] as $i => $path)
                     <li class="launcher-path method-flow-step">
@@ -110,25 +114,28 @@
         </div>
     </section>
 
-    {{-- 5. DEFINE EACH FEATURE WITH "OPEN IN APP" + 6. 14-LETTER BREAKDOWN --}}
+    {{-- 5. WHAT'S NEXT? FOUR FEATURE CARDS WITH ICONS --}}
     <section class="section section--tight" id="modules">
         <div class="shell">
             <div class="section-head section-head--split">
                 <div>
-                    <p class="kicker">{{ $copy['modules_kicker'] }}</p>
-                    <h2>{{ $seo['h2'] }}</h2>
+                    <p class="kicker">Core tools</p>
+                    <h2>What's next?</h2>
                 </div>
                 <p class="lede">{{ $copy['modules_lede'] }}</p>
             </div>
 
-            <ol class="launcher-modules launcher-modules--four">
-                @foreach ($modules as $module)
-                    <li class="card launcher-module">
-                        <span class="launcher-module-num">{{ $module['num'] }}</span>
+            @php $modIcons = ['phone', 'arrow-right', 'chart-bars', 'shield-check']; @endphp
+            <ol class="launcher-modules launcher-modules--four method-flow">
+                @foreach ($modules as $idx => $module)
+                    <li class="card launcher-module method-flow-step">
+                        <span class="method-flow-icon" aria-hidden="true">
+                            <x-icon :name="$modIcons[$idx % 4]" :size="18" />
+                        </span>
                         <h3>{{ $module['title'] }}</h3>
                         <p>{{ $module['desc'] }}</p>
-                        <a class="launcher-module-link" href="{{ $emplostartUrl }}" target="_blank" rel="noopener">
-                            {{ $copy['modules_live'] }}
+                        <a class="btn btn--ghost btn--sm launcher-module-link" href="{{ $emplostartUrl }}" target="_blank" rel="noopener">
+                            Test Feature
                             <x-icon name="arrow-right" :size="14" />
                         </a>
                     </li>
@@ -258,18 +265,12 @@
         </div>
     </section>
 
-    {{-- 10. EMPLOSTART RESOURCES + FAQ CTA BAND (NO BOOK FREE AUDIT) --}}
-    <section class="cta-band">
-        <div class="shell cta-inner">
-            <h2>{{ $copy['cta_band']['heading'] }}</h2>
-            <div class="cta-actions">
-                <a href="{{ $emplostartUrl }}" class="btn btn--teal" target="_blank" rel="noopener">{{ $copy['cta_band']['primary'] }}</a>
-                <a href="{{ route('faq') }}" class="btn btn--outline-light">{{ $copy['cta_band']['secondary'] }}</a>
-            </div>
-        </div>
-    </section>
+    {{-- CTA band removed per design polish; links live directly in the compact footer --}}
 @endsection
 
 @push('scripts')
     <script src="{{ asset_v('js/typed-question.js') }}" defer></script>
+    <script defer>
+        (function(){var t=document.getElementById('looks-track'),p=document.getElementById('looks-prev'),n=document.getElementById('looks-next');if(!t||!p||!n)return;p.addEventListener('click',function(){t.scrollBy({left:-520,behavior:'smooth'});});n.addEventListener('click',function(){t.scrollBy({left:520,behavior:'smooth'});});})();
+    </script>
 @endpush
