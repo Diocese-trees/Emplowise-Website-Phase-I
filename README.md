@@ -32,7 +32,7 @@
 
 | Project | Role | Live URL (Vercel / Pages) | GitHub Repository |
 | :--- | :--- | :--- | :--- |
-| **Emplowise Main Website** | Corporate HR outsourcing platform, Services, Pricing, Emplobot, Team & Docs | [emplowise.vercel.app](https://emplowise.vercel.app/) ([GitHub Pages](https://diocese-trees.github.io/Emplowise-Website-Phase-I/)) | [`Diocese-trees/Emplowise-Website-Phase-I`](https://github.com/Diocese-trees/Emplowise-Website-Phase-I) |
+| **Emplowise Main Website** | Corporate HR outsourcing platform, Services, Pricing, Emplobot, Team & Docs | [emplowise.vercel.app](https://emplowise.vercel.app/) *(Primary)* · [GitHub Pages](https://diocese-trees.github.io/Emplowise-Website-Phase-I/) *(Static Fallback)* | [`Diocese-trees/Emplowise-Website-Phase-I`](https://github.com/Diocese-trees/Emplowise-Website-Phase-I) |
 | **EmploStart Platform** | Standalone browser-local career & CV readiness app (Non-AI default, AI opt-in) | [emplostart.vercel.app](https://emplostart.vercel.app/) | [`Diocese-trees/EmploStart`](https://github.com/Diocese-trees/EmploStart) |
 | **Emplowise Docs** | Brand kit source of truth, design tokens, DOCX/PPTX & PDF generators | N/A | [`Diocese-trees/Emplowise-Docs`](https://github.com/Diocese-trees/Emplowise-Docs) |
 | **Private 1:1 Shadow Mirror** | Exact read-only 1:1 mirror of `Emplowise-Website-Phase-I` (branches, tags, `gh-pages`) | N/A | [`Diocese-trees/Emplowise-repo-qodar-ai-work-in-progress`](https://github.com/Diocese-trees/Emplowise-repo-qodar-ai-work-in-progress) *(private)* |
@@ -111,7 +111,7 @@ flowchart TD
 - **Frontend & Motion**: Custom CSS Design Tokens (`Outfit` + `Plus Jakarta Sans`), Vanilla JavaScript, Native Web Animations API & IntersectionObserver
 - **AI & Forms**: Groq API translation/query layer with deterministic local SLM-style fallback (`Emplobot`), plus Web3Forms for static audit & contact delivery
 - **Brand & Quality Tooling**: Python (`python-docx`, `python-pptx`, `Pillow`) + Chromium headless PDF compilation, PHPUnit, Playwright checks, GitHub Actions, and SonarQube configuration
-- **Hosting Targets**: Vercel Production (`https://emplowise.vercel.app`, dual-linked to `https://emplostart.vercel.app`) alongside GitHub Pages static fallback
+- **Hosting Targets**: Vercel Production (`https://emplowise.vercel.app`, primary, dual-linked to `https://emplostart.vercel.app`) alongside GitHub Pages static fallback; future Cloudflare Workers, Render, and Railway plan in [`docs/MULTI_HOST_DEPLOYMENT_PLAN.md`](docs/MULTI_HOST_DEPLOYMENT_PLAN.md)
 
 ---
 
