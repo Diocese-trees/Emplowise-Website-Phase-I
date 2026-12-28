@@ -255,3 +255,18 @@ html.is-theme-switching *,html.is-theme-switching *::before,html.is-theme-switch
 #pledge .pledge-points.pledge-flow > li:not(:last-child)::after {
   right: -18px !important;
 }
+
+/* Refined EmploStart footer badge (flat, subtle, non-button look) */
+.footer-data-promise--clean {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 4px 10px !important;
+  margin-top: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+}
