@@ -7976,3 +7976,180 @@ body.page-ai { background: var(--surface-canvas); }
   max-width: 28ch;
   line-height: 1.5;
 }
+
+/* =========================================================================
+ * EmploStart /emplostart/ Precision Polish (2026-12-29)
+ * 1. Screenshot horizontal slider (un-squished)
+ * 2. One-line grayed-out intake lede
+ * 3. Clean borderless Start/Demo cards (no numbering, no dividers)
+ * 4. Four-methods horizontal flowchart
+ * 5. Forced 2-color SDG flowchart (#065F46 + #FFFFFF)
+ * 6. Streamlined header/tagline rhythm & compact footer
+ * ========================================================================= */
+
+/* 1. Screenshot horizontal slider */
+#app-looks .looks-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory;
+  gap: 20px !important;
+  padding: 6px 2px 16px !important;
+  -webkit-overflow-scrolling: touch;
+}
+#app-looks .look-card {
+  flex: 0 0 min(540px, 86vw) !important;
+  scroll-snap-align: start;
+}
+#app-looks .look-card--mobile {
+  flex: 0 0 min(320px, 78vw) !important;
+}
+#app-looks .looks-grid::-webkit-scrollbar {
+  height: 6px;
+}
+#app-looks .looks-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+#app-looks .looks-grid::-webkit-scrollbar-thumb {
+  background: rgba(6, 95, 70, 0.35);
+  border-radius: 999px;
+}
+
+/* 2. Streamlined hero-to-screenshots spacing */
+.launcher-head {
+  padding-bottom: 32px !important;
+}
+#app-looks {
+  padding-top: 28px !important;
+}
+#app-looks .section-head {
+  margin-bottom: 20px !important;
+}
+
+/* 3. One-line grayed-out intake lede */
+#intake .section-head--split .lede {
+  white-space: nowrap;
+  max-width: none !important;
+}
+@media (max-width: 900px) {
+  #intake .section-head--split .lede {
+    white-space: normal;
+  }
+}
+
+/* 4. Clean Start/Demo cards (no numbering, no divider lines) */
+#intake .launcher-lane--clean {
+  border-top: none !important;
+  padding-top: 24px !important;
+}
+#intake .launcher-lane--clean p,
+#intake .launcher-lane--clean .launcher-lane-detail {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 8px !important;
+}
+
+/* 5. Four methods, one purpose — horizontal flowchart */
+#four-way-matrix .method-flow {
+  list-style: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 16px 0 0 !important;
+}
+#four-way-matrix .method-flow-step {
+  position: relative;
+  border: 1px solid rgba(15, 25, 22, 0.14) !important;
+  border-radius: 12px !important;
+  padding: 18px 16px !important;
+  background: #ffffff;
+}
+#four-way-matrix .method-flow-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: #065f46;
+}
+@media (max-width: 900px) {
+  #four-way-matrix .method-flow {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #four-way-matrix .method-flow-step:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -18px;
+    transform: translateX(-50%);
+  }
+}
+
+/* 6. Forced 2-color SDG flowchart (#065F46 + #FFFFFF) */
+#pledge .pledge-points.pledge-flow {
+  list-style: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  margin: 24px 0 18px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+#pledge .pledge-points.pledge-flow > li {
+  position: relative !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 12px !important;
+  padding: 16px 14px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+#pledge .pledge-points.pledge-flow > li:not(:last-child)::after {
+  content: "→" !important;
+  position: absolute !important;
+  right: -16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+}
+@media (max-width: 960px) {
+  #pledge .pledge-points.pledge-flow {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #pledge .pledge-points.pledge-flow > li:not(:last-child)::after {
+    content: "↓" !important;
+    right: auto !important;
+    left: 50% !important;
+    top: auto !important;
+    bottom: -18px !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* 7. Compact EmploStart footer geometry matching main site */
+.site-footer {
+  padding-top: 32px !important;
+  padding-bottom: 24px !important;
+}
+.site-footer .footer-grid {
+  gap: 24px !important;
+  align-items: start !important;
+}
+.site-footer .footer-bottom {
+  margin-top: 20px !important;
+  padding-top: 16px !important;
+}
