@@ -26,6 +26,7 @@ final class EmplowiseSeoAudit extends Command
         'free-hr-audit',
         'pitch-deck',
         'docs',
+        'documents',
         'testimonials',
         'our-partners',
         'partners-wanted',
@@ -220,3 +221,4 @@ final class EmplowiseSeoAudit extends Command
         return $problems;
     }
 }
+
