@@ -270,7 +270,5 @@
 
 @push('scripts')
     <script src="{{ asset_v('js/typed-question.js') }}" defer></script>
-    <script defer>
-        (function(){var t=document.getElementById('looks-track'),p=document.getElementById('looks-prev'),n=document.getElementById('looks-next');if(!t||!p||!n)return;p.addEventListener('click',function(){t.scrollBy({left:-520,behavior:'smooth'});});n.addEventListener('click',function(){t.scrollBy({left:520,behavior:'smooth'});});})();
-    </script>
+    <script src="{{ asset_v('js/looks-carousel.js') }}" defer></script>
 @endpush
