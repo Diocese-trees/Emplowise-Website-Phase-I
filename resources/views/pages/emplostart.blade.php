@@ -45,16 +45,14 @@
     <section class="page-head launcher-head">
         <div class="shell">
             <h1>The job market is the problem, <em>you are not.</em></h1>
-            <p class="lede">Take care of your LinkedIn profile without a hassle. Open EmploStart locally in your browser to build your profile, audit your CV, and plan your next career move for free.</p>
+            <p class="lede">Build your profile, audit your CV, and plan your next career move right in your browser.</p>
 
             <div class="launcher-actions">
                 <a href="{{ $emplostartUrl }}" class="btn btn--primary" target="_blank" rel="noopener">
                     {{ $copy['launch_cta'] }}
                     <x-icon name="arrow-right" :size="16" />
                 </a>
-                <span class="method-bold-badge"><strong>{{ $copy['method_badge'] }}</strong></span>
             </div>
-            <p class="launcher-note small muted">{{ $copy['launch_note'] }}</p>
         </div>
     </section>
 
@@ -79,7 +77,6 @@
                                 <img src="{{ asset_v($look['png']) }}" width="{{ $look['width'] }}" height="{{ $look['height'] }}" alt="{{ $look['alt'] }}" loading="eager">
                             </picture>
                         </div>
-                        <figcaption>{{ $look['caption'] }}</figcaption>
                     </figure>
                 @endforeach
             </div>
