@@ -84,9 +84,13 @@
     <section class="section section--tight" id="four-way-matrix">
         <div class="shell">
             <p class="launcher-paths-label">{{ $copy['paths_label'] }}</p>
+            @php $methodIcons = ['compass', 'target', 'book-open', 'shuffle']; @endphp
             <ol class="launcher-paths method-flow" aria-label="Four methods, one purpose">
-                @foreach ($copy['paths'] as $path)
+                @foreach ($copy['paths'] as $i => $path)
                     <li class="launcher-path method-flow-step">
+                        <span class="method-flow-icon" aria-hidden="true">
+                            <x-icon :name="$methodIcons[$i % 4]" :size="18" />
+                        </span>
                         <b>{{ $path['title'] }}</b>
                         <p>{{ $path['text'] }}</p>
                     </li>
