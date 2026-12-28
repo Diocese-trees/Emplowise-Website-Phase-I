@@ -401,3 +401,38 @@ html.is-theme-switching *,html.is-theme-switching *::before,html.is-theme-switch
     padding-bottom: 20px;
   }
 }
+
+/* Streamlined 4+4 Footer Layout across Emplowise & EmploStart */
+.footer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+.footer-link-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: 20px 48px;
+  padding: 16px 0 20px;
+}
+.footer-link-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-link-col a {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+}
+.footer-link-col a:hover {
+  color: #34d399;
+}
+@media (max-width: 640px) {
+  .footer-link-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
