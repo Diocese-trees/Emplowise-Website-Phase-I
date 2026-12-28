@@ -808,7 +808,7 @@ return [
             'footer_company_title' => 'Company',
             'footer_resources_title' => 'Resources',
             'footer_start_title' => 'Start here',
-            'footer_tagline' => 'People analytics without bias, so CEOs can set new standards.',
+            'footer_tagline' => 'Clear people systems for growing teams.',
             'footer_legal_label' => 'Legal',
             'footer_terms' => 'Terms',
             'footer_privacy' => 'Privacy',
@@ -1617,7 +1617,7 @@ return [
                 'secondary' => 'EmploStart FAQ',
             ],
             'footer_only' => [
-                'desc' => 'Free, local-first career readiness by Emplowise. Zero data collection.',
+                'desc' => 'Local-first career tools by Emplowise.',
                 'home_title' => 'Parent Platform',
                 'home_link' => 'Visit Emplowise HR Services',
                 'nav_title' => 'EmploStart Links',
