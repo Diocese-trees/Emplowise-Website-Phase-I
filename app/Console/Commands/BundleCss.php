@@ -31,3 +31,4 @@ final class BundleCss extends Command
         return self::SUCCESS;
     }
 }
+

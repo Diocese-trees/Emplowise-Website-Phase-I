@@ -28,6 +28,7 @@ Route::get('/pitch-deck', [SiteController::class, 'pitchDeck'])->name('pitch-dec
 
 // The documentation hub indexes every public document and its Office download.
 Route::get('/docs', [SiteController::class, 'docs'])->name('docs');
+Route::get('/documents', fn () => view('pages.documents'))->name('documents');
 
 // Partner & client social proof routes.
 Route::get('/testimonials', [SiteController::class, 'testimonials'])->name('testimonials');
