@@ -80,18 +80,18 @@
         </div>
     </section>
 
-    {{-- 3. FOUR-WAY MATRIX: EXPERT ADVICE · COACHING · UPSKILLING · CAREER PIVOT --}}
+    {{-- 3. FOUR METHODS, ONE PURPOSE (FLOWCHART) --}}
     <section class="section section--tight" id="four-way-matrix">
         <div class="shell">
             <p class="launcher-paths-label">{{ $copy['paths_label'] }}</p>
-            <ul class="launcher-paths">
+            <ol class="launcher-paths method-flow" aria-label="Four methods, one purpose">
                 @foreach ($copy['paths'] as $path)
-                    <li class="launcher-path">
+                    <li class="launcher-path method-flow-step">
                         <b>{{ $path['title'] }}</b>
                         <p>{{ $path['text'] }}</p>
                     </li>
                 @endforeach
-            </ul>
+            </ol>
         </div>
     </section>
 
@@ -216,23 +216,22 @@
                 <p class="lede">{{ $copy['intake_lede'] }}</p>
             </div>
 
-            <ol class="launcher-lanes launcher-lanes--two">
-                @foreach ($copy['intake_lanes'] as $index => $lane)
-                    <li class="launcher-lane">
-                        <span class="launcher-lane-num">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+            <div class="launcher-lanes launcher-lanes--two launcher-lanes--clean">
+                @foreach ($copy['intake_lanes'] as $lane)
+                    <article class="launcher-lane launcher-lane--clean">
                         <h3>{{ $lane['title'] }}</h3>
                         <p>{{ $lane['desc'] }}</p>
                         <p class="launcher-lane-detail">{{ $lane['detail'] }}</p>
                         <div class="launcher-lane-cta">
                             @if (($lane['type'] ?? '') === 'demo')
-                                <a href="mailto:{{ config('emplowise.copy.contact.email') }}?subject={{ rawurlencode('EmploStart Demo Request') }}" class="btn btn--ghost">{{ $lane['cta'] }}</a>
+                                <a href="/contact/" class="btn btn--ghost">{{ $lane['cta'] }}</a>
                             @else
                                 <a href="{{ $emplostartUrl }}" class="btn btn--primary" target="_blank" rel="noopener">{{ $lane['cta'] }}</a>
                             @endif
                         </div>
-                    </li>
+                    </article>
                 @endforeach
-            </ol>
+            </div>
         </div>
     </section>
 

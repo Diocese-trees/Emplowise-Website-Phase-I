@@ -1561,7 +1561,7 @@ return [
             'where_note' => 'No tracking ads or data selling.',
             'intake_kicker' => 'Get started',
             'intake_heading' => 'Start now or ask for a demo.',
-            'intake_lede' => 'Open the survey or request a group walkthrough.',
+            'intake_lede' => 'Open the survey or book a walkthrough.',
             'intake_lanes' => [
                 [
                     'title' => 'Start with a questionnaire',
@@ -1573,7 +1573,7 @@ return [
                 [
                     'title' => 'Ask for a demo',
                     'desc' => 'Schedule a walkthrough for your campus or team.',
-                    'detail' => 'Email hello@emplowise.com.',
+                    'detail' => 'Reach our team directly on the contact page.',
                     'cta' => 'Ask for Demo',
                     'type' => 'demo',
                 ],
