@@ -820,7 +820,7 @@ return [
             'footer_company_title' => 'Company',
             'footer_resources_title' => 'Resources',
             'footer_start_title' => 'Start here',
-            'footer_tagline' => 'Clear people systems for growing teams.',
+            'footer_tagline' => 'Emplowise · Strategically Managing People & Resources',
             'footer_legal_label' => 'Legal',
             'footer_terms' => 'Terms',
             'footer_privacy' => 'Privacy',

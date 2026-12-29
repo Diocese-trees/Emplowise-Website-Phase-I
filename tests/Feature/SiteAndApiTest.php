@@ -333,7 +333,7 @@ final class SiteAndApiTest extends TestCase
         $this->assertGreaterThanOrEqual(3, substr_count($html, 'href="mailto:'));
         $this->assertStringNotContainsString('href="tel:', $html);
         // The page closes on the shared footer: copyright plus the brand line.
-        $this->assertStringContainsString((string) date('Y'), $html);
+        $this->assertStringContainsString('2027 Emplowise. All rights reserved.', $html);
         $this->assertStringContainsString(config('emplowise.copy.layout.footer_tagline'), $html);
 
         // Extra TL;DR / GPT clutter removed in favour of focused decision prompt.
