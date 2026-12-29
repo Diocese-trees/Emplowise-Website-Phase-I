@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#065F46">
     <title>@yield('title', 'Documents & Policies — Emplowise')</title>
     <meta name="description" content="@yield('meta_description', 'Plain-language legal, privacy, local-first, data safety, and product documentation for Emplowise and EmploStart.')">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset_v('favicon.png') }}">
     <link rel="preload" href="{{ asset_v('fonts/outfit-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
