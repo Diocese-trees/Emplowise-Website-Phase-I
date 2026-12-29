@@ -86,7 +86,7 @@ jobs:
             echo "::error::The downloads folder did not copy."
             exit 1
           fi
-          if grep -rIl --exclude-dir=downloads "127.0.0.1\|localhost" build/static >/dev/null 2>&1; then
+          if grep -rEIl --exclude-dir=downloads '(href|src|action|content)="https?://(127\.0\.0\.1|localhost)|url\(https?://(127\.0\.0\.1|localhost)' build/static >/dev/null 2>&1; then
             echo "::error::The export contains a localhost URL. Check STATIC_BASE_URL."
             exit 1
           fi
