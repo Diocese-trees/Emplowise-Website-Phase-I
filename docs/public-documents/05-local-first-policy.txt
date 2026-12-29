@@ -9,7 +9,7 @@ Effective Date: 2026-12-29 | Contact: hello@emplowise.com
 - Shared PC mode clears persistent storage when you exit.
 
 ## 1. Zero-Upload Default
-Default file ingestion in js/profile-ingestor.js never calls /api/parse. Server parsing occurs only when explicitly opted in by the user or deployment.
+Default ingestion inside js/profile-ingestor.js never calls /api/parse by default; optional server parsing requires explicit opt-in consent.
 
 ## 2. Offline PWA Parity
 EmploStart's Service Worker precaches all core scripts, styles, engines, and JSON datasets so the workspace loads offline after first visit.

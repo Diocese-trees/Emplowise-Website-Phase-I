@@ -8,9 +8,11 @@
         var panel = id ? document.getElementById(id) : null;
         if (!panel) return;
         var expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        panel.hidden = expanded;
-        btn.textContent = expanded ? 'Show TL;DR' : 'Hide TL;DR';
+        var next = !expanded;
+        btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        btn.classList.toggle('is-active', next);
+        panel.hidden = !next;
+        btn.textContent = next ? 'Hide TL;DR' : 'Show TL;DR';
       });
     });
   }

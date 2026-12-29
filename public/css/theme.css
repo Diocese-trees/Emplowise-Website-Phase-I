@@ -1467,3 +1467,105 @@ html[data-theme="dark"][data-amoled="1"] .team-node-clean,
 html[data-theme="dark"][data-amoled="1"] .faq-search-pinned {
     background: #08110d;
 }
+
+/* Dedicated /documents Hub — Dark & AMOLED modes */
+html[data-theme="dark"] .docs-body {
+    background: var(--d-page);
+    color: var(--d-ink);
+}
+html[data-theme="dark"] .docs-topbar {
+    background: var(--d-page);
+    border-bottom-color: var(--d-line);
+}
+html[data-theme="dark"] .docs-brand .brand-logo--light {
+    display: none;
+}
+html[data-theme="dark"] .docs-brand .brand-logo--dark {
+    display: block;
+}
+html[data-theme="dark"] .docs-brand-pill {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: var(--d-accent);
+}
+html[data-theme="dark"] .docs-topbar-nav a,
+html[data-theme="dark"] .docs-sidebar a {
+    color: var(--d-ink);
+}
+html[data-theme="dark"] .docs-topbar-nav a:hover,
+html[data-theme="dark"] .docs-sidebar a:hover {
+    color: var(--d-accent);
+}
+html[data-theme="dark"] .docs-sidebar a:hover {
+    background: var(--d-surface-2);
+}
+html[data-theme="dark"] .docs-topbar-nav a:focus-visible,
+html[data-theme="dark"] .docs-sidebar a:focus-visible,
+html[data-theme="dark"] .docs-brand:focus-visible,
+html[data-theme="dark"] .docs-tldr-btn:focus-visible,
+html[data-theme="dark"] .docs-theme-toggle:focus-visible {
+    outline-color: var(--d-accent);
+}
+html[data-theme="dark"] .docs-theme-toggle {
+    background: var(--d-surface-2);
+    border-color: var(--d-line);
+    color: var(--d-ink);
+}
+html[data-theme="dark"] .docs-theme-toggle:hover {
+    border-color: var(--d-accent);
+    color: var(--d-accent);
+}
+html[data-theme="dark"] .docs-sidebar {
+    border-right-color: var(--d-line);
+}
+@media (max-width: 900px) {
+    html[data-theme="dark"] .docs-sidebar {
+        border-bottom-color: var(--d-line);
+    }
+}
+html[data-theme="dark"] .docs-nav-label,
+html[data-theme="dark"] .docs-tldr-label {
+    color: var(--d-accent);
+}
+html[data-theme="dark"] .docs-head {
+    border-bottom-color: var(--d-line);
+}
+html[data-theme="dark"] .docs-head h1,
+html[data-theme="dark"] .docs-article-head h2 {
+    color: var(--d-ink);
+}
+html[data-theme="dark"] .docs-article {
+    background: var(--d-surface-1);
+    border-color: var(--d-line);
+    color: var(--d-ink-soft);
+}
+html[data-theme="dark"] .docs-tldr-btn {
+    background: var(--d-surface-2);
+    border-color: var(--d-line-strong);
+    color: var(--d-accent);
+}
+html[data-theme="dark"] .docs-tldr-btn:hover {
+    border-color: var(--d-accent);
+    background: var(--d-surface-3);
+}
+html[data-theme="dark"] .docs-tldr-btn.is-active {
+    background: #065f46;
+    border-color: #34d399;
+    color: #ffffff;
+}
+html[data-theme="dark"] .docs-tldr-box {
+    background: var(--d-surface-2);
+    border-color: var(--d-line-strong);
+    border-left-color: var(--d-accent);
+    color: var(--d-ink);
+}
+html[data-theme="dark"][data-amoled="1"] .docs-body,
+html[data-theme="dark"][data-amoled="1"] .docs-topbar {
+    background: #000000;
+}
+html[data-theme="dark"][data-amoled="1"] .docs-article {
+    background: #050807;
+}
+html[data-theme="dark"][data-amoled="1"] .docs-tldr-box {
+    background: #08110d;
+}

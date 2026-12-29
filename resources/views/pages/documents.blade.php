@@ -77,7 +77,7 @@
                 'Zero LinkedIn URL scraping or password collection.',
             ],
             'body' => [
-                'Default ingestion inside js/profile-ingestor.js never calls /api/parse. Server parsing requires explicit opt-in consent.',
+                'Default ingestion inside js/profile-ingestor.js never calls /api/parse by default; optional server parsing requires explicit opt-in consent.',
                 'The Service Worker precaches all core scripts, styles, engines, and JSON datasets for offline use.',
             ],
         ],
@@ -139,7 +139,7 @@
         </div>
     </aside>
 
-    <main class="docs-content">
+    <main class="docs-content" id="docs-main" tabindex="-1">
         <header class="docs-head">
             <p class="kicker">Documentation Hub</p>
             <h1>Policies &amp; Docs, in plain language.</h1>
