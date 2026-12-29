@@ -214,6 +214,18 @@ return [
             'intro' => 'Emplowise documentation in one place: every public document with its current edition, downloadable and editable, each carrying a version stamp.',
         ],
 
+        // === PAGE: DOCUMENTS & POLICIES ===
+        'documents' => [
+            'primary_keyword' => 'Emplowise policies',
+            'secondary_keywords' => ['local-first privacy policy', 'data safety standards'],
+            'title' => 'Emplowise Policies, Privacy and Data Safety Docs | Emplowise',
+            'description' => 'Read Emplowise policies in plain language: privacy, terms, AI rules, data safety, local-first storage, deletion rights and processing details.',
+            'h1' => 'Emplowise policies and documentation, in plain language.',
+            'h1_accent' => 'Emplowise policies',
+            'h2' => 'What these Emplowise policies cover.',
+            'intro' => 'Every section of our Emplowise policies includes a one-click TL;DR summary with zero chatbot overlays.',
+        ],
+
         // === PAGE: JOIN THE TEAM ===
         'join-the-team' => [
             'primary_keyword' => 'join Emplowise',
