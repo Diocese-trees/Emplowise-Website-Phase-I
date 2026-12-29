@@ -63,7 +63,7 @@
 
         <div class="footer-bottom">
             <p class="footer-fine">
-                <span>2027 Emplowise. All rights reserved.</span>
+                <span>{{ date('Y') }} Emplowise. All rights reserved.</span>
                 <span class="footer-legal">Emplowise · Strategically Managing People &amp; Resources</span>
             </p>
             <nav class="footer-legal-links" aria-label="Legal">

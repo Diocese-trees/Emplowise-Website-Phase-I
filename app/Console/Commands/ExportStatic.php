@@ -113,6 +113,9 @@ final class ExportStatic extends Command
         $kernel = app(Kernel::class);
         $written = 0;
 
+        $basePath = trim((string) (parse_url($base, PHP_URL_PATH) ?: ''), '/');
+        $urlPrefix = $basePath === '' ? '' : $base;
+
         foreach ($this->pages as $uri => $file) {
             $request = Request::create($uri, 'GET');
             $response = $kernel->handle($request);
@@ -125,7 +128,7 @@ final class ExportStatic extends Command
                 return self::FAILURE;
             }
 
-            $html = $this->decorate($html, $base, $key, $uri);
+            $html = $this->decorate($html, $base, $urlPrefix, $key, $uri);
             $this->write($target.'/'.$file, $html);
             $written++;
         }
@@ -133,7 +136,7 @@ final class ExportStatic extends Command
         foreach ($this->redirects as $uri => $destination) {
             $this->write(
                 $target.'/'.ltrim($uri, '/').'/index.html',
-                $this->redirectPage($base, $destination),
+                $this->redirectPage($base, $urlPrefix, $destination),
             );
         }
 
@@ -149,20 +152,27 @@ final class ExportStatic extends Command
             }
 
             $css = (string) File::get($stylesheet->getPathname());
-            $css = preg_replace('#url\(/(?!/)#', 'url('.$base.'/', $css) ?? $css;
+            if ($urlPrefix !== '') {
+                $css = preg_replace('#url\(/(?!/)#', 'url('.$urlPrefix.'/', $css) ?? $css;
+            }
             File::put($stylesheet->getPathname(), $css);
         }
 
-        foreach (['favicon.png', 'favicon.ico', 'llms.txt'] as $asset) {
+        foreach (['favicon.png', 'favicon.ico', 'llms.txt', '_headers', '_redirects'] as $asset) {
             if (File::exists(public_path($asset))) {
                 File::copy(public_path($asset), $target.'/'.$asset);
             }
         }
 
+        if ($urlPrefix === '') {
+            $this->write($target.'/Caddyfile', $this->caddyfile());
+            $this->write($target.'/railway.json', $this->railwayConfig());
+        }
+
         $this->write($target.'/.nojekyll', '');
         $this->write($target.'/robots.txt', $this->robots($base));
         $this->write($target.'/sitemap.xml', $this->sitemap($base));
-        $this->write($target.'/404.html', $this->notFound($base));
+        $this->write($target.'/404.html', $this->notFound($urlPrefix));
 
         $this->info(sprintf('Exported %d pages to %s', $written, $target));
         $this->line('Base URL: '.$base);
@@ -176,7 +186,7 @@ final class ExportStatic extends Command
         return self::SUCCESS;
     }
 
-    private function decorate(string $html, string $base, string $key, string $uri): string
+    private function decorate(string $html, string $base, string $urlPrefix, string $key, string $uri): string
     {
         $html = preg_replace('/\s*<meta name="csrf-token"[^>]*>/', '', $html, 1) ?? $html;
 
@@ -201,22 +211,31 @@ final class ExportStatic extends Command
 
         $html = preg_replace('/(<head>)/i', '$1'."\n    ".$csp, $html, 1) ?? $html;
 
-        // The app emits root-relative asset URLs. A GitHub Pages project site
-        // lives under /<repo>/, so every href and src needs that prefix.
-        $html = preg_replace('#\b(href|src)="/(?!/)#', '$1="'.$base.'/', $html) ?? $html;
+        // Root-domain exports keep root-relative URLs (/css/..., /js/..., /img/...)
+        // so the same artifact serves cleanly on Vercel, Railway, Cloudflare Workers,
+        // and custom domains without CSP cross-origin blocks. Subpath exports (like
+        // GitHub Pages project sites) prefix every path with $urlPrefix.
+        if ($urlPrefix !== '') {
+            $html = preg_replace('#\b(href|src)="/(?!/)#', '$1="'.$urlPrefix.'/', $html) ?? $html;
 
-        // srcset holds a comma-separated list of candidate URLs, which the
-        // href/src pass above does not touch. Without this the <picture>
-        // sources resolve against the domain root and 404 on project sites.
-        $html = preg_replace_callback(
-            '#(\bsrcset=")([^"]*)(")#',
-            static function (array $match) use ($base): string {
-                $list = preg_replace('#(^|,)(\s*)/(?!/)#', '$1$2'.$base.'/', $match[2]) ?? $match[2];
+            $html = preg_replace_callback(
+                '#(\bsrcset=")([^"]*)(")#',
+                static function (array $match) use ($urlPrefix): string {
+                    $list = preg_replace('#(^|,)(\s*)/(?!/)#', '$1$2'.$urlPrefix.'/', $match[2]) ?? $match[2];
 
-                return $match[1].$list.$match[3];
-            },
-            $html,
-        ) ?? $html;
+                    return $match[1].$list.$match[3];
+                },
+                $html,
+            ) ?? $html;
+        } else {
+            // Laravel route() emits full $base URLs because URL::forceRootUrl($base)
+            // is set for canonical/OG/sitemap generation. Strip the origin on internal
+            // anchor hrefs (never <link rel="canonical"> or og:url) so root-domain
+            // exports stay same-origin on Railway, Cloudflare Workers, and custom domains.
+            $quotedBase = preg_quote($base, '~');
+            $html = preg_replace('~(<a\b[^>]*\bhref=")'.$quotedBase.'(/[^"]*)(")~i', '$1$2$3', $html) ?? $html;
+            $html = preg_replace('~(<a\b[^>]*\bhref=")'.$quotedBase.'(")~i', '$1/$2', $html) ?? $html;
+        }
 
         // Directory indexes are served at /page/, so link to that form directly.
         // Keep any #fragment or ?query attached to the link.
@@ -225,8 +244,8 @@ final class ExportStatic extends Command
                 continue;
             }
             $html = preg_replace(
-                '~href="'.preg_quote($base.$page, '~').'(?=["#?])~',
-                'href="'.$base.$page.'/',
+                '~href="'.preg_quote($urlPrefix.$page, '~').'(?=["#?])~',
+                'href="'.$urlPrefix.$page.'/',
                 $html,
             ) ?? $html;
         }
@@ -250,10 +269,10 @@ final class ExportStatic extends Command
         return preg_replace('/(<form[^>]*id="(?:audit|contact|join)-form"[^>]*>)/', '$1'.$hidden, $html, 1) ?? $html;
     }
 
-    private function redirectPage(string $base, string $destination): string
+    private function redirectPage(string $base, string $urlPrefix, string $destination): string
     {
-        $target = $base.$destination;
-        $canonical = strtok($target, '#');
+        $target = $urlPrefix.$destination;
+        $canonical = strtok($base.$destination, '#');
 
         return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
             .'<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -261,7 +280,7 @@ final class ExportStatic extends Command
             .'<title>Redirecting | Emplowise</title>'
             .'<link rel="canonical" href="'.e($canonical).'">'
             .'<meta http-equiv="refresh" content="0; url='.e($target).'">'
-            .'<link rel="stylesheet" href="'.$base.'/css/site.css">'
+            .'<link rel="stylesheet" href="'.$urlPrefix.'/css/site.css">'
             .'</head><body>'
             .'<main id="main" class="shell not-found">'
             .'<h1>This page has moved</h1>'
@@ -291,6 +310,55 @@ final class ExportStatic extends Command
             .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$urls.'</urlset>'."\n";
     }
 
+    private function railwayConfig(): string
+    {
+        return json_encode([
+            'deploy' => [
+                'startCommand' => 'caddy run --config Caddyfile --adapter caddyfile',
+                'restartPolicyType' => 'ON_FAILURE',
+            ],
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";
+    }
+
+    private function cspHeaderValue(): string
+    {
+        return "default-src 'self'; "
+            ."script-src 'self' ".ThemeBootstrap::hash()."; style-src 'self'; img-src 'self' data:; font-src 'self'; "
+            ."connect-src 'self' https://api.web3forms.com https://api.groq.com; "
+            ."form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+    }
+
+    private function caddyfile(): string
+    {
+        $csp = $this->cspHeaderValue();
+
+        return "{\n\tauto_https off\n\tadmin off\n}\n\n"
+            .":{\$PORT:3000} {\n"
+            ."\troot * .\n"
+            ."\tencode gzip\n\n"
+            ."\theader {\n"
+            ."\t\tContent-Security-Policy \"{$csp}\"\n"
+            ."\t\tX-Content-Type-Options \"nosniff\"\n"
+            ."\t\tX-Frame-Options \"DENY\"\n"
+            ."\t\tReferrer-Policy \"strict-origin-when-cross-origin\"\n"
+            ."\t\tPermissions-Policy \"geolocation=(), microphone=(), camera=(), payment=(), usb=()\"\n"
+            ."\t\tStrict-Transport-Security \"max-age=63072000; includeSubDomains; preload\"\n"
+            ."\t}\n\n"
+            ."\t@assets path /css/* /js/* /fonts/* /img/* /downloads/*\n"
+            ."\theader @assets Cache-Control \"public, max-age=86400, stale-while-revalidate=604800\"\n\n"
+            ."\t@immutable path /build/*\n"
+            ."\theader @immutable Cache-Control \"public, max-age=31536000, immutable\"\n\n"
+            ."\tfile_server\n\n"
+            ."\thandle_errors {\n"
+            ."\t\t@404 expression `{err.status_code} == 404`\n"
+            ."\t\thandle @404 {\n"
+            ."\t\t\trewrite * /404.html\n"
+            ."\t\t\tfile_server\n"
+            ."\t\t}\n"
+            ."\t}\n"
+            ."}\n";
+    }
+
     private function cspMeta(): string
     {
         return '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
@@ -299,7 +367,7 @@ final class ExportStatic extends Command
             .'form-action \'self\' https://api.web3forms.com; base-uri \'self\'; object-src \'none\'">';
     }
 
-    private function notFound(string $base): string
+    private function notFound(string $urlPrefix): string
     {
         return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
             .'<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -307,18 +375,18 @@ final class ExportStatic extends Command
             .'<meta name="robots" content="noindex">'
             .'<title>Page not found | Emplowise</title>'
             .ThemeBootstrap::tag()
-            .'<link rel="stylesheet" href="'.$base.'/css/site.css">'
+            .'<link rel="stylesheet" href="'.$urlPrefix.'/css/site.css">'
             .'</head><body>'
             .'<a class="skip-link" href="#main">Skip to content</a>'
             .'<header class="site-header"><div class="shell">'
-            .'<a class="brand" href="'.$base.'/">Emplowise</a>'
+            .'<a class="brand" href="'.$urlPrefix.'/">Emplowise</a>'
             .'</div></header>'
             .'<main id="main" tabindex="-1" class="shell not-found">'
             .'<p class="kicker">404</p>'
             .'<h1>Page not found</h1><p>That page does not exist, or it has moved. '
-            .'<a href="'.$base.'/">Back to home</a> &middot; '
-            .'<a href="'.$base.'/free-hr-audit/">Book a free HR audit</a> &middot; '
-            .'<a href="'.$base.'/contact/">Contact us</a>.</p>'
+            .'<a href="'.$urlPrefix.'/">Back to home</a> &middot; '
+            .'<a href="'.$urlPrefix.'/free-hr-audit/">Book a free HR audit</a> &middot; '
+            .'<a href="'.$urlPrefix.'/contact/">Contact us</a>.</p>'
             .'</main>'
             .'<footer class="site-footer"><div class="shell">'
             .'<p class="footer-note">Emplowise HR Services</p>'

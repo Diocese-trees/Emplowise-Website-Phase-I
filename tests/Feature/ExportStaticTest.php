@@ -335,4 +335,63 @@ final class ExportStaticTest extends TestCase
             '--base' => 'https://example.github.io/demo',
         ])->assertExitCode(1);
     }
+
+    public function test_root_host_export_keeps_assets_and_links_root_relative_with_strict_csp(): void
+    {
+        $this->artisan('emplowise:export-static', [
+            'path' => $this->target,
+            '--base' => 'https://emplowise-production.up.railway.app',
+            '--audit-key' => 'test-key',
+        ])->assertSuccessful();
+
+        $home = (string) File::get($this->target.'/index.html');
+        $docs = (string) File::get($this->target.'/documents/index.html');
+        $site = (string) File::get($this->target.'/css/site.css');
+
+        // Local assets and internal links stay root-relative (same-origin on Railway & Cloudflare).
+        $this->assertStringContainsString('href="/css/site.css', $home);
+        $this->assertStringContainsString('src="/js/app.js', $home);
+        $this->assertStringContainsString('srcset="/img/emplowise-horiz-250.webp', $home);
+        $this->assertStringContainsString('url(/fonts/', $site);
+        $this->assertStringContainsString('href="/documents/"', $home);
+        $this->assertStringNotContainsString('href="https://emplowise-production.up.railway.app/css/', $home);
+        $this->assertStringNotContainsString('href="https://emplowise.vercel.app/css/', $home);
+
+        // Canonical remains bound to target origin.
+        $this->assertStringContainsString('<link rel="canonical" href="https://emplowise-production.up.railway.app/documents/"', $docs);
+
+        // Docs hub assets and logo swap remain intact.
+        $this->assertStringContainsString('src="/img/emplowise-horiz.svg', $docs);
+        $this->assertStringNotContainsString('emplowise-primary.svg', $docs);
+        $this->assertStringNotContainsString('theme-init.js', $docs);
+        $this->assertStringContainsString('never calls /api/parse by default; optional server parsing requires explicit opt-in consent.', $docs);
+
+        // Cloudflare _headers and Railway Caddyfile enforce identical strict CSP (no wildcards, no unsafe-inline).
+        foreach (['_headers', 'Caddyfile'] as $cfg) {
+            $this->assertFileExists($this->target.'/'.$cfg);
+            $contents = (string) File::get($this->target.'/'.$cfg);
+            $this->assertStringContainsString("default-src 'self'", $contents);
+            $this->assertStringContainsString(\App\Support\ThemeBootstrap::hash(), $contents);
+            $this->assertStringContainsString("frame-ancestors 'none'", $contents);
+            $this->assertStringNotContainsString('unsafe-inline', $contents);
+            $this->assertStringNotContainsString('https: *', $contents);
+        }
+
+        // Railway explicit start command points to the strict Caddyfile (no Railpack default override).
+        $railway = (string) File::get($this->target.'/railway.json');
+        $this->assertStringContainsString('caddy run --config Caddyfile --adapter caddyfile', $railway);
+    }
+
+    public function test_github_pages_subpath_export_omits_root_host_configs(): void
+    {
+        $this->artisan('emplowise:export-static', [
+            'path' => $this->target,
+            '--base' => 'https://diocese-trees.github.io/Emplowise-Website-Phase-I',
+            '--audit-key' => 'test-key',
+        ])->assertSuccessful();
+
+        $this->assertFileDoesNotExist($this->target.'/Caddyfile');
+        $this->assertFileDoesNotExist($this->target.'/railway.json');
+        $this->assertFileExists($this->target.'/.nojekyll');
+    }
 }

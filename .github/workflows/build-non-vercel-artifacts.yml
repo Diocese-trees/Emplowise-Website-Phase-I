@@ -1,0 +1,100 @@
+name: Build Non-Vercel Isolated Artifacts
+
+# Isolated PHP 8.3 build for Railway, Cloudflare Workers, and GitHub Pages only.
+# Never touches main, vercel-static, or Vercel deployments.
+
+on:
+  push:
+    branches: [build/non-vercel-php-export]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, dom, fileinfo, curl, openssl, tokenizer, xml, ctype, json, sqlite3, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+          chmod -R ug+rwx storage bootstrap/cache
+
+      - name: Check CSS bundle parity
+        run: |
+          php artisan emplowise:bundle-css
+          git diff --exit-code -- public/css/site.css
+
+      - name: Run SEO audit
+        run: php artisan emplowise:seo-audit
+
+      - name: Run PHP test suite (including new ExportStaticTest cases)
+        run: php artisan test
+
+      - name: Build isolated Railway artifact
+        env:
+          WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+        run: |
+          php artisan emplowise:export-static build/hosts/railway \
+            --base="https://emplowise-production.up.railway.app" \
+            --audit-key="${WEB3FORMS_ACCESS_KEY}"
+          rm -f build/hosts/railway/vercel.json build/hosts/railway/_headers build/hosts/railway/_redirects build/hosts/railway/.nojekyll
+          test -s build/hosts/railway/Caddyfile
+          test -s build/hosts/railway/railway.json
+          test -s build/hosts/railway/documents/index.html
+          ! grep -q 'href="https://emplowise.vercel.app/css/' build/hosts/railway/index.html
+
+      - name: Build isolated Cloudflare Workers artifact
+        env:
+          WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+        run: |
+          php artisan emplowise:export-static build/hosts/cloudflare-workers \
+            --base="https://emplowise.emplowise.workers.dev" \
+            --audit-key="${WEB3FORMS_ACCESS_KEY}"
+          rm -f build/hosts/cloudflare-workers/vercel.json build/hosts/cloudflare-workers/Caddyfile build/hosts/cloudflare-workers/railway.json build/hosts/cloudflare-workers/.nojekyll
+          test -s build/hosts/cloudflare-workers/_headers
+          test -s build/hosts/cloudflare-workers/documents/index.html
+          ! grep -q 'href="https://emplowise.vercel.app/css/' build/hosts/cloudflare-workers/index.html
+
+      - name: Build isolated GitHub Pages artifact
+        env:
+          WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+        run: |
+          php artisan emplowise:export-static build/hosts/github-pages \
+            --base="https://diocese-trees.github.io/Emplowise-Website-Phase-I" \
+            --audit-key="${WEB3FORMS_ACCESS_KEY}"
+          rm -f build/hosts/github-pages/vercel.json build/hosts/github-pages/Caddyfile build/hosts/github-pages/railway.json build/hosts/github-pages/_headers build/hosts/github-pages/_redirects
+          test -f build/hosts/github-pages/.nojekyll
+          grep -q 'href="https://diocese-trees.github.io/Emplowise-Website-Phase-I/css/site.css' build/hosts/github-pages/index.html
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: emplowise-railway
+          path: build/hosts/railway
+          include-hidden-files: true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: emplowise-cloudflare-workers
+          path: build/hosts/cloudflare-workers
+          include-hidden-files: true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: emplowise-github-pages
+          path: build/hosts/github-pages
+          include-hidden-files: true
